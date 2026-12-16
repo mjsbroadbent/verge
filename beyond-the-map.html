@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the Map · Verge</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("verge-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+</head>
+<body class="section-setting">
+<header class="topbar">
+  <button class="menu-btn" aria-label="Open contents" aria-expanded="false">☰</button>
+  <a class="brand" href="index.html">Verge</a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search Verge" autocomplete="off" aria-label="Search Verge">
+    <div id="results" hidden></div>
+  </div>
+  <button class="theme-btn" type="button" aria-label="Switch to dark mode" title="Light or dark">☾</button>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Contents">
+<div class="nav-section"><div class="nav-label">Setting</div>
+<input class="nav-filter" type="search" placeholder="Type to filter" autocomplete="off" aria-label="Filter the contents">
+<ul>
+<li class="nav-group">The World</li>
+<li><a href="where-to-begin.html">Where to Begin</a></li>
+<li><a href="the-world.html">The World</a></li>
+<li><a href="timeline.html">Timeline</a></li>
+<li><a href="the-thirteen-lands.html">The Thirteen Lands</a></li>
+<li><a href="verges-and-anchors.html">Verges and Anchors</a></li>
+<li class="nav-group">Cultures</li>
+<li class="parent"><a href="peoples-of-the-world.html">Peoples of the World</a></li>
+<li class="nav-subgroup folded"><details><summary>The great families</summary><ul>
+<li class="child"><a href="the-baju-the-peoples-of-the-twelve-hours.html">The Baju</a></li>
+<li class="child"><a href="the-elatu-the-people-of-the-stair.html">The Elatu</a></li>
+<li class="child"><a href="the-haltami-the-oath-carvers.html">The Haltami</a></li>
+<li class="child"><a href="the-imanen-the-untaught.html">The Imanen</a></li>
+<li class="child"><a href="the-izenak-the-people-of-the-oak.html">The Izenak</a></li>
+<li class="child"><a href="the-kulmat-the-peoples-of-the-cold.html">The Kulmat</a></li>
+<li class="child"><a href="the-nashwa-the-peoples-of-the-tents.html">The Nashwa</a></li>
+<li class="child"><a href="the-oremi-the-people-of-the-four-crowns.html">The Oremi</a></li>
+<li class="child"><a href="the-svirosi-children-of-the-dead-valley.html">The Svirosi</a></li>
+<li class="child"><a href="the-tameri-the-people-of-the-river.html">The Tameri</a></li>
+<li class="child"><a href="the-yavanan-the-people-of-the-far-shores.html">The Yavanan</a></li>
+</ul></details></li>
+<li class="nav-subgroup folded"><details><summary>Baju kin</summary><ul>
+<li class="child"><a href="the-monkey-folk-the-furred-halfmen.html">The Monkey-Folk</a></li>
+</ul></details></li>
+<li class="nav-subgroup folded"><details><summary>Elatu kin</summary><ul>
+<li class="child"><a href="the-people-of-namgul-the-subjects-of-the-wonder-kings.html">The People of Namgul</a></li>
+<li class="child"><a href="the-uruda-the-numbered-dwarves.html">The Uruda</a></li>
+</ul></details></li>
+<li class="nav-subgroup folded"><details><summary>Izen kin</summary><ul>
+<li class="child"><a href="the-half-giants-of-onnoac-the-people-of-the-ring.html">The Half-Giants of Onnoac</a></li>
+<li class="child"><a href="the-halflings-of-sagaran-the-apple-valley-folk.html">The Halflings of Sagaran</a></li>
+<li class="child"><a href="the-pelgasians-the-people-of-the-sea-caves.html">The Pelgasians</a></li>
+</ul></details></li>
+<li class="nav-subgroup folded"><details><summary>Kulma kin</summary><ul>
+<li class="child"><a href="the-dream-hunters-the-nehkat.html">The Dream Hunters</a></li>
+<li class="child"><a href="the-river-goblins-the-unruled.html">The River Goblins</a></li>
+</ul></details></li>
+<li class="nav-subgroup folded"><details><summary>Nashwa kin</summary><ul>
+<li class="child"><a href="the-fire-born-the-red-folk-of-the-city-of-brass.html">The Fire-Born</a></li>
+<li class="child"><a href="the-highlanders-of-qada-the-keepers-of-the-stair.html">The Highlanders of Qada</a></li>
+<li class="child"><a href="the-kel-melh-the-fire-salt-dwarves.html">The Kel Melh</a></li>
+<li class="child"><a href="the-opalescent-sisters-the-families-of-the-reef.html">The Opalescent Sisters</a></li>
+<li class="child"><a href="the-vamani-the-keepers-of-the-line.html">The Vamani</a></li>
+</ul></details></li>
+<li class="nav-subgroup folded"><details><summary>Oremi kin</summary><ul>
+<li class="child"><a href="the-aretites-the-people-of-the-shut-valleys.html">The Aretites</a></li>
+<li class="child"><a href="the-arunes-the-northern-oremi.html">The Arunes</a></li>
+<li class="child"><a href="the-ascetics-of-the-peaks-the-keepers-of-the-rolls.html">The Ascetics of the Peaks</a></li>
+<li class="child"><a href="the-bear-tribes-the-people-of-the-brown-one.html">The Bear Tribes</a></li>
+</ul></details></li>
+<li class="nav-subgroup folded"><details><summary>Svir kin</summary><ul>
+<li class="child"><a href="the-baltans-the-stopped-short.html">The Baltans</a></li>
+<li class="child"><a href="the-gani-the-horse-tribes.html">The Gani</a></li>
+<li class="child"><a href="the-hill-tribes-the-old-stock.html">The Hill Tribes</a></li>
+</ul></details></li>
+<li class="nav-subgroup folded"><details><summary>The Blooded</summary><ul>
+<li class="child"><a href="the-half-elves-the-heirs-of-the-lost-crown.html">The Half-Elves</a></li>
+<li class="child"><a href="the-ilmaqi-the-moonblooded.html">The Ilmaqi</a></li>
+<li class="child"><a href="the-qaryami-the-wrack-elves.html">The Qaryami</a></li>
+<li class="child"><a href="the-sallutu-those-who-lie-down.html">The Sallutu</a></li>
+<li class="child"><a href="the-whalebone-tribes-the-elves-of-atmatan.html">The Whalebone Tribes</a></li>
+</ul></details></li>
+<li class="nav-subgroup folded"><details><summary>Outside the families</summary><ul>
+<li class="child"><a href="the-byagri-the-striped-folk.html">The Byagri</a></li>
+<li class="child"><a href="the-free-orcs-the-burned-brand.html">The Free Orcs</a></li>
+<li class="child"><a href="the-gnomes-of-sushan-the-menders.html">The Gnomes of Sushan</a></li>
+<li class="child"><a href="the-hollowborn-the-quiet-souls.html">The Hollowborn</a></li>
+<li class="child"><a href="the-little-dreamers-the-laughing-goblins.html">The Little Dreamers</a></li>
+<li class="child"><a href="the-muskmen-the-hunters-nothing-fears.html">The Muskmen</a></li>
+<li class="child"><a href="the-northern-orcs-the-sold-legions.html">The Northern Orcs</a></li>
+<li class="child"><a href="the-old-clans-the-unblooded-elves.html">The Old Clans</a></li>
+<li class="child"><a href="the-sayis-the-dragon-grooms.html">The Sayis</a></li>
+<li class="child"><a href="the-serpent-marked-the-lords-of-the-great-serpent.html">The Serpent-Marked</a></li>
+</ul></details></li>
+<li class="nav-group">Bloods</li>
+<li><a href="orcs-the-forged.html">Orcs</a></li>
+<li><a href="elves-the-old-clans-and-the-taught.html">Elves</a></li>
+<li><a href="dwarves-the-oath-carvers-and-the-scattered.html">Dwarves</a></li>
+<li><a href="halfmen-the-small-folk.html">Halfmen</a></li>
+<li><a href="the-hollowborn-and-other-half-bloods.html">Half-Bloods</a></li>
+<li><a href="vergeborn-the-changed-lines.html">Vergeborn</a></li>
+<li><a href="changelings-the-half-made.html">Changelings</a></li>
+<li><a href="beastmen-and-the-lizard-folk.html">Beastmen and the Lizard-Folk</a></li>
+<li><a href="giants-and-cyclopes-the-tall-folk.html">Giants and Cyclopes</a></li>
+<li><a href="the-elder-races-the-peoples-before.html">The Elder Races</a></li>
+<li class="nav-group">Tongues and Faiths</li>
+<li><a href="tongues-of-the-world.html">Tongues of the World</a></li>
+<li class="parent"><a href="faiths-of-the-world.html">Faiths of the World</a></li>
+<li class="child folded"><a href="the-celestial-hierarchy.html">The Celestial Hierarchy</a></li>
+<li class="child folded"><a href="the-high-house.html">The High House</a></li>
+<li class="child folded"><a href="hirahwa.html">Hir&#x27;ahwa</a></li>
+<li class="child folded"><a href="odulbide-the-blood-road.html">Odulbide</a></li>
+<li class="child folded"><a href="the-twelve-hours.html">The Twelve Hours</a></li>
+<li class="child folded"><a href="pana-the-wager.html">Pana</a></li>
+<li class="child folded"><a href="the-river-and-the-field.html">The River and the Field</a></li>
+<li class="child folded"><a href="the-old-way-of-sekrom.html">The Old Way of Sekrom</a></li>
+<li class="child folded"><a href="the-dual-faced-gods-of-the-imanen.html">The Dual-Faced Gods of the Imanen</a></li>
+<li class="child folded"><a href="the-carved-oath.html">The Carved Oath</a></li>
+<li class="child folded"><a href="the-geshtic-mysteries.html">The Geshtic Mysteries</a></li>
+<li class="child folded"><a href="the-temple-of-gydraz.html">The Temple of Gydraz</a></li>
+<li class="child folded"><a href="the-rites-of-the-twin-serpent.html">The Rites of the Twin Serpent</a></li>
+<li class="child folded"><a href="the-night-faith-of-somayt.html">The Night Faith of Somayt</a></li>
+<li class="child folded"><a href="muryssa-the-dream-tide.html">Muryssa</a></li>
+<li class="nav-group">Powers and Trade</li>
+<li><a href="movers-of-the-world.html">Movers of the World</a></li>
+<li><a href="organizations.html">Organizations</a></li>
+<li><a href="trade-goods.html">Trade Goods</a></li>
+<li class="nav-group">Inner Sea</li>
+<li class="parent"><a href="the-heartland.html">The Heartland</a></li>
+<li class="child folded"><a href="pergos-the-city-under-the-star.html">Pergos</a></li>
+<li class="child folded"><a href="pergos-districts.html">Districts</a></li>
+<li class="child folded"><a href="pergos-people.html">People</a></li>
+<li class="child folded"><a href="pergos-at-the-table.html">At the Table</a></li>
+<li class="child folded"><a href="agerna-the-winter-port.html">Agerna</a></li>
+<li class="child folded"><a href="irsalatar-the-leased-city.html">Irsalatar</a></li>
+<li class="child folded"><a href="navigard-the-coffin-port.html">Navigard</a></li>
+<li class="child folded"><a href="ankort-the-last-safe-harbour.html">Ankort</a></li>
+<li class="child folded"><a href="verges-of-heartland.html">Verges of the Heartland</a></li>
+<li class="child folded"><a href="kernavad-the-last-stilts.html">Kernavad</a></li>
+<li class="parent"><a href="the-sea-cities.html">The Sea Cities</a></li>
+<li class="child folded"><a href="ausona-the-golden-city.html">Ausona</a></li>
+<li class="child folded"><a href="sontagor-the-open-hand.html">Sontagor</a></li>
+<li class="parent"><a href="the-south-shore.html">The South Shore</a></li>
+<li class="child folded"><a href="sushan-the-city-of-eight-towers.html">Sushan of Gleaming Towers</a></li>
+<li class="child folded"><a href="sushan-districts.html">Districts</a></li>
+<li class="child folded"><a href="sushan-people.html">People</a></li>
+<li class="child folded"><a href="sushan-at-the-table.html">At the Table</a></li>
+<li class="child folded"><a href="awwadiya-the-twice-named-city.html">Awwadiya</a></li>
+<li class="child folded"><a href="thigrem-the-unbaked-city.html">Thigrem</a></li>
+<li class="child folded"><a href="the-second-heaven-the-humming-isles.html">The Second Heaven</a></li>
+<li class="child folded"><a href="verges-of-south-shore.html">Verges of the South Shore</a></li>
+<li class="child folded"><a href="twerlim-the-doorstep.html">Twerlim</a></li>
+<li class="parent"><a href="the-oaklands.html">The Oaklands</a></li>
+<li class="child folded"><a href="kerdon-the-city-of-coloured-smoke.html">Kerdon</a></li>
+<li class="child folded"><a href="sutegi-the-hall-of-the-cauldron.html">Sutegi</a></li>
+<li class="child folded"><a href="verges-of-oaklands.html">Verges of the Oaklands</a></li>
+<li class="child folded"><a href="sagast-the-long-table.html">Sagast</a></li>
+<li class="nav-group">North</li>
+<li class="parent"><a href="the-wolfmarch.html">The Wolfmarch</a></li>
+<li class="child folded"><a href="varnak-the-city-of-princes.html">Varnak</a></li>
+<li class="child folded"><a href="varnak-districts.html">Districts</a></li>
+<li class="child folded"><a href="varnak-people.html">People</a></li>
+<li class="child folded"><a href="varnak-at-the-table.html">At the Table</a></li>
+<li class="child folded"><a href="verges-of-wolfmarch.html">Verges of the Wolfmarch</a></li>
+<li class="parent"><a href="the-thunder-hills.html">The Thunder Hills</a></li>
+<li class="child folded"><a href="zimaun-the-winter-queens-port.html">Zimaun</a></li>
+<li class="child folded"><a href="verges-of-thunder-hills.html">Verges of the Thunder Hills</a></li>
+<li class="parent"><a href="the-hungering-white.html">The Hungering White</a></li>
+<li class="child folded"><a href="jangota-the-ice-port.html">Jängota</a></li>
+<li class="child folded"><a href="verges-of-hungering-white.html">Verges of the Hungering White</a></li>
+<li class="nav-group">East</li>
+<li class="parent"><a href="the-pilgrim-coast.html">The Pilgrim Coast</a></li>
+<li class="child folded"><a href="khantaru-the-dry-shod-port.html">Khantaru</a></li>
+<li class="child folded"><a href="marsat-the-lawful-market.html">Marsat</a></li>
+<li class="child folded"><a href="verges-of-pilgrim-coast.html">Verges of the Pilgrim Coast</a></li>
+<li class="parent"><a href="the-lands-under-the-sun.html">The Lands Under the Sun</a></li>
+<li class="child folded"><a href="kibabar-the-noon-city.html">Kibabar</a></li>
+<li class="child folded"><a href="verges-of-lands-under-the-sun.html">Verges of the Lands Under the Sun</a></li>
+<li class="child folded"><a href="geyaan-the-thieves-landing.html">Geyaan</a></li>
+<li class="child folded"><a href="kagal-sig-the-low-gate.html">Kagal-sig</a></li>
+<li class="parent"><a href="the-wyrm-sea.html">The Wyrm Sea</a></li>
+<li class="child folded"><a href="verges-of-wyrm-sea.html">Verges of the Wyrm Sea</a></li>
+<li class="child folded"><a href="barsag-under-cliff-the-cold-ledges.html">Barsag Under-Cliff</a></li>
+<li class="child folded"><a href="karabba-the-harbour-of-told-names.html">Karabba</a></li>
+<li class="nav-group">South</li>
+<li class="parent"><a href="the-red-desert.html">The Red Desert</a></li>
+<li class="child folded"><a href="the-city-of-brass.html">The City of Brass</a></li>
+<li class="child folded"><a href="verges-of-red-desert.html">Verges of the Red Desert</a></li>
+<li class="child folded"><a href="anukhra-the-last-well.html">Anukh&#x27;ra</a></li>
+<li class="parent"><a href="the-coils.html">The Coils</a></li>
+<li class="child folded"><a href="kesrang-the-city-under-scaffold.html">Kesrang</a></li>
+<li class="child folded"><a href="ngram-the-hooded-rock.html">Ngram</a></li>
+<li class="nav-group">West</li>
+<li class="parent"><a href="the-storm-coast.html">The Storm Coast</a></li>
+<li class="child folded"><a href="marigard-the-dreaming-city.html">Marigard</a></li>
+<li class="child folded"><a href="zalapyra-the-half-drowned-city.html">Zalapyra</a></li>
+<li class="child folded"><a href="verges-of-storm-coast.html">Verges of the Storm Coast</a></li>
+<li class="child folded"><a href="razopyra-the-rope-post.html">Razopyra</a></li>
+<li class="child folded"><a href="tsung-the-captains-temple.html">Tsung</a></li>
+<li class="nav-group">Indexes</li>
+<li><a href="cities-and-hubs.html">Cities and Hubs</a></li>
+<li><a href="verges.html">Verges</a></li>
+<li><a href="nations-and-regions.html">Nations and Regions</a></li>
+<li><a href="a-to-z.html">A to Z</a></li>
+<li class="nav-group">Past the Edge</li>
+<li class="current"><a href="beyond-the-map.html">Beyond the Map</a><ul class="toc"><li class="d0"><a href="#north-the-endless-ice">North</a></li><li class="d0"><a href="#west-the-far-shores">West</a></li><li class="d0"><a href="#south-the-lost-lands">South</a></li><li class="d0"><a href="#east-the-lands-behind-the-morning">East</a></li></ul></li>
+<li><a href="realms-of-the-sheer.html">Realms of the Sheer</a></li>
+</ul></div>
+</nav>
+<main>
+<article class="page">
+
+<h1 id="beyond-the-map">Beyond the Map</h1><nav class="page-toc"><div class="page-toc-label">Contents</div><ol><li><a href="#north-the-endless-ice">North: the Endless Ice</a></li><li><a href="#west-the-far-shores">West: the Far Shores</a></li><li><a href="#south-the-lost-lands">South: the Lost Lands</a></li><li><a href="#east-the-lands-behind-the-morning">East: the Lands Behind the Morning</a></li></ol></nav>
+<p>The map in this book marks what a ship or a caravan can reach and come home from. Past that line the routes fail, as a road fails in drifting sand. There are only reports, and they come back like smoke on the wind.</p>
+<p>A report is worth its teller and no more. Yavanan captains, salt-bitten and sea-proud, have looked on the far shores with their own eyes, and will not speak of them sober. <a href="the-hungering-white.html#the-t-lvar-the-herd-ahead-of-the-wind">Tälvar</a> herders are exact as a knife's edge about the ice so far as their herds range; past that they repeat their grandmothers. The dragon-kings, high on the wind, see further than any, and tell only what flatters them. Baju storykeepers hold the oldest tales of the south, and may quietly alter them in the holding. The First Tribe tell theirs in chapters that have no words, and so none can question them. Older than all of these are the carvings of the old race, and no one alive reads them well.</p>
+<h2 id="north-the-endless-ice">North: the Endless Ice</h2>
+<p>The <a href="the-hungering-white.html">Hungering White</a> is Golod's country, a realm of wind and famine and iron cold, and <a href="jangota-the-ice-port.html">Jängota</a> is its last port. North of the ice port the frozen sea lies like a shroud. It is the winter road of the <a href="the-hungering-white.html#the-t-lvar-the-herd-ahead-of-the-wind">Tälvar</a>, yet they follow it only so far as their reindeer can feed. Past that the white rolls on beneath the stars, silent and shadowless. None has found its far side, and the herders do not believe it has one.</p>
+<h3 id="pidj-ng-the-cliff-without-thaw">Pidjäng, the Cliff Without Thaw</h3>
+<p class="note"><em>"Nine days it stands before you, pale and vast on the rim of the world, ere ever you reach it; and on the tenth day you know it for no cloud."</em></p>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Where</strong></td><td>North of Jängota across the frozen sea, three bitter months by sled in a good winter. The Tälvar turn their herds at the first blue ice, a month short of it</td></tr><tr><td><strong>Who tells of it</strong></td><td>The rock-ice cutters of Jängota, frost-scarred folk who call their own blue ice a chip of it. Tälvar shamans, who have a rule and no story: reindeer will not tread blue ice, and a herder goes where the herd goes</td></tr><tr><td><strong>What is said</strong></td><td>A cliff of <a href="trade-goods.html#rock-ice">rock ice</a>, higher than any temple, marches east and west past the end of sight, blue-gleaming under the cold stars. In places it is clear as glass, and shapes stand within it like flies in amber: beasts, sleds, people upright as if walking. The Jängota say it dams Golod's wind upon the plain and must never be cut. The Tälvar say the wind is born at its foot. Both say that whoever lays a bare hand on it goes home pale-haired and is never warm again</td></tr><tr><td><strong>What comes from there</strong></td><td>A block of rock ice the height of a door, traded south by a Tälvar band for iron, and a man standing within it, silent and upright. It waits in a snow cellar at Jängota, where the law cannot decide whether he is one of their dead, an outlaw or a guest</td></tr><tr><td><strong>Who wants to go</strong></td><td>House Gardna of <a href="varnak-the-city-of-princes.html">Varnak</a>, whose gold-greedy merchants pay the ice port's price for rock ice and hunger for a source that no one owns</td></tr></tbody></table></div>
+<p id="hooks" data-term><strong>Hooks:</strong></p>
+<ul><li id="the-standing-man" data-term><strong>The standing man.</strong> The judges of Jängota want the man in the block named before the summer melt opens the cellar. If he is their kin he must be eaten; if he is not, he must go back where he came from. They will pay in rock ice for adventurers to sled him north and set him back in the cliff. A Gardna factor will pay more to see the block lost on the road to Varnak. On warm days the man's eyes have moved.</li><li id="onto-the-blue" data-term><strong>Onto the blue.</strong> A Tälvar band's herd bolted north onto blue ice in a storm, dragging two sleds with children lashed aboard. No herder will follow. The band turns to outsiders, who know too little to be afraid, and offers a winter's ivory.</li></ul>
+<details class="underneath"><summary>Underneath</summary><p>Pidjäng is the rim of a cold-aspected verge, the largest in the north. Rock ice is water the verge has stilled, and what it holds is stilled with it, not killed: the figures stand at the lip of the Sheer, and one in a great many could be drawn back by a strong enough anchor, such as living kin who know their name. Golod has no hand in it, though his wind does not blow there, and nobody knows why.</p></details>
+<h3 id="the-valkad-the-herd-without-herders">The Valkad, the Herd Without Herders</h3>
+<p class="note"><em>"Count the tracks, stranger, where they lie dark upon the snow. If there are more deer than any camp could own, and no sled lines beside them, turn back; turn back while the choice is yours."</em></p>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Where</strong></td><td>No fixed place. It walks a vast circuit of the plain north and east of the Tälvar grounds, more than a year in the closing, and it crosses their northern pastures in thin winters</td></tr><tr><td><strong>Who tells of it</strong></td><td>Every Tälvar band. The stockades of the Winter Lot have watched it pass, white and endless, and barred their gates</td></tr><tr><td><strong>What is said</strong></td><td>Reindeer beyond counting, white and unnotched of ear, walking nose to tail like a river of ghosts and never halting to graze. Herders who went after their beasts have been seen seasons later, walking in the midst of it, taller than they were. Some bands hold that it is Golod's own herd and he the herder. Others say it has no herder, and that this is worse</td></tr><tr><td><strong>What comes from there</strong></td><td>A white cow reindeer bearing the ear-notches of a band that vanished thirty winters gone. She walked into a Tälvar camp, and was sold south to the bull-pens of House Mitrena at Varnak. She has not eaten since she came, and has not grown thin</td></tr><tr><td><strong>Who wants to go</strong></td><td>The hungry wolves of the Ginakt clan. It is the most meat in the north, and they see no further than that. Their orc chief has said no, and neither chief may rule alone</td></tr></tbody></table></div>
+<p id="hooks-2" data-term><strong>Hooks:</strong></p>
+<ul><li id="the-notched-cow" data-term><strong>The notched cow.</strong> Mitrena's cattle will not feed in the pens near her, and the stockmen want her gone before the bull festival. A Tälvar woman has walked south to say the notches are her grandfather's; she means to turn the cow loose and follow her home. Both are hiring.</li><li id="turning-the-herd" data-term><strong>Turning the herd.</strong> This winter the circuit runs through the pasture of three camps and past a Winter Lot stockade. A shaman swears the herd will turn if its lead beast is slain. The village chief offers guest-right until the thaw to any who will try, and all men know what that hospitality is.</li></ul>
+<details class="underneath"><summary>Underneath</summary><p>The Valkad is made of the herds of every camp the cold has taken, and the tall walkers in its middle are herders and Winter Lot chiefs who lost their minds. It does not graze because it is hungry in Golod's way: in spring its track is bare of lichen, hares and anything else that was slow. It has no lead animal and follows the wind. The notched cow is a piece of it that strayed, and the herd has begun to bend south after her.</p></details>
+<h3 id="p-ivm-the-summer-camp">Päivmä, the Summer Camp</h3>
+<p class="note"><em>"Past the place where the wind is born there is grass, green and deep under a kinder sky. Your grandmother is there. She has a tent, and all her teeth."</em></p>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Where</strong></td><td>North, "past the wind". You walk until the wind is at your back. The old who walk out into the snow walk north</td></tr><tr><td><strong>Who tells of it</strong></td><td>Tälvar parents tell it to children, and to the old on their last night in camp. The fur traders of Varnak take it for a true valley, and have drawn it on three maps in three places</td></tr><tr><td><strong>What is said</strong></td><td>A windless valley, green in the heart of the white, where snow never lies and hot water wells out of the ground. The old who walked out dwell there in tents, whole again, and their herds are fat and sleek. Some hold that you arrive only if you set out with nothing, no food and no furs. One trader swears he has seen steam standing like a pale tower on the northern horizon</td></tr><tr><td><strong>What comes from there</strong></td><td>A child's hide boot, new-sewn, in the stitch of a grandmother who walked out six winters before. It was found tied to a sled in the grey of dawn. The band's shaman wears it on a cord and will hear no talk of it</td></tr><tr><td><strong>Who wants to go</strong></td><td>The hearth-priests of Hesna at Varnak. A camp whose fires have never died would be the oldest hearth in the north, and an anchor in a land that has none</td></tr></tbody></table></div>
+<p id="hooks-3" data-term><strong>Hooks:</strong></p>
+<ul><li id="the-grandmothers-trail" data-term><strong>The grandmother's trail.</strong> A fur factor of Varnak married into a Tälvar band. His wife's mother has walked out, as custom demands, and his wife has gone after her. He will pay well to have both brought back before the next snow fills the tracks.</li><li id="the-map-seller" data-term><strong>The map-seller.</strong> In Varnak's fur market a man sells maps to Päivmä, and hope with them. His best buyers are Winter Lot folk who drew the black stone and fled. Twenty have gone north on his word. Their chief wants them back before the dark months, for a village that cannot pay its lot starves entire.</li></ul>
+<details class="underneath"><summary>Underneath</summary><p>There is no camp. A month north the walkers' road ends at the Sitting Ground, hundreds of dead seated in rows and facing north. The boot was sewn by a grandmother who sat down there and got up again as one of Golod's, and she has been back to the camp more than once. The steam is real. A hot spring lies four days past the Sitting Ground with nothing living beside it, and nobody has ever walked that far with nothing.</p></details>
+<h2 id="west-the-far-shores">West: the Far Shores</h2>
+<p>The far shores lie westward beyond the storm sea, the homeland of the Yavanan. The wrack elves founded civilisation there of old, with Oremi exiles of the desert coast to people it, and it still stands, old and heavy with riches. But the verge storms are slowly eating it, as the tide eats a tower of sand. The western sea is all but impossible to cross, so what is known of the far shores is what has come out of them: younger sons, whole ship-clans, and a silence. Ask a Yavanan about home and he turns the talk elsewhere. There is no better evidence.</p>
+<h3 id="mulapyra-the-mother-of-harbours">Mulapyra, the Mother of Harbours</h3>
+<p class="note"><em>"Seven harbours, one within the other like the rings of a jewelled cup, and a bronze roof on every house, burning in the sunset. A man could walk from deck to deck for a day and never wet his feet. Why would anyone leave such a place? Drink your wine."</em></p>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Where</strong></td><td>Due west of <a href="the-storm-coast.html#samuthra-the-storm-chasers-isle">Samuthra</a> across the grey fury of the storm sea. Sixty days with luck. The ship-clans who made the crossing east count a hundred or more, and they do not count the ships that set out beside them</td></tr><tr><td><strong>Who tells of it</strong></td><td>The Yavanan of Samuthra and <a href="the-sea-cities.html#penkort-the-fifth-city">Penkort</a>, who have never seen it and have it from their grandfathers. The sea-worn ship-clans of <a href="the-storm-coast.html#nabatira-the-landfall">Nabatira</a>, who have seen it and say least</td></tr><tr><td><strong>What is said</strong></td><td>Mother-city of every Yavanan, bronze-roofed and sea-girdled, raised by the wrack elves around seven ringed harbours. Samuthrans say it stands as it ever did, and that they will go home rich. The children of Nabatira skip to a counting rhyme with five harbours in it. The newest arrivals say three. No one says where the others went</td></tr><tr><td><strong>What comes from there</strong></td><td>A sealed letter from its council in the wrack-elf hand, eleven years old. It begs Samuthra for edgemen, hearth-priests and grain. No answer was ever voted</td></tr><tr><td><strong>Who wants to go</strong></td><td>The Yavanan queen of <a href="the-sea-cities.html#kanna-the-singing-shore">Kanna</a>. Her mother's house is in Mulapyra, if it still stands; and a queen who brought her kin out of the storm would be a queen with a people of her own</td></tr></tbody></table></div>
+<p id="hooks-4" data-term><strong>Hooks:</strong></p>
+<ul><li id="the-answer" data-term><strong>The answer.</strong> A party of boat-owners in Samuthra would see the letter answered at last: one ship, with grain, goblin edgemen and a priest of Hesna. Another party says any ship that wins through will come back leading ten thousand hungry voters. Both are hiring.</li><li id="the-harbour-keys" data-term><strong>The harbour keys.</strong> Out of the storm sea a ship-clan has come to land at Nabatira, bearing the bronze chain-keys of Mulapyra's fourth harbour. The clan-mother says the harbour is gone, that her clan is therefore its whole lawful council, and that by the old law Samuthra owes it a seat. Samuthra wants the keys to vanish.</li></ul>
+<details class="underneath"><summary>Underneath</summary><p>Mulapyra stands, with three harbours left of seven. Its council draws lots for which ship-clans must sail east, and swears each one not to return until it is sent for. No clan has been sent for. That oath, more than shame, is why the Yavanan do not speak of going home. The cause of all of it is Grang's machinery, and nobody on either shore knows.</p></details>
+<h3 id="nistaranka-the-waveless">Nistaranka, the Waveless</h3>
+<p class="note"><em>"Flat as a plate it lay, ten miles across, bright and still as a silver mirror, and the storm standing round it like a black wall. A tower with no door rises in the midst. Somebody lives in it. There was washing on a line."</em></p>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Where</strong></td><td>Two days off the far shore, south of Mulapyra</td></tr><tr><td><strong>Who tells of it</strong></td><td>The storm chasers of Samuthra, who have it from ship-clans that sheltered there. The wrack elves of the west coasts, who claim it proudly as their own work and can name the family that keeps it</td></tr><tr><td><strong>What is said</strong></td><td>A wrack-elf tower rises sheer out of deep water, lone as a spear planted in the sea, and for miles around it the waves lie hushed in any weather. In that glassy calm rafts and old hulls have been lashed together into a floating town of thousands. The wrack elves say a line of their kin still keeps it and rings a bell at each tide. The Yavanan say the tower is empty and the bell rings itself. Some say the circle shrinks every year, and that each winter the town cuts loose its outermost rafts to the storm</td></tr><tr><td><strong>What comes from there</strong></td><td>A bronze bell the size of a fist, wrack-elf work. Rung, it lays the swell flat as beaten metal for a ship's length around, for as long as the ringer's arm lasts. The prince of House Aldiya keeps it at <a href="varnak-the-city-of-princes.html">Varnak</a> and has had it rung twice</td></tr><tr><td><strong>Who wants to go</strong></td><td>House Aldiya, sea-proud and grasping. A tower of its own would make the sea lane to <a href="the-oaklands.html#miglana-the-timber-coast">Miglana</a> Aldiya's for ever. It wants a keeper who knows the craft, willing or not</td></tr></tbody></table></div>
+<p id="hooks-5" data-term><strong>Hooks:</strong></p>
+<ul><li id="a-keeper-for-miglana" data-term><strong>A keeper for Miglana.</strong> Aldiya is fitting out a ship to fetch back a tower-keeper. A child of the line would serve. The wrack-elf holds of the west coast have heard, and name it kin-stealing; they will pay the same crew to carry a warning instead.</li><li id="the-bells-twin" data-term><strong>The bell's twin.</strong> The small bell at Varnak has begun to ring of itself at each turn of the tide. A wrack-elf elder says it answers the great bell, which is rung so only when the tower calls its kin home. Someone must bear the bell west or silence it, and the prince will suffer neither.</li></ul>
+<details class="underneath"><summary>Underneath</summary><p>The tower is one of the lesser places of power the wrack elves drew on, and the only one still tended. One family has kept it since the fall by a rule the rest of their people forgot: take less than the tide brings. They do not know that something far to the east undoes a little more of their work each year. The family is down to a grandmother and two children, and she is ringing for help.</p></details>
+<h3 id="saladiba-the-walking-isle">Saladiba, the Walking Isle</h3>
+<p class="note"><em>"We raised it going out, with its beacon burning on the rock; and we raised it again coming home, eight hundred miles apart. Same dwarves. Same dog."</em></p>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Where</strong></td><td>Nowhere twice. It is met in the storm sea between Samuthra and the far shores, most often in the second month out</td></tr><tr><td><strong>Who tells of it</strong></td><td>The ship-clans of Nabatira, several of whom owe it their lives. The handful of Harash in Samuthra, who call its people kin and send letters by any ship fool enough to sail west</td></tr><tr><td><strong>What is said</strong></td><td>A rock a mile long, storm-scarred and sea-wandering, with a harbour, a smoke-wreathed forge-town of dwarves and, on its height, a stump of red metal that is warm to the hand. On the rock above the harbour a golden sword burns day and night as a beacon. The dwarves mend hulls and ask no silver, only news, charcoal and brides. Some say no ship leaves with as many aboard as it brought</td></tr><tr><td><strong>What comes from there</strong></td><td>Ship-nails and fish-hooks of red metal that never tarnish, drawn from old hulls broken up at Nabatira. Samuthra's yards pay their weight in gold for them</td></tr><tr><td><strong>Who wants to go</strong></td><td>The Hounds of the <a href="the-heartland.html#the-rivats-the-muravit-isles">Rivats</a>. A Brand hung up as a harbour light is a lost Brand, and the order exists to find such</td></tr></tbody></table></div>
+<p id="hooks-6" data-term><strong>Hooks:</strong></p>
+<ul><li id="the-hounds-charter" data-term><strong>The Hounds' charter.</strong> The Hounds are chartering a storm chaser to find the island and strike down its light. The Harash of Samuthra say that without the light no ship-clan will ever find the island again, and no one will cross.</li><li id="a-keels-worth-of-nails" data-term><strong>A keel's worth of nails.</strong> A Samuthran shipwright wants enough of the red nails for one hull. The dwarves trade for charcoal and brides. He has the charcoal. A Harash woman of Samuthra offers to go as the bride if someone will carry her, and her family has sworn to sink the ship that does.</li></ul>
+<details class="underneath"><summary>Underneath</summary><p>The island is the crown of one of the broken western pillars, the same one the <a href="trade-goods.html#orichalcum">orichalcum</a> swords were cut from. The Harash who quarried it never left. A broken pillar still steadies the ground it stands in but no longer pins that ground to the world, so the island holds together and wanders. These Harash have lost the art of forging the red metal and only cold-hammer its scraps. They are too few to go on, which is why they ask for brides, and why a skilled passenger is sometimes not allowed to leave.</p></details>
+<h2 id="south-the-lost-lands">South: the Lost Lands</h2>
+<p>The <a href="the-coils.html">Coils</a> are the southern edge of the map. The <a href="the-coils.html#the-shed-skin">Shed Skin</a> is the hilltops of the sunken serpent lands, lifting like bones above the swell, and the First Tribe say their homeland lies under that sea. South of all this, men say, the serpent people and the fishmen both once held outposts of old, in lands now lost. The histories of the <a href="the-coils.html#the-isle-of-a-hundred-tongues">Isle of a Hundred Tongues</a> say so. So does one carving of the old race in the palace at <a href="the-south-shore.html#thamana-the-six-season-land">Thamana</a>: a coast south of every known coast, with small figures on the land and other figures in the water. From the Great Serpent a current sets south, strong and dark as a river of night, and sailors call it the Southing.</p>
+<h3 id="lhangruk-the-kept-shore">Lhangruk, the Kept Shore</h3>
+<p class="note"><em>"Down to the black beach they came singing, soft-eyed and unafraid, and helped us load them. Thirty years I have plied this trade, and I was sick over the rail."</em></p>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Where</strong></td><td>South of the Great Serpent, fifty days on the Southing, then east along a black coast. The voyage home against the current is twice as long</td></tr><tr><td><strong>Who tells of it</strong></td><td>Slavers, mostly Yavanan, who sell to the <a href="the-city-of-brass.html">City of Brass</a>. First Tribe storykeepers, who have a chapter without words about it and grow angry when asked what it means</td></tr><tr><td><strong>What is said</strong></td><td>A low black shore under a brazen sky, terraced in basalt and pierced with doors no higher than a man's knee. Men and halfmen dwell there: sleek, unscarred and unafraid, weaponless and chiefless. Every dusk they sing at the small doors and leave food on the sills, and by morning it is gone. Some slavers call them the easiest captives in the world, who die within a month of nothing at all. Others say no ship that loaded there ever made port, and that the first lot are liars</td></tr><tr><td><strong>What comes from there</strong></td><td>One woman of the shore, alive at the Geldic Harbor three years after she was sold, the only one known to have lived. The Great Serpent's buyers have bid ten times her price, and she greets the serpent-marked as one servant greets another</td></tr><tr><td><strong>Who wants to go</strong></td><td>The emperor of the Great Serpent. A people who serve by nature, kneeling to him where the world can see, would make his lords heirs in fact</td></tr></tbody></table></div>
+<p id="hooks-7" data-term><strong>Hooks:</strong></p>
+<ul><li id="the-singer" data-term><strong>The singer.</strong> One woman of the Kept Shore lives, and three parties want her. A First Tribe guard captain says she is kin and must go home. Her owner will not sell until he learns why she lived when the rest died. The Serpent's buyers want her for the court. Each will pay to have her stolen from the other two.</li><li id="the-fleet" data-term><strong>The fleet.</strong> The emperor is hiring foreign captains to fetch him a thousand of the Kept, for his own lords are poor sailors. The First Tribe have heard. Their storykeepers want a ship to reach that beach first, and will not say what they mean to do there.</li></ul>
+<details class="underneath"><summary>Underneath</summary><p>Lhangruk was an outpost of the serpent people: a household, not a fortress. The Kept descend from men and halfmen bred there for gentleness and song, and they have never stopped serving. What takes the food is lizard-folk, the serpent people's own sunken descendants, living in the burrows as animals. Away from the doors the Kept stop eating. The singer lives because she feeds a wall-lizard on her owner's sill each dusk. The First Tribe's wordless chapters are the masters' herding-calls, and a storykeeper who performed them on that shore would be obeyed by everyone on it.</p></details>
+<h3 id="mengmhe-the-sleeping-water">Mengmhe, the Sleeping Water</h3>
+<p class="note"><em>"No wind, no swell, the sails hanging dead as grave-cloths, and weed like a meadow on the water. We all dreamed one dream that night. No man said so until <a href="sushan-the-city-of-eight-towers.html">Sushan</a>, and then none would stop."</em></p>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Where</strong></td><td>South-west of the mouth of the <a href="the-south-shore.html#the-seam">Seam</a>, out of sight of any coast. The <a href="the-coils.html#the-shell-born-the-hour-of-the-shore">Shell-Born</a> put it at fifty days, by a star they will not name to landsmen</td></tr><tr><td><strong>Who tells of it</strong></td><td>The Shell-Born, who skirt it. Slaver crews paid off at Sushan. <a href="the-oaklands.html#gaxar-the-salt-coast">Gaxar</a> captains, who call it "the still part of the wet" and say nothing more</td></tr><tr><td><strong>What is said</strong></td><td>A dead calm over clear water, still as the breath held before a blow. Beneath the keel, terraces go down in a spiral like the inside of a shell, too even for any reef. All who sleep there dream one dream: a sea with no land in it, and something vast turning over. Some crews have seen pale lights climbing the terraces at night. The Shell-Born keep two rules: never let a lead-line touch the bottom, and never sleep there twice</td></tr><tr><td><strong>What comes from there</strong></td><td>A Shell-Born man who was born on deck in that calm. His people may walk freely only on the beach of their birth, and he has none, so his bare foot has never touched ground. He dreams the dream every night, and draws the spiral in spilled water unknowing</td></tr><tr><td><strong>Who wants to go</strong></td><td>The king of Budon, whose line goes mad with nightmares above drowned Lerinthos. He believes that whatever troubles his sleep takes its orders from the Sleeping Water, and that a king may treat with a king</td></tr></tbody></table></div>
+<p id="hooks-8" data-term><strong>Hooks:</strong></p>
+<ul><li id="the-kings-embassy" data-term><strong>The king's embassy.</strong> The chamberlain of Budon is hiring a ship, and hands who can go without sleep. The king's heir is paying for the ship to lose its way: to the Muravit an embassy to the deep is worship, and they would burn Budon for it.</li><li id="his-own-beach" data-term><strong>His own beach.</strong> The deck-born man is dying, and by his people's law he must die where he was born. No Shell-Born boat will take him. He can find the calm with his eyes shut, and offers that as his fare. He means to step off onto his beach, forty fathoms down.</li></ul>
+<details class="underneath"><summary>Underneath</summary><p>The terraces are a holy place of the fishmen, older than their war with the serpent people, built in a shallow sea that has since deepened. A few fishmen remain, very old, and tend it. They do not come up and they take no one: those who go over the side go by themselves. The dream is the outer edge of Temtelu's own, the world before it had land. Budon's nightmares have nothing to do with this place, and the fishmen under Lerinthos answer to no one.</p></details>
+<h3 id="winkho-the-swallowing-stair">Winkho, the Swallowing Stair</h3>
+<p class="note"><em>"The sea goes down by steps there, black and vast, down into the dark where no light follows. I tell you what I saw. Steps."</em></p>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Where</strong></td><td>The furthest south of any report: beyond Lhangruk, where the Southing ends. Sixty days from the Great Serpent</td></tr><tr><td><strong>Who tells of it</strong></td><td>Baju storykeepers of both ends. The eastern peoples tell it as the place where the history starts, and the western as the place where it stops. The heralds of the Great Serpent recite "Lord of the Stair" among the emperor's titles</td></tr><tr><td><strong>What is said</strong></td><td>A round bay miles across, cut in steps of black stone like the seats of some titan's theatre, each the height of a man, marching down under the water further than any diver has followed. The eastern Baju say the southern land drowned when the Stair was opened. The western Baju say it was built to drain the sea off the land, and failed. Both say that at low water gold gleams sullen on the wet steps</td></tr><tr><td><strong>What comes from there</strong></td><td>One gold tablet, thick as a thumb and wide as a palm, crusted with coral on one edge, in a script no one reads. It lies in the palace collection at Thamana, where it bought the sailor who carried it a way in</td></tr><tr><td><strong>Who wants to go</strong></td><td><a href="movers-of-the-world.html#nukhek-the-flesh-carver">Nukhek</a>, the Flesh-Carver, whose creatures hunt the secrets of the serpent people before anything else</td></tr></tbody></table></div>
+<p id="hooks-9" data-term><strong>Hooks:</strong></p>
+<ul><li id="nukheks-ship" data-term><strong>Nukhek's ship.</strong> Nukhek's creatures have seized a Yavanan ship and its crew at <a href="the-storm-coast.html#nabatira-the-landfall">Nabatira</a>, and now need a pilot who has been south. The Tribes of Yoon will pay any who can learn what he seeks there, and more to any who sees that the ship does not come back.</li><li id="the-next-tablet" data-term><strong>The next tablet.</strong> The high house of Thamana wants the tablet's neighbour: a carved figure runs off its edge and must go on upon another. The sailor who brought the first lives in <a href="thigrem-the-unbaked-city.html">Thigrem</a> and drinks. He says the tablets do not lie loose. He levered his off a step, and something in the water watched him do it and did nothing, which he liked least of all.</li></ul>
+<details class="underneath"><summary>Underneath</summary><p>The Stair is the largest inverted pyramid the serpent people ever cut, made on dry land that later sank. Its steps are faced with gold tablets, the fullest serpent archive left in the world, and Nukhek's gold plates are a few rows of it. The serpent people did nothing without a purpose, and the purpose of the pit is on no tablet a diver can reach: along the lowest step that bares at the spring ebb, the tablets were hammered blank with the serpents' own tools. The watcher is a single fishman. Its kind has kept an eye on the enemy's work since the long war, and it has never yet done more than look.</p></details>
+<h2 id="east-the-lands-behind-the-morning">East: the Lands Behind the Morning</h2>
+<p>The <a href="the-wyrm-sea.html">Wyrm Sea</a>, <a href="the-wyrm-sea.html#namgul-the-fractured-kingdoms">Namgul</a> and the Whalebone Isles are the eastern edge of the map, and the Dawn Isles are named the first land the sun touches, when it rises red and dripping from the sea. It is said that the elves came out of eastern lands some four thousand years ago, when the calamity was already six thousand years old. The unblooded clans kept the old tongue as they went westward: the Raven and Owl clans halted in <a href="verges-of-lands-under-the-sun.html#kaitona-the-bear-tribes-peninsula">Kaitona</a>, and the siren clans pressed on until they ran out of world. The Blooded peoples tell instead of teachers who came out of the Sheer. The priests of the Dawn Isles hold that nothing lies east of them but the sun's road, golden and empty, and that to say otherwise is an insult to the dawn.</p>
+<h3 id="kiyan-the-land-behind-the-morning">Kiyan, the Land Behind the Morning</h3>
+<p class="note"><em>"Out of the red dawn we came, with the salt on our lips and the house-posts lashed across two canoes. Go back? The posts face only one way."</em></p>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Where</strong></td><td>East of the Whalebone Isles and the Dawn Isles, over open ocean. The Raven clans say two moons' paddling with the sunrise on the bow</td></tr><tr><td><strong>Who tells of it</strong></td><td>The Raven clans, in the songs sung when a house-post is raised. The siren clans, at the other end of the world, keep one song with the same tune and other words. <a href="the-hungering-white.html#the-t-lvar-the-herd-ahead-of-the-wind">Tälvar</a> shamans have an old joke about cousins who went round the top of the world by boat and forgot how to herd</td></tr><tr><td><strong>What is said</strong></td><td>A forest shore of red trees taller than temple towers, on ground so quick that last stones would have to be moved daily, so none are set. Elves dwell there in plank houses, as the Ravens do, under crests no clan on the map carries. The Ravens say they left over a quarrel about a marriage. The Owls say the whole people was driven out, and will not say by what</td></tr><tr><td><strong>What comes from there</strong></td><td>The stern-board of the first canoe: a plank of red wood that grows nowhere on the map, carved with a long-necked, tusked beast that no one can name. It hangs in the oldest Raven house</td></tr><tr><td><strong>Who wants to go</strong></td><td>The library of <a href="the-sea-cities.html#aidnes-the-ringed-library">Aidnes</a>. Its scholars were the ones who marked that the old elf tongues and the winter peoples' speech share words, and they want a third witness</td></tr></tbody></table></div>
+<p id="hooks-10" data-term><strong>Hooks:</strong></p>
+<ul><li id="a-third-witness" data-term><strong>A third witness.</strong> A scholar of Aidnes has silver and letters, and needs a road through a breaking Empire, a Raven canoe crew and guards for both. The Dawn priests will sink any hull that heads east. Their rite rests on the Dawn Isles being the first land under the sun, and Kanlú needs that rite believed, so his soldiers will watch the shore as well.</li><li id="the-crest-nobody-carries" data-term><strong>The crest nobody carries.</strong> A canoe out of the east came ashore on the Raven coast last autumn. All its paddlers were dead but one, a young woman under an unknown crest who speaks the Raven tongue as great-grandmothers spoke it. She says her houses are emptying and she has come to fetch husbands and wives. Some of the young hear only this: a country with no legions in it.</li></ul>
+<details class="underneath"><summary>Underneath</summary><p>Kiyan is real. Before the calamity its people were ordinary men of the old northern stock, kin to the forebears of the winter peoples, which is where the shared words come from. The calamity made their country one of the quickest on earth. Those who could not bear it died or went sheer, generation after generation, and what was left is what the world calls elves. The ones who came west were not driven out. The quick ground feeds few, the houses were full, and the younger lines took to the canoes.</p></details>
+<h3 id="lamdath-the-first-lesson">Lamdath, the First Lesson</h3>
+<p class="note"><em>"You go in beneath that black and star-hung vault knowing your mother's name and the names of forty stars. You come out knowing four thousand stars."</em></p>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Where</strong></td><td>South and east of the Whalebone Isles, where the stars begin to go wrong as they do over the Wyrm Sea. A month's sail from the outermost isle, on a night course that Ilmaqi star-charts give and no daylight pilot can follow</td></tr><tr><td><strong>Who tells of it</strong></td><td>The Moonblooded of <a href="the-pilgrim-coast.html#somayt-the-unlit-isles">Somayt</a> and of the Whalebone Isles. It is the place in their creation story where the celestial beings stepped out of the Sheer</td></tr><tr><td><strong>What is said</strong></td><td>A roofless hall of black stone benches on a headland where it is always night, and the stars wheel over it cold as drawn steel. No teacher sits there; yet an elf who keeps the benches until the stars have gone round once hears the lesson, and rises a scribe, a healer or an astronomer of the first rank. The Ilmaqi say the pupils come home cold and correct and do not know their own kin. Whether a man can sit there is disputed. The accounts of men who tried all end with them still sitting</td></tr><tr><td><strong>What comes from there</strong></td><td>A star-chart on skin in the royal library of Somayt. It shows the known sky mirror-wise, as if drawn from behind the stars, with a course pricked through it</td></tr><tr><td><strong>Who wants to go</strong></td><td><a href="movers-of-the-world.html#ammaset-waker-of-the-engines">Ammaset</a>, Waker of the Engines. She read of it in that library before she left. She believes the scrolls she learned from are some pupil's notes, and she wants the lesson whole</td></tr></tbody></table></div>
+<p id="hooks-11" data-term><strong>Hooks:</strong></p>
+<ul><li id="the-princesss-pupils" data-term><strong>The princess's pupils.</strong> One of Ammaset's viziers is mustering an expedition: three elf students of the academy to sit the benches, and guards to bring them home whether or not they still know their names. The course is on a chart in Somayt, and her father the king would sooner burn the chart than lend it.</li><li id="the-one-who-came-back" data-term><strong>The one who came back.</strong> An Ilmaqi healer came back to the quarter in <a href="the-pilgrim-coast.html#nevmora-morina-in-exile">Nevmora</a> last year, sixty years after she sailed east and not a day older. She does not know her daughter, who is now older than she. The daughter will pay to learn what was taken from her mother and whether it can be had back.</li></ul>
+<details class="underneath"><summary>Underneath</summary><p>The headland lies in a night-aspected verge, at the place where the Lamadu set the first Moonblooded down when they brought them back out of the Sheer. The lesson was given in the Sheer; the verge caught its echo, as a verge keeps anything done in one spot for long enough, and repeats it in a tongue older than Ilmaqi. It fills a pupil by pushing something out, and what goes first is whatever tied them most closely to home. Men go sheer on the benches within the night. Ammaset is right about her scrolls.</p></details>
+<h3 id="balri-the-far-bank">Balri, the Far Bank</h3>
+<p class="note"><em>"No holds. No kings. The cliffs are white with bone, like the ramparts of a charnel city, and on every ledge broods a thing bigger than my father's dragon."</em></p>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Where</strong></td><td>The east shore of the Wyrm Sea, opposite the Thousand Holds and beyond the Navel. A dragon makes it in six days if it rests on the isle. No ship has crossed that sea and come back</td></tr><tr><td><strong>Who tells of it</strong></td><td>The dragon-kings, in the boasting-songs of their archaic High Speech. The heretics of <a href="the-pilgrim-coast.html#thuvan-the-dragon-heresy">Thuvan</a> repeat it as holy word</td></tr><tr><td><strong>What is said</strong></td><td>The east shore has verges thicker than any hold verge, and no one keeps them. Some kings say a rider who lands there is received by the dragons as a lord. Others say the dragons hunt riders before anything else, and that saddles hang from the cliffs like the trophies of a grim hunt. Some say dragons dwell there unridden, larger than any in the Holds. All agree that people walk that shore among the dragons unharmed, and that they are not riders</td></tr><tr><td><strong>What comes from there</strong></td><td>An old bull dragon that came out of the east two winters ago and settled on the Navel, where no violence may be done. It has a bronze ring on its foreleg, with the mark of a hold that fell three hundred years ago</td></tr><tr><td><strong>Who wants to go</strong></td><td>Every dragon-king whose verge has faded, since he must find a new one or die. The heretics of Thuvan as well, who believe Ah'wat's host is mustering there</td></tr></tbody></table></div>
+<p id="hooks-12" data-term><strong>Hooks:</strong></p>
+<ul><li id="the-landless-king" data-term><strong>The landless king.</strong> A king whose verge has failed means to move his whole hold east: dragons, household and herds, in relays over the Navel. He wants scouts to fly ahead on his two youngest dragons, and people who are not riders to parley with whoever dwells on that shore. His neighbours would sooner he stayed and was conquered. The Empire's envoys cannot afford a single king leaving, for the rest would follow.</li><li id="the-ring" data-term><strong>The ring.</strong> The priests of the Navel want the bronze ring read. A sellsword in <a href="the-lands-under-the-sun.html#ushuma-the-tribute-coast">Ushuma</a> claims descent from the fallen hold and says the bull is his by right. Somebody must climb up to the beast and look at its leg.</li></ul>
+<details class="underneath"><summary>Underneath</summary><p>The Wyrm Sea's verge is spreading east. Nothing on that shore was ever bound to the Empire, so its verges are not fading as the Holds' verges are. The dragons can tell, and the oldest have begun to leave. The people of the shore are unblooded elves, kin to Kiyan's, who can bear the ground, and the dragons mind them no more than deer. A hold that moved east would live. The Empire would lose its bargain with that king, and then with all of them.</p></details>
+</article>
+<footer class="pager"><a class="prev" href="a-to-z.html">← A to Z</a><a class="next" href="realms-of-the-sheer.html">Realms of the Sheer →</a></footer>
+</main>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sea Cities · Verge</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("verge-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+</head>
+<body class="section-setting">
+<header class="topbar">
+  <button class="menu-btn" aria-label="Open contents" aria-expanded="false">☰</button>
+  <a class="brand" href="index.html">Verge</a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search Verge" autocomplete="off" aria-label="Search Verge">
+    <div id="results" hidden></div>
+  </div>
+  <button class="theme-btn" type="button" aria-label="Switch to dark mode" title="Light or dark">☾</button>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Contents">
+<div class="nav-section"><div class="nav-label">Setting</div>
+<input class="nav-filter" type="search" placeholder="Type to filter" autocomplete="off" aria-label="Filter the contents">
+<ul>
+<li class="nav-group">The World</li>
+<li><a href="where-to-begin.html">Where to Begin</a></li>
+<li><a href="the-world.html">The World</a></li>
+<li><a href="timeline.html">Timeline</a></li>
+<li><a href="the-thirteen-lands.html">The Thirteen Lands</a></li>
+<li><a href="verges-and-anchors.html">Verges and Anchors</a></li>
+<li class="nav-group">Cultures</li>
+<li class="parent"><a href="peoples-of-the-world.html">Peoples of the World</a></li>
+<li class="nav-subgroup folded"><details><summary>The great families</summary><ul>
+<li class="child"><a href="the-baju-the-peoples-of-the-twelve-hours.html">The Baju</a></li>
+<li class="child"><a href="the-elatu-the-people-of-the-stair.html">The Elatu</a></li>
+<li class="child"><a href="the-haltami-the-oath-carvers.html">The Haltami</a></li>
+<li class="child"><a href="the-imanen-the-untaught.html">The Imanen</a></li>
+<li class="child"><a href="the-izenak-the-people-of-the-oak.html">The Izenak</a></li>
+<li class="child"><a href="the-kulmat-the-peoples-of-the-cold.html">The Kulmat</a></li>
+<li class="child"><a href="the-nashwa-the-peoples-of-the-tents.html">The Nashwa</a></li>
+<li class="child"><a href="the-oremi-the-people-of-the-four-crowns.html">The Oremi</a></li>
+<li class="child"><a href="the-svirosi-children-of-the-dead-valley.html">The Svirosi</a></li>
+<li class="child"><a href="the-tameri-the-people-of-the-river.html">The Tameri</a></li>
+<li class="child"><a href="the-yavanan-the-people-of-the-far-shores.html">The Yavanan</a></li>
+</ul></details></li>
+<li class="nav-subgroup folded"><details><summary>Baju kin</summary><ul>
+<li class="child"><a href="the-monkey-folk-the-furred-halfmen.html">The Monkey-Folk</a></li>
+</ul></details></li>
+<li class="nav-subgroup folded"><details><summary>Elatu kin</summary><ul>
+<li class="child"><a href="the-people-of-namgul-the-subjects-of-the-wonder-kings.html">The People of Namgul</a></li>
+<li class="child"><a href="the-uruda-the-numbered-dwarves.html">The Uruda</a></li>
+</ul></details></li>
+<li class="nav-subgroup folded"><details><summary>Izen kin</summary><ul>
+<li class="child"><a href="the-half-giants-of-onnoac-the-people-of-the-ring.html">The Half-Giants of Onnoac</a></li>
+<li class="child"><a href="the-halflings-of-sagaran-the-apple-valley-folk.html">The Halflings of Sagaran</a></li>
+<li class="child"><a href="the-pelgasians-the-people-of-the-sea-caves.html">The Pelgasians</a></li>
+</ul></details></li>
+<li class="nav-subgroup folded"><details><summary>Kulma kin</summary><ul>
+<li class="child"><a href="the-dream-hunters-the-nehkat.html">The Dream Hunters</a></li>
+<li class="child"><a href="the-river-goblins-the-unruled.html">The River Goblins</a></li>
+</ul></details></li>
+<li class="nav-subgroup folded"><details><summary>Nashwa kin</summary><ul>
+<li class="child"><a href="the-fire-born-the-red-folk-of-the-city-of-brass.html">The Fire-Born</a></li>
+<li class="child"><a href="the-highlanders-of-qada-the-keepers-of-the-stair.html">The Highlanders of Qada</a></li>
+<li class="child"><a href="the-kel-melh-the-fire-salt-dwarves.html">The Kel Melh</a></li>
+<li class="child"><a href="the-opalescent-sisters-the-families-of-the-reef.html">The Opalescent Sisters</a></li>
+<li class="child"><a href="the-vamani-the-keepers-of-the-line.html">The Vamani</a></li>
+</ul></details></li>
+<li class="nav-subgroup folded"><details><summary>Oremi kin</summary><ul>
+<li class="child"><a href="the-aretites-the-people-of-the-shut-valleys.html">The Aretites</a></li>
+<li class="child"><a href="the-arunes-the-northern-oremi.html">The Arunes</a></li>
+<li class="child"><a href="the-ascetics-of-the-peaks-the-keepers-of-the-rolls.html">The Ascetics of the Peaks</a></li>
+<li class="child"><a href="the-bear-tribes-the-people-of-the-brown-one.html">The Bear Tribes</a></li>
+</ul></details></li>
+<li class="nav-subgroup folded"><details><summary>Svir kin</summary><ul>
+<li class="child"><a href="the-baltans-the-stopped-short.html">The Baltans</a></li>
+<li class="child"><a href="the-gani-the-horse-tribes.html">The Gani</a></li>
+<li class="child"><a href="the-hill-tribes-the-old-stock.html">The Hill Tribes</a></li>
+</ul></details></li>
+<li class="nav-subgroup folded"><details><summary>The Blooded</summary><ul>
+<li class="child"><a href="the-half-elves-the-heirs-of-the-lost-crown.html">The Half-Elves</a></li>
+<li class="child"><a href="the-ilmaqi-the-moonblooded.html">The Ilmaqi</a></li>
+<li class="child"><a href="the-qaryami-the-wrack-elves.html">The Qaryami</a></li>
+<li class="child"><a href="the-sallutu-those-who-lie-down.html">The Sallutu</a></li>
+<li class="child"><a href="the-whalebone-tribes-the-elves-of-atmatan.html">The Whalebone Tribes</a></li>
+</ul></details></li>
+<li class="nav-subgroup folded"><details><summary>Outside the families</summary><ul>
+<li class="child"><a href="the-byagri-the-striped-folk.html">The Byagri</a></li>
+<li class="child"><a href="the-free-orcs-the-burned-brand.html">The Free Orcs</a></li>
+<li class="child"><a href="the-gnomes-of-sushan-the-menders.html">The Gnomes of Sushan</a></li>
+<li class="child"><a href="the-hollowborn-the-quiet-souls.html">The Hollowborn</a></li>
+<li class="child"><a href="the-little-dreamers-the-laughing-goblins.html">The Little Dreamers</a></li>
+<li class="child"><a href="the-muskmen-the-hunters-nothing-fears.html">The Muskmen</a></li>
+<li class="child"><a href="the-northern-orcs-the-sold-legions.html">The Northern Orcs</a></li>
+<li class="child"><a href="the-old-clans-the-unblooded-elves.html">The Old Clans</a></li>
+<li class="child"><a href="the-sayis-the-dragon-grooms.html">The Sayis</a></li>
+<li class="child"><a href="the-serpent-marked-the-lords-of-the-great-serpent.html">The Serpent-Marked</a></li>
+</ul></details></li>
+<li class="nav-group">Bloods</li>
+<li><a href="orcs-the-forged.html">Orcs</a></li>
+<li><a href="elves-the-old-clans-and-the-taught.html">Elves</a></li>
+<li><a href="dwarves-the-oath-carvers-and-the-scattered.html">Dwarves</a></li>
+<li><a href="halfmen-the-small-folk.html">Halfmen</a></li>
+<li><a href="the-hollowborn-and-other-half-bloods.html">Half-Bloods</a></li>
+<li><a href="vergeborn-the-changed-lines.html">Vergeborn</a></li>
+<li><a href="changelings-the-half-made.html">Changelings</a></li>
+<li><a href="beastmen-and-the-lizard-folk.html">Beastmen and the Lizard-Folk</a></li>
+<li><a href="giants-and-cyclopes-the-tall-folk.html">Giants and Cyclopes</a></li>
+<li><a href="the-elder-races-the-peoples-before.html">The Elder Races</a></li>
+<li class="nav-group">Tongues and Faiths</li>
+<li><a href="tongues-of-the-world.html">Tongues of the World</a></li>
+<li class="parent"><a href="faiths-of-the-world.html">Faiths of the World</a></li>
+<li class="child folded"><a href="the-celestial-hierarchy.html">The Celestial Hierarchy</a></li>
+<li class="child folded"><a href="the-high-house.html">The High House</a></li>
+<li class="child folded"><a href="hirahwa.html">Hir&#x27;ahwa</a></li>
+<li class="child folded"><a href="odulbide-the-blood-road.html">Odulbide</a></li>
+<li class="child folded"><a href="the-twelve-hours.html">The Twelve Hours</a></li>
+<li class="child folded"><a href="pana-the-wager.html">Pana</a></li>
+<li class="child folded"><a href="the-river-and-the-field.html">The River and the Field</a></li>
+<li class="child folded"><a href="the-old-way-of-sekrom.html">The Old Way of Sekrom</a></li>
+<li class="child folded"><a href="the-dual-faced-gods-of-the-imanen.html">The Dual-Faced Gods of the Imanen</a></li>
+<li class="child folded"><a href="the-carved-oath.html">The Carved Oath</a></li>
+<li class="child folded"><a href="the-geshtic-mysteries.html">The Geshtic Mysteries</a></li>
+<li class="child folded"><a href="the-temple-of-gydraz.html">The Temple of Gydraz</a></li>
+<li class="child folded"><a href="the-rites-of-the-twin-serpent.html">The Rites of the Twin Serpent</a></li>
+<li class="child folded"><a href="the-night-faith-of-somayt.html">The Night Faith of Somayt</a></li>
+<li class="child folded"><a href="muryssa-the-dream-tide.html">Muryssa</a></li>
+<li class="nav-group">Powers and Trade</li>
+<li><a href="movers-of-the-world.html">Movers of the World</a></li>
+<li><a href="organizations.html">Organizations</a></li>
+<li><a href="trade-goods.html">Trade Goods</a></li>
+<li class="nav-group">Inner Sea</li>
+<li class="parent"><a href="the-heartland.html">The Heartland</a></li>
+<li class="child folded"><a href="pergos-the-city-under-the-star.html">Pergos</a></li>
+<li class="child folded"><a href="pergos-districts.html">Districts</a></li>
+<li class="child folded"><a href="pergos-people.html">People</a></li>
+<li class="child folded"><a href="pergos-at-the-table.html">At the Table</a></li>
+<li class="child folded"><a href="agerna-the-winter-port.html">Agerna</a></li>
+<li class="child folded"><a href="irsalatar-the-leased-city.html">Irsalatar</a></li>
+<li class="child folded"><a href="navigard-the-coffin-port.html">Navigard</a></li>
+<li class="child folded"><a href="ankort-the-last-safe-harbour.html">Ankort</a></li>
+<li class="child folded"><a href="verges-of-heartland.html">Verges of the Heartland</a></li>
+<li class="child folded"><a href="kernavad-the-last-stilts.html">Kernavad</a></li>
+<li class="current parent open"><a href="the-sea-cities.html">The Sea Cities</a><ul class="toc"><li class="d0"><a href="#the-pelgasians-the-people-who-would-not-build">The Pelgasians</a></li><li class="d0"><a href="#budon-and-drowned-lerinthos">Budon and drowned Lerinthos</a></li><li class="d0"><a href="#gwenara-the-open-gate">Gwenara</a></li><li class="d0"><a href="#ausona-the-golden-city">Ausona</a></li><li class="d0"><a href="#kanna-the-singing-shore">Kanna</a></li><li class="d0"><a href="#penkort-the-fifth-city">Penkort</a></li><li class="d0"><a href="#aidnes-the-ringed-library">Aidnes</a></li><li class="d0"><a href="#sontagor-the-open-hand">Sontagor</a></li><li class="d0"><a href="#teknes-the-isles-of-the-old-works">Teknes</a></li></ul></li>
+<li class="child"><a href="ausona-the-golden-city.html">Ausona</a></li>
+<li class="child"><a href="sontagor-the-open-hand.html">Sontagor</a></li>
+<li class="parent"><a href="the-south-shore.html">The South Shore</a></li>
+<li class="child folded"><a href="sushan-the-city-of-eight-towers.html">Sushan of Gleaming Towers</a></li>
+<li class="child folded"><a href="sushan-districts.html">Districts</a></li>
+<li class="child folded"><a href="sushan-people.html">People</a></li>
+<li class="child folded"><a href="sushan-at-the-table.html">At the Table</a></li>
+<li class="child folded"><a href="awwadiya-the-twice-named-city.html">Awwadiya</a></li>
+<li class="child folded"><a href="thigrem-the-unbaked-city.html">Thigrem</a></li>
+<li class="child folded"><a href="the-second-heaven-the-humming-isles.html">The Second Heaven</a></li>
+<li class="child folded"><a href="verges-of-south-shore.html">Verges of the South Shore</a></li>
+<li class="child folded"><a href="twerlim-the-doorstep.html">Twerlim</a></li>
+<li class="parent"><a href="the-oaklands.html">The Oaklands</a></li>
+<li class="child folded"><a href="kerdon-the-city-of-coloured-smoke.html">Kerdon</a></li>
+<li class="child folded"><a href="sutegi-the-hall-of-the-cauldron.html">Sutegi</a></li>
+<li class="child folded"><a href="verges-of-oaklands.html">Verges of the Oaklands</a></li>
+<li class="child folded"><a href="sagast-the-long-table.html">Sagast</a></li>
+<li class="nav-group">North</li>
+<li class="parent"><a href="the-wolfmarch.html">The Wolfmarch</a></li>
+<li class="child folded"><a href="varnak-the-city-of-princes.html">Varnak</a></li>
+<li class="child folded"><a href="varnak-districts.html">Districts</a></li>
+<li class="child folded"><a href="varnak-people.html">People</a></li>
+<li class="child folded"><a href="varnak-at-the-table.html">At the Table</a></li>
+<li class="child folded"><a href="verges-of-wolfmarch.html">Verges of the Wolfmarch</a></li>
+<li class="parent"><a href="the-thunder-hills.html">The Thunder Hills</a></li>
+<li class="child folded"><a href="zimaun-the-winter-queens-port.html">Zimaun</a></li>
+<li class="child folded"><a href="verges-of-thunder-hills.html">Verges of the Thunder Hills</a></li>
+<li class="parent"><a href="the-hungering-white.html">The Hungering White</a></li>
+<li class="child folded"><a href="jangota-the-ice-port.html">Jängota</a></li>
+<li class="child folded"><a href="verges-of-hungering-white.html">Verges of the Hungering White</a></li>
+<li class="nav-group">East</li>
+<li class="parent"><a href="the-pilgrim-coast.html">The Pilgrim Coast</a></li>
+<li class="child folded"><a href="khantaru-the-dry-shod-port.html">Khantaru</a></li>
+<li class="child folded"><a href="marsat-the-lawful-market.html">Marsat</a></li>
+<li class="child folded"><a href="verges-of-pilgrim-coast.html">Verges of the Pilgrim Coast</a></li>
+<li class="parent"><a href="the-lands-under-the-sun.html">The Lands Under the Sun</a></li>
+<li class="child folded"><a href="kibabar-the-noon-city.html">Kibabar</a></li>
+<li class="child folded"><a href="verges-of-lands-under-the-sun.html">Verges of the Lands Under the Sun</a></li>
+<li class="child folded"><a href="geyaan-the-thieves-landing.html">Geyaan</a></li>
+<li class="child folded"><a href="kagal-sig-the-low-gate.html">Kagal-sig</a></li>
+<li class="parent"><a href="the-wyrm-sea.html">The Wyrm Sea</a></li>
+<li class="child folded"><a href="verges-of-wyrm-sea.html">Verges of the Wyrm Sea</a></li>
+<li class="child folded"><a href="barsag-under-cliff-the-cold-ledges.html">Barsag Under-Cliff</a></li>
+<li class="child folded"><a href="karabba-the-harbour-of-told-names.html">Karabba</a></li>
+<li class="nav-group">South</li>
+<li class="parent"><a href="the-red-desert.html">The Red Desert</a></li>
+<li class="child folded"><a href="the-city-of-brass.html">The City of Brass</a></li>
+<li class="child folded"><a href="verges-of-red-desert.html">Verges of the Red Desert</a></li>
+<li class="child folded"><a href="anukhra-the-last-well.html">Anukh&#x27;ra</a></li>
+<li class="parent"><a href="the-coils.html">The Coils</a></li>
+<li class="child folded"><a href="kesrang-the-city-under-scaffold.html">Kesrang</a></li>
+<li class="child folded"><a href="ngram-the-hooded-rock.html">Ngram</a></li>
+<li class="nav-group">West</li>
+<li class="parent"><a href="the-storm-coast.html">The Storm Coast</a></li>
+<li class="child folded"><a href="marigard-the-dreaming-city.html">Marigard</a></li>
+<li class="child folded"><a href="zalapyra-the-half-drowned-city.html">Zalapyra</a></li>
+<li class="child folded"><a href="verges-of-storm-coast.html">Verges of the Storm Coast</a></li>
+<li class="child folded"><a href="razopyra-the-rope-post.html">Razopyra</a></li>
+<li class="child folded"><a href="tsung-the-captains-temple.html">Tsung</a></li>
+<li class="nav-group">Indexes</li>
+<li><a href="cities-and-hubs.html">Cities and Hubs</a></li>
+<li><a href="verges.html">Verges</a></li>
+<li><a href="nations-and-regions.html">Nations and Regions</a></li>
+<li><a href="a-to-z.html">A to Z</a></li>
+<li class="nav-group">Past the Edge</li>
+<li><a href="beyond-the-map.html">Beyond the Map</a></li>
+<li><a href="realms-of-the-sheer.html">Realms of the Sheer</a></li>
+</ul></div>
+</nav>
+<main>
+<article class="page">
+
+<h1 id="the-sea-cities">The Sea Cities</h1><nav class="page-toc"><div class="page-toc-label">Contents</div><ol><li><a href="#the-pelgasians-the-people-who-would-not-build">The Pelgasians, the People Who Would Not Build</a></li><li><a href="#budon-and-drowned-lerinthos">Budon and drowned Lerinthos</a></li><li><a href="#gwenara-the-open-gate">Gwenara, the Open Gate</a></li><li><a href="#ausona-the-golden-city">Ausona, the Golden City</a></li><li><a href="#kanna-the-singing-shore">Kanna, the Singing Shore</a></li><li><a href="#penkort-the-fifth-city">Penkort, the Fifth City</a></li><li><a href="#aidnes-the-ringed-library">Aidnes, the Ringed Library</a></li><li><a href="#sontagor-the-open-hand">Sontagor, the Open Hand</a></li><li><a href="#teknes-the-isles-of-the-old-works">Teknes, the Isles of the Old Works</a></li></ol></nav>
+<p id="cities" data-term><strong>Cities:</strong> <a href="ausona-the-golden-city.html">Ausona</a> · <a href="sontagor-the-open-hand.html">Sontagor</a></p>
+<p>In the middle of the Inner Sea, south-west of <a href="pergos-the-city-under-the-star.html">Pergos</a>, lie the Sea Cities: islands and capes scattered across the blue water like spilled jewels. In the Oremi age these city-states held that sea in their fists. The power has passed elsewhere, as power will, yet the cities remain, rich and proud, each squats upon Pelgasian rock that it has never fully understood.</p>
+<p>Sailors say that each city keeps one thing it cannot explain: the rule of women in <a href="the-sea-cities.html#gwenara-the-open-gate">Gwenara</a>, the music from the water in <a href="the-sea-cities.html#kanna-the-singing-shore">Kanna</a>, the cave folk of <a href="sontagor-the-open-hand.html">Sontagor</a>. Scholars name these things Pelgasian leftovers, and there their wisdom ends. And in every harbour of that sea men bargain in Pergan, the worn Oremi of Pergos and these cities, the trade tongue of the whole Inner Sea.</p>
+<h2 id="the-pelgasians-the-people-who-would-not-build">The Pelgasians, the People Who Would Not Build</h2>
+<p>Every shore of the Sea Cities was Pelgasian before it was Oremi, regions 27 to 30 and 44 to 46 alike. A few thousand of that people are left, in sea caves and fishing hamlets, most thickly on the coasts of <a href="sontagor-the-open-hand.html">Sontagor</a>, at Budon beside drowned Lerinthos, and along the <a href="the-sea-cities.html#kanna-the-singing-shore">Kanna</a> shore. Their own page is <a href="the-pelgasians-the-people-of-the-sea-caves.html">The Pelgasians, the People of the Sea Caves</a>.</p>
+<h3 id="trade-goods">Trade goods</h3>
+<p id="kerinth-trade-goods-html-kerinth" data-term><strong><a href="trade-goods.html#kerinth">Kerinth</a>.</strong> A dull grey metallic coral, very light, with a spongy centre when broken in two: the sea's own iron, grown and never forged. <em>Used for:</em> Of old the Pelgasians used it in place of metal, since they would not forge. Today it makes light armour plates, floats, flutes and curios. <em>Who buys it:</em> The dwarves of <a href="the-sea-cities.html#teknes-the-isles-of-the-old-works">Teknes</a>, who send factors to the cave villages. Collectors in the <a href="the-heartland.html#the-semna-league-the-sworn-cities">Semna League</a> pay for worked pieces out of drowned Lerinthos. <em>Worth:</em> A living bed is worth a year's wage just to be shown. Old worked <a href="trade-goods.html#kerinth">kerinth</a> sells for its weight in silver.</p>
+<h2 id="budon-and-drowned-lerinthos">Budon and drowned Lerinthos</h2>
+<p class="subhead">region 30</p>
+<p class="note"><em>Budon: a kingdom perched on a sea-cliff, brooding above the city it drowned, where every door is barred at dusk against the black water and the king is paid to stay awake.</em></p>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Land</strong></td><td>The Sea Cities; the northernmost, a cliff coast over a flooded harbour</td></tr><tr><td><strong>People</strong></td><td><a href="the-oremi-the-people-of-the-four-crowns.html">Oremi</a>, with <a href="the-pelgasians-the-people-of-the-sea-caves.html">Pelgasian</a> blood in the commons that nobody admits to; some dwarves</td></tr><tr><td><strong>Languages</strong></td><td>Pergan</td></tr><tr><td><strong>Faith</strong></td><td>Morna, the Sea Queen, feared and paid off with wine; Jos and Hesna in the upper town</td></tr><tr><td><strong>Rule</strong></td><td>Hereditary king: Peidos of House Treugnid. By night, the Night Steward</td></tr><tr><td><strong>Known for</strong></td><td>The drowned city under the harbour, kings who go mad, people taken at night, altars seen at low tide</td></tr></tbody></table></div>
+<h3 id="overview">Overview</h3>
+<p>Lerinthos was the last great honeycomb city of the <a href="the-sea-cities.html#the-pelgasians-the-people-who-would-not-build">Pelgasians</a>. For decades it stood against an Oremi siege, and the years broke on it like waves. In the end the Oremi enlisted a Moonblooded sorcerer, and with his help they sank the city into its own harbour.</p>
+<p>Now the Oremi rule here, from Budon on the cliff above, and the broken city lies green under their keels. At low tide its upper galleries rise dripping out of the water like the ribs of a giant, and altars to Morna can be seen among them.</p>
+<p>The drowned ruin is full of fishmen, and by night they come up out of the black water to take people. No one living has seen one. Morning finds only an open door, a wet floor and an empty bed. And the kings of Budon, who sleep above it, often go mad with nightmares.</p>
+<h3 id="customs">Customs</h3>
+<ul><li id="the-night-steward" data-term><strong>The Night Steward.</strong> Between dusk and dawn no order the king gives has any force. At sunset his seal passes to the Night Steward, who holds the city until first light and then hands it back. The office was made after a king, three reigns ago, ordered the harbour chain lowered at midnight.</li><li id="the-kings-sleepers" data-term><strong>The king's sleepers.</strong> Twelve paid commoners sleep on the floor of the royal bedchamber. Budon holds that a nightmare is a weight, shared out among all who sleep in the room. The pay is good. Few sleepers stay a second year.</li><li id="gone-down" data-term><strong>Gone down.</strong> No one taken in the night is called dead. They have "gone down". The name is cut on the salt-bitten sea wall with the date, and for seven years their kin may neither remarry nor inherit from them.</li></ul>
+<h3 id="who-rules">Who rules</h3>
+<p id="king-peidos" data-term><strong>King Peidos</strong> has not slept a full night in three years. Readers work in shifts to keep him wakeful through the long dark, and he has begun to give his daylight judgements with his eyes shut. <strong>Wegis</strong>, the Night Steward, is a harbour-master's son who has held the seal seven years, and in all that time has never been seen on the cliff by day. The heir is the king's niece, <strong>Aiskna</strong>, nineteen, who sleeps soundly as a child and is distrusted for it.</p>
+<h3 id="hooks">Hooks</h3>
+<ul><li id="the-road-to-forgetting" data-term><strong>The road to forgetting.</strong> Worn thin by his nights, the king means to go in secret to <a href="the-heartland.html#zabuven-the-land-of-the-wells">Zabuven</a> and pay the keepers to take his dreams from him. It is a journey of weeks, by sea to <a href="pergos-the-city-under-the-star.html">Pergos</a> and then by the pilgrim road, and he cannot travel as a king. His chamberlain is hiring strangers for the escort, since nobody in Budon can be trusted to keep it from the Night Steward.</li><li id="low-tide-at-the-armoury" data-term><strong>Low tide at the armoury.</strong> A Semna factor holds a Pelgasian chart that shows a store of worked <a href="trade-goods.html#kerinth">kerinth</a> in a drowned gallery, which clears the water for one hour at the lowest tide of the year. The law of Budon forbids taking anything from Lerinthos, and the priests of Morna watch the shore. He needs people who fear neither, and who can be out before the water or the dark returns.</li><li id="a-name-too-early" data-term><strong>A name too early.</strong> The sea wall bears a new name: a wool merchant's wife "went down" last month. The merchant says she was put aboard a ship, not taken, and that her name was cut on the wall so her brother could hold her property for seven years. He wants proof. The brother is one of the king's sleepers.</li></ul>
+<details class="underneath"><summary>Underneath</summary><p>The fishmen do not take at random. Nearly everyone who goes down carries Pelgasian blood, as half the commons of Budon do without knowing it. The Pelgasians courted the fishmen on their shores at night, and the fishmen are still keeping their side of it. None of the taken has come back to say what becomes of them.</p>
+<p>Every king of House Treugnid has the same dream: Lerinthos going down, seen from inside. On the nights the king dreams worst, someone is taken. Wegis has known this for years. He uses the king's screaming as his warning bell and doubles the watch. A king cured at Zabuven would leave the city blind, which is why the Steward will try to stop the journey, and why he cannot say so.</p>
+<p>The merchant's wife is alive, in <a href="the-sea-cities.html#penkort-the-fifth-city">Penkort</a>.</p></details>
+<h2 id="gwenara-the-open-gate">Gwenara, the Open Gate</h2>
+<p class="subhead">region 27</p>
+<p class="note"><em>The finest archers on the Inner Sea spread a feast for every man who lands, with open gates and open arms; and in the morning a few of the guests are missing.</em></p>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Land</strong></td><td>The Sea Cities; wooded sea cliffs and coves</td></tr><tr><td><strong>People</strong></td><td><a href="the-oremi-the-people-of-the-four-crowns.html">Oremi</a>. Women hold every office; men row, farm and fish</td></tr><tr><td><strong>Languages</strong></td><td>Pergan</td></tr><tr><td><strong>Faith</strong></td><td>Lekna, the Huntress, above all others; Morna on the boats</td></tr><tr><td><strong>Rule</strong></td><td>Women only. Three rulers called the Faces: Arona, Arkwena and Kwonta</td></tr><tr><td><strong>Known for</strong></td><td>Rule by women, the yearly feast, the sacred prey, sea falconry, archers</td></tr></tbody></table></div>
+<h3 id="overview-2">Overview</h3>
+<p>Women alone rule Gwenara. No other Oremi state is so ruled, and the Gwenarans have never offered a reason.</p>
+<p>Each year they spread a great feast for men, and lie with them. Men come here from every shore of the Inner Sea, their sails crowding the coves, and most go home well content. A few wake naked in a grove. For the women follow Lekna, and these men are her sacred prey.</p>
+<p>Through all the world the Gwenarans are known as masters of sea falconry and the bow. Their birds hunt from the bows of small boats, stooping on the water like thrown knives, and their bowwomen hire out as marines to every fleet that can afford them.</p>
+<h3 id="customs-2">Customs</h3>
+<ul><li id="unhooded-birds" data-term><strong>Unhooded birds.</strong> Lekna forbids the caging of a beast, and so a Gwenaran falcon is never hooded, jessed or mewed. It is fed from the hand as a chick and then loosed to the wide sky. It comes back to the boat or it does not. A woman whose bird has left her flies no other for a year.</li><li id="the-feast-of-the-open-gate" data-term><strong>The Feast of the Open Gate.</strong> For three nights the harbour chain lies down, and no man is asked his name, his city or his debts. No Gwenaran woman may be asked hers either. Daughters born of the feast are raised as citizens. Sons are raised to twelve, then given an oar or a passage out.</li><li id="running-to-salt" data-term><strong>Running to salt.</strong> A man who wakes in the grove and reaches the sea before dawn goes free. He is given a silver arrowhead and may never return to the feast. Perhaps a dozen such men walk living under the sun, and the arrowhead will win them a drink in any harbour on the Inner Sea.</li></ul>
+<h3 id="who-rules-2">Who rules</h3>
+<p>Three women rule together, the Faces, each of a different grade of the moon. <strong>Arona</strong>, of the Dark Face, keeps the fleet and the falcons, and speaks with foreigners, since only the Dark Face may. <strong>Arkwena</strong>, of the Half Face, commands the archers and decides on war. <strong>Kwonta</strong>, of the Swelling Face, keeps the grove and chooses the prey, and is not seen at the feast. When a Face dies the other two name her successor from the same grade. For two years one question has lain between them like a drawn blade: whether to hire the archers to <a href="the-oaklands.html#suriac-the-white-villas">Suriac</a> or to <a href="the-oaklands.html#gaxar-the-salt-coast">Gaxar</a>.</p>
+<h3 id="hooks-2">Hooks</h3>
+<ul><li id="the-silver-arrowhead" data-term><strong>The silver arrowhead.</strong> A <a href="pergos-the-city-under-the-star.html">Pergos</a> shipowner's only son sailed to the feast and did not come back. No arrowhead was given this year. The father will pay for an answer, and more for a body. To ask about the grove is not forbidden; it is simply never answered, and the next feast is the only time a stranger can pass the harbour.</li><li id="the-sons-claim" data-term><strong>The son's claim.</strong> A captain of <a href="the-sea-cities.html#kanna-the-singing-shore">Kanna</a> is the son of a dead Gwenaran landholder, raised to twelve and sent out with an oar. Her vineyards passed to a cousin. Now he has come home with a hired crew to seize them, and Kanna's king stands quietly behind him. Arona wants him talked out of it before Arkwena has him shot.</li><li id="the-bird-that-left" data-term><strong>The bird that left.</strong> Arona's own falcon has not returned from the wide sky, and a fisherman swears he saw it settle on a ship bound west past <a href="the-oaklands.html#oinokis-the-island-of-cyclopes">Oinokis</a>. By custom she may fly no other for a year, and a Face without a bird is an ill omen. She wants it found, and wants nobody to know she asked.</li></ul>
+<details class="underneath"><summary>Underneath</summary><p>The rule of women is a Pelgasian leftover. The Oremi war-band that took this coast killed the men and married the cave-mothers who held the land, and the land has passed from mother to daughter since. Nobody in Gwenara knows this.</p>
+<p>The prey are hunted on the night of the full moon and eaten, as Lekna's law requires of any kill. It is done quickly and nothing is wasted.</p>
+<p>Kwonta does not choose the prey by omen, as she tells the other Faces. For a price she chooses the men certain foreign houses want gone, and the feast has become a quiet way to lose an heir or a rival. The shipowner's son was paid for by his uncle.</p></details>
+<h2 id="ausona-the-golden-city">Ausona, the Golden City</h2>
+<p class="subhead">region 28</p>
+<p class="note"><em>Full article: <a href="ausona-the-golden-city.html">Ausona, the Golden City</a>.</em></p>
+<p class="note"><em>Gold flows into <a href="ausona-the-golden-city.html">Ausona</a> as rivers flow to the sea, and does not come out; and under the second largest temple in the world every eye is lifted to the sky.</em></p>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Land</strong></td><td>The Sea Cities; dry hills, terraced vines, one great harbour city</td></tr><tr><td><strong>People</strong></td><td><a href="the-oremi-the-people-of-the-four-crowns.html">Oremi</a>, with many dwarf goldsmiths and money-changers</td></tr><tr><td><strong>Languages</strong></td><td>Pergan</td></tr><tr><td><strong>Faith</strong></td><td>Jos, Who Holds the Bull, at the great temple; mystery cults to every aspect of Jos in its shadow</td></tr><tr><td><strong>Rule</strong></td><td>The Nine, led by the First of the Nine, Ortis of House Weswid</td></tr><tr><td><strong>Known for</strong></td><td>Gold, the great temple of Jos, the <a href="organizations.html#the-sunwatchers">Sunwatchers</a>, the Children of the Sun, the Cloudwailers</td></tr></tbody></table></div>
+<h3 id="overview-3">Overview</h3>
+<p>The city of Ausona is vastly rich, and gold-mad. Its gilded roofs blaze like a field of shields, its rich walk the festivals with gold leaf on their skin, and a man's worth is asked for in gold.</p>
+<p>The great temple of Jos stands here, the second largest temple in the world after the temple of Utum in <a href="the-lands-under-the-sun.html#udna-the-empire-of-the-sun">Éudna</a>. It is a roofless court wide enough to drill an army in, and at its centre stands a golden bull that takes sixty men to turn towards the dawn.</p>
+<p>In the temple's shadow the mystery cults breed like serpents, a cult to every aspect of Jos. Three are known everywhere. <strong>The Sunwatchers</strong> are a plain guild of mages who scry by the sun, for a price. <strong>The Children of the Sun</strong> are pitiless zealots, who leave those who break Jos's tenets out on the rocks to bake. <strong>The Cloudwailers</strong> are old crones who cry aloud whenever cloud covers the sun, and sometimes the wailing goes on for days.</p>
+<h3 id="customs-3">Customs</h3>
+<ul><li id="gold-stays" data-term><strong>Gold stays.</strong> Gold may enter Ausona freely. To carry it out is a crime. Debts abroad are paid in silver, wine or bonded labour, and every outbound ship is searched to the keel. A foreigner paid in gold must spend it or bank it before he sails.</li><li id="carrying-the-debt" data-term><strong>Carrying the debt.</strong> Jos forbids the refusal of a contest of strength. Once in a lifetime a debtor may demand his debt's weight in lead and carry it from the temple steps to the harbour. If he arrives without setting it down, half is forgiven. If he drops it, he is bonded to the temple works. The crowds roar and wager on it.</li><li id="under-the-sky" data-term><strong>Under the sky.</strong> Bargaining is done indoors, where a man may say what he likes. But the last words of any contract are spoken at noon in the open court, bareheaded in the glare, for the cults of Jos hold that no lie may be told under the open sky, and the Children of the Sun are listening.</li></ul>
+<h3 id="who-rules-3">Who rules</h3>
+<p>Nine houses each hold one key to the vault under the temple, and it opens only to all nine. <strong>Ortis</strong> of House Weswid is First of the Nine: seventy, gilded to the wrists, close-mouthed, and unwilling still to name which grandson follows him. His rival is <strong>Uksos</strong>, high priest of Jos, who owns the door the keys fit. <strong>Sawela</strong>, who leads the Children of the Sun, holds no office, and can fill the great court with a word.</p>
+<h3 id="hooks-3">Hooks</h3>
+<ul><li id="the-eighth-key" data-term><strong>The eighth key.</strong> One of the nine keys has been stolen, a month before the yearly audit of the vault. Without it nothing can be drawn, and two sellsword companies are owed their pay. House Weswid accuses the <a href="organizations.html#the-order-of-the-scales">Order of the Scales</a>, who lend against Ausona across the whole Inner Sea. The house that lost the key wants it found by strangers, before the other eight learn how it was kept.</li><li id="on-the-rocks-by-noon" data-term><strong>On the rocks by noon.</strong> The Children of the Sun have chained a daughter of the Nine on the sun-blasted rocks for swearing a false contract under the sky. The temple will not interfere. Her house will pay a fortune to have her off before a second noon, and cannot be seen to do it. The Children keep a watch, and half the city thinks her guilty. She is.</li><li id="what-the-watcher-saw" data-term><strong>What the watcher saw.</strong> A Sunwatcher scried for a foreign client and was found dead that evening, his eyes burnt white. His guild wants to know what he was asked to look upon. The client has already sailed for <a href="the-sea-cities.html#penkort-the-fifth-city">Penkort</a>.</li></ul>
+<details class="underneath"><summary>Underneath</summary><p>The vault is close to empty. Four generations of the Nine have lent its gold abroad through factors and written the loans in as gold held. The ban on exporting gold exists to hide that it already left. The eighth key was "stolen" by its own house to stop the audit.</p>
+<p>Uksos suspects, and is waiting to learn which houses took most before he says so from the temple steps. Sawela does not suspect. If she learned of it, nine houses would be on the rocks.</p></details>
+<h2 id="kanna-the-singing-shore">Kanna, the Singing Shore</h2>
+<p class="subhead">region 29</p>
+<p class="note"><em>For a week at a time nobody in Kanna sleeps for the thunder of the drums; and at night something in the dark sea plays back.</em></p>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Land</strong></td><td>The Sea Cities; a hilly peninsula of olive terraces and deep coves</td></tr><tr><td><strong>People</strong></td><td><a href="the-oremi-the-people-of-the-four-crowns.html">Oremi</a>, with a growing <a href="the-yavanan-the-people-of-the-far-shores.html">Yavanan</a> quarter around the queen</td></tr><tr><td><strong>Languages</strong></td><td>Pergan; Common Yavana at court and on the docks</td></tr><tr><td><strong>Faith</strong></td><td>Kanos, Whom the Gods Cast Out, kept beside the whole High House as the Cast-Out Singer; Morna at sea; Sagra and Navik among the Yavanan</td></tr><tr><td><strong>Rule</strong></td><td>Hereditary king: Wokwis, with his Yavanan queen Mathusbara</td></tr><tr><td><strong>Known for</strong></td><td>Bards, week-long festivals of flute and drum, Kanos, the singing queen, music from the water</td></tr></tbody></table></div>
+<h3 id="overview-4">Overview</h3>
+<p>Kanna breeds bards as other shores breed sailors, by long tradition, and holds festivals of flute and drum that last a week. Half the court singers of the Inner Sea learned here or claim they did.</p>
+<p>Its own god of music is Kanos, Whom the Gods Cast Out, counted a lesser god the world over. The tale runs that of old he sat at the high table, and that Jos threw him out for a song that mocked Jos and Hesna both. Kanna holds that he landed here.</p>
+<p>The king has wed a Yavanan queen, and courts her people to raise the peninsula's standing. The singing queen is said to have sung on the isle of the siren clans. And by night, when the coves are still, people swear they hear music rising from the water, far off.</p>
+<h3 id="customs-4">Customs</h3>
+<ul><li id="the-biting-night" data-term><strong>The Biting Night.</strong> On the last night of every festival any singer may mock the king to his face, and the king must sit through it, stone-faced or smiling, and pay the best verse in silver. Kanos requires that the truth about the mighty be sung. A king who left his seat would not be king by morning.</li><li id="the-split-reed" data-term><strong>The split reed.</strong> A bard caught singing praise for pay has the reed of their flute split before the temple, and may not perform in Kanna for a year. Flattery is done abroad, where it pays better in any case.</li><li id="laying-down-the-sticks" data-term><strong>Laying down the sticks.</strong> When the music from the water is heard, every drummer in earshot stops and lays the sticks across the drum. Nobody plays over it and nobody puts out to sea until it ends. For generations bards have tried to write it down. No two of them agree on what they heard.</li></ul>
+<h3 id="places">Places</h3>
+<p id="the-shell" data-term><strong>The Shell.</strong> A natural bowl in the cliffs above the harbour, hollowed like a vast stone ear, where the festivals are held: the Week of Reeds at midsummer, for flutes, and the Week of Skins at midwinter, for drums. A voice at the bottom carries to the top row without being raised. The temple of Kanos is the stage itself, and has neither roof nor doors; the wind and the stars come and go in it as they please.</p>
+<h3 id="who-rules-4">Who rules</h3>
+<p id="king-wokwis" data-term><strong>King Wokwis</strong> is a fair flautist and a nervous ruler, who has given the Yavanan ship-clans their own wharf and their own judges. <strong>Queen Mathusbara</strong> sings in public twice a year, and when she does the ships come crowding from <a href="pergos-the-city-under-the-star.html">Pergos</a>. She does not speak of the siren isle. <strong>Prince Twenis</strong>, the king's son by his first wife, drums better than he governs and wants the Yavanan wharf closed. The old families stand with him.</p>
+<h3 id="hooks-4">Hooks</h3>
+<ul><li id="the-verse-about-the-prince" data-term><strong>The verse about the prince.</strong> At the last Biting Night a masked singer sang that Prince Twenis is not the king's son. The verse won. The king paid it, as he must, and now half the city sings it. The prince wants the singer found. The priests of Kanos want the singer shielded. The singer wants passage out and can pay only in what else they know.</li><li id="the-debt-to-the-isle" data-term><strong>The debt to the isle.</strong> Three elves in sealskin have landed from the far west, whence nobody comes. They sit on the wharf and play in turns without cease, and say through an interpreter that the queen took something from their island and must bring it back herself. The king will pay to have them gone without bloodshed. The queen will pay more to speak with them alone.</li><li id="under-the-headland" data-term><strong>Under the headland.</strong> A boy diving for sponges came up with a <a href="trade-goods.html#kerinth">kerinth</a> flute, and says there are doors under the water below the Shell. The priests of Morna have forbidden the cove. A bard who has spent thirty years failing to write down the water music will fund anyone willing to go in at slack tide.</li></ul>
+<details class="underneath"><summary>Underneath</summary><p>The music is a Pelgasian leftover. The headland under the Shell is a drowned honeycomb, cut with hundreds of bored channels of different lengths. When a certain swell meets a falling tide, the sea pushes air through them. The <a href="the-sea-cities.html#the-pelgasians-the-people-who-would-not-build">Pelgasians</a> hewed an instrument the size of a hill and tuned it to play to Muryssa. It still plays, a little further out of tune each century as the rock wears.</p>
+<p>The queen did sing on the siren isle, and learned a part of the song the sirens never stop playing. She left when she was meant to stay and take her turn. She has noticed that the water music moves in the same mode, and has told nobody. She does not know what it means.</p>
+<p>The verse about the prince is true. The singer was his mother's maid.</p></details>
+<h2 id="penkort-the-fifth-city">Penkort, the Fifth City</h2>
+<p class="subhead">region 44</p>
+<p class="note"><em>Four cities lie burnt and black beneath this one; and its people, laughing, are busy earning the fifth fire.</em></p>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Land</strong></td><td>The Sea Cities; the south-western island, one deep harbour, pirate coves</td></tr><tr><td><strong>People</strong></td><td><a href="the-yavanan-the-people-of-the-far-shores.html">Yavanan</a> sailors and soldiers in great numbers, old <a href="the-oremi-the-people-of-the-four-crowns.html">Oremi</a> pirate families, slaves of every people</td></tr><tr><td><strong>Languages</strong></td><td>Common Yavana and Pergan, mixed in the same sentence</td></tr><tr><td><strong>Faith</strong></td><td>Klepis, the Echoing Laugh (Aksha, the Thrown Bones, to the Yavanan); Sagra; Navik. Geshti, at the isle of Woinnes</td></tr><tr><td><strong>Rule</strong></td><td>The Year-Captain, chosen by dice: at present Bizaya</td></tr><tr><td><strong>Known for</strong></td><td>Pirates, slave ships, the plaza of Klepis, <a href="trade-goods.html#takberry-rhasaia-and-nightleaf-at-penkort">takberry</a>, rhasaia and <a href="trade-goods.html#nightleaf">nightleaf</a>, poisoners</td></tr></tbody></table></div>
+<h3 id="overview-5">Overview</h3>
+<p>Penkort is a nation of pirates, and its capital has burned time and again and wears the burnings like scars. Four cities lie dead beneath its streets, one charred layer on another, and the Penkorti count them aloud as a boast.</p>
+<p>A new Yavana has risen here in all but name. Yavanan soldiers swagger on the docks, and many a slave ship leaves the deep harbour with its freight of misery. The temple of Klepis is a small thing, yet the plaza before it is wide, and there the harlots throng and the gamblers crouch over their dice.</p>
+<p>The dark harvest of the Inner Sea passes through Penkort's hands, from takberry to rhasaia to nightleaf. A guild of alchemists keeps its house here, far smaller than the school in <a href="the-oaklands.html#vertana-the-laughing-kingdom">Vertana</a>, but its craft is poison, and it asks no questions.</p>
+<h3 id="customs-5">Customs</h3>
+<ul><li id="the-great-throw" data-term><strong>The Great Throw.</strong> Once in the year, in the plaza, any captain may stake their ship and cast the dice for the rule of the city. The high throw is Year-Captain until the next throw. The losers' ships pass to the city fleet, and the losers may crew them. The Yavanan say that Aksha asks everything on one throw, once a year; Penkort, laughing, made a government of it.</li><li id="what-is-under-your-floor" data-term><strong>What is under your floor.</strong> Every cellar in Penkort is delved into an older city, down among the ash. By law, whatever a householder finds beneath their own floor is theirs, down to the living rock. Quarrels over where one floor ends are the chief labour of the courts, and the chief cause of fires.</li><li id="nothing-above-one-stone-storey" data-term><strong>Nothing above one stone storey.</strong> The Penkorti build in timber over a single course of stone, as folk who have smelt smoke before. They keep sand by every door, and own a share in a boat before they own a bed. A house is expected to stand a generation.</li></ul>
+<h3 id="places-2">Places</h3>
+<p id="the-laughing-plaza" data-term><strong>The Laughing Plaza.</strong> The temple of Klepis is all one room, and a wine-stained mask leers over its door. But before it the plaza seethes like a pot: dice tables and cockpits, brothels under awnings, and the block where the crews are paid off. No blade may be drawn there, and a debt made in the plaza is paid by dawn, or the debtor goes out on the next slave ship.</p>
+<p id="woinnes" data-term><strong>Woinnes.</strong> One of the smaller islands in Penkort's waters: terraced vineyard falling to a black-sand beach, with a cleft in the hill at its heart that is said to be where Geshti goes down. Each autumn the great revel of the Geshtic Mysteries, the Going Down, is held here for nine nights, and the island belongs to no one. Penkort takes the harbour dues and asks nothing else.</p>
+<p id="the-ninth-house-organizations-html-the-ninth-house" data-term><strong>The <a href="organizations.html#the-ninth-house">Ninth House</a>.</strong> A shuttered house by the fish wharf bears no sign: this is the hall of the alchemists. The buyers go there one at a time, like mourners. Each states a weight, an age and how long the thing should take, and none is ever asked a name. The guild sells cures as well, at four times the price.</p>
+<h3 id="who-rules-5">Who rules</h3>
+<p id="bizaya" data-term><strong>Bizaya</strong>, a Yavanan captain whom men call the Twice-Thrown, has won the Great Throw two years running, and no one in Penkort believes it luck. She has turned the office to the taxing of the slave ships, and they hate her for it. <strong>Roupis</strong> heads the Old Decks, the Oremi families who ruled before the Yavanan came, and has not staked a ship in ten years. <strong>Weisna</strong>, mistress of the Ninth House, votes on nothing and is consulted on everything.</p>
+<h3 id="hooks-5">Hooks</h3>
+<ul><li id="the-third-throw" data-term><strong>The third throw.</strong> The Great Throw comes ten days hence, and Bizaya means to stake once more. Roupis will pay well for proof that her dice are false, and better for the dice themselves, which lie on the altar of Klepis between throws. To rob that temple by wit is a sacrament. To be caught at it is not.</li><li id="the-door-in-the-third-city" data-term><strong>The door in the third city.</strong> A tavern-keeper broke through her cellar into a dead street of the third city, and there found a sealed bronze door bearing a harbour-master's mark. Her neighbour swears it lies under his floor. Both want it opened tonight, before the court sends a measurer and the Year-Captain's men come to watch.</li><li id="the-stray-vial" data-term><strong>The stray vial.</strong> In <a href="pergos-the-city-under-the-star.html">Pergos</a> a dose brewed for one man killed another, and the death is being looked into by people who do not usually look. The Ninth House wants the rest of the vial back before anyone matches it to their work. The buyer who botched it lies hidden in the Yavanan barracks under a false name.</li></ul>
+<details class="underneath"><summary>Underneath</summary><p>Bizaya's dice are honest. Weisna doses the wine of the other throwers the night before, enough to put a tremor in the hand and a doubt in the head. The guild wanted one steady ruler in place of a new one each year, and chose Bizaya without telling her. She is beginning to wonder.</p>
+<p>The first city, at the bottom, was Pelgasian: honeycomb galleries cut in the harbour rock. A few cellars reach it. The owners of those cellars have each, separately, bricked them up and said nothing.</p>
+<p>The bronze door is a slave pen of the third city, sealed from outside during the fire.</p></details>
+<h3 id="trade-goods-2">Trade goods</h3>
+<p><strong><a href="trade-goods.html#takberry-rhasaia-and-nightleaf-at-penkort">Takberry, rhasaia and nightleaf at Penkort</a>.</strong> The three drugs on which the trade of Penkort grows fat. Takberry and nightleaf have their own entries. Rhasaia is a golden spirit, bitter and spicy, that smells of cinnamon and pepper. It loosens the tongue, lifts the mood, and makes one night's rest do the work of two. <em>Used for:</em> Takberry for ease, rhasaia for company and recovery, nightleaf for pain. Envoys, courtesans and captains drink rhasaia ere a hard evening, and the sick take it to mend faster. <em>Who buys it:</em> The plaza before the temple of Klepis, and from there every port on the Inner Sea. House Taini of <a href="varnak-the-city-of-princes.html">Varnak</a> takes what goes north. <em>Worth:</em> A night's takberry costs a dock hand's day. A flask of rhasaia costs a week of it, and old men with money buy it by the case.</p>
+<p id="alchemists-wares-trade-goods-html-alchemists-wares" data-term><strong><a href="trade-goods.html#alchemists-wares">Alchemists' wares</a>.</strong> The bottled goods of the two alchemists' houses. Everyday wares: the yellow-green soldier's tonic, the beige wound poultice, the brown tincture that empties a poisoned stomach, and glass ampoules of waking ether. Dearer wares: Yavanan fire, a sticky black oil in clay flasks that burns on water, and wax pellets of flash, smoke and fumes. Rarest: the milky draught called mage's milk, which gives a spent sorcerer his strength back, silvery moonsilver, and the blue-grey <a href="trade-goods.html#giants-blood">giant's blood</a>, which for an hour makes a man as strong as its name. <em>Used for:</em> The tonic and poultice ride in every soldier's and sailor's kit. Yavanan fire is hurled by hand in sea fights and sieges, where <a href="trade-goods.html#fire-salt">fire salt</a> needs a siphon and a crew. The arcane wares are for those who can pay. <em>Who buys it:</em> Sellsword companies, ship captains, expedition masters and courts. The sworn houses buy Yavanan fire. Thieves buy smoke. <em>Worth:</em> A tonic for a day's wage. A flask of Yavanan fire for a week's. A vial of giant's blood for the price of the horse and the armour together.</p>
+<h2 id="aidnes-the-ringed-library">Aidnes, the Ringed Library</h2>
+<p class="subhead">region 45</p>
+<p class="note"><em>The greatest library on the Inner Sea is bound to teach any who ask properly; and through the long grey centuries it has laboured to decide what properly means.</em></p>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Land</strong></td><td>The Sea Cities; a cluster of islands, the city on the largest and the library on the smallest</td></tr><tr><td><strong>People</strong></td><td><a href="the-oremi-the-people-of-the-four-crowns.html">Oremi</a>; scholars, copyists and pilgrims of every people</td></tr><tr><td><strong>Languages</strong></td><td>Pergan; an old book-Oremi for anything written</td></tr><tr><td><strong>Faith</strong></td><td>Onteos, the Windweaver. The Keepers of the Leaves, a branch of the High House, keep the god's prophetic verses in the sixth ring. Ancestors' names are recited at every dawn</td></tr><tr><td><strong>Rule</strong></td><td>Hereditary king: Gnotis, who still styles himself Lord of Morina. The library answers to its keeper, the Inmost</td></tr><tr><td><strong>Known for</strong></td><td>The library of Onteos, founding the Coastal Empire, pride, teachers nobody sent for</td></tr></tbody></table></div>
+<h3 id="overview-6">Overview</h3>
+<p>A great library raised to Onteos stands on the smallest island of Aidnes. Over it a city keeps watch from a larger island: Woiknes, wary as a watchdog, whose galleys let no other ship land on the library isle. The library is built in circles, ring within ring like ripples, and at the heart lie the rarest scrolls.</p>
+<p>Of old the kings of this nation founded the Coastal Empire. They raised Morina again from an empty <a href="the-heartland.html#orem-under-the-pekat-hegemony">Orem</a> port on the desert shore, and held it their holy duty to teach the savages of the desert the wonders of civilisation.</p>
+<p>The "savages" now rule that coast without Aidnes's leave, from cities grander than Aidnes's own. No one speaks of it before the king.</p>
+<h3 id="customs-6">Customs</h3>
+<ul><li id="asking-properly" data-term><strong>Asking properly.</strong> Onteos commands that knowledge be taught to any who ask properly. Aidnes has made of that asking a rite of forty steps, intricate as a dance, with set words, set gifts and a set posture at each. One error ends it, and the asker may try again next year. Each ring of the library has its own asking.</li><li id="ring-rank" data-term><strong>Ring-rank.</strong> The rings are seven. An Aidnesi's standing is the innermost ring that has admitted them, and it is embroidered on the hem for all the world to count. Marriages are made by it, and pride is fed or starved by it. The king has reached the third.</li><li id="the-copy-tithe" data-term><strong>The copy-tithe.</strong> Any ship that lands at Woiknes must lend every written thing aboard to the copyists until it sails. A captain who hides a chart loses the ship. So the library grew, and so smugglers pay to land anywhere else.</li><li id="the-twelve" data-term><strong>The Twelve.</strong> Each spring twelve teachers are sent abroad, unbidden, to instruct some people the king has judged in need of it. One goes always to <a href="awwadiya-the-twice-named-city.html">Awwadiya</a>, where the Euphirs receive him with all courtesy and seat him with the children.</li></ul>
+<h3 id="who-rules-6">Who rules</h3>
+<p id="king-gnotis" data-term><strong>King Gnotis</strong> is the ninth of his name: a lean king and an exact one, and poor by the measure of his neighbours. Every decree he signs still names him Lord of Morina, a hollow title which galls Awwadiya and enrages the exiles of <a href="the-pilgrim-coast.html#nevmora-morina-in-exile">Nevmora</a>, who elect their own Council of Morina and whose Keykeeper, Derwos, holds the iron keys borne out of the city. The library is ruled by <strong>Werta</strong>, the Inmost, the one living soul admitted to the centre ring. She was a fisherman's daughter, and she outranks the king on every hem in the kingdom. His heir, <strong>Princess Mnata</strong>, has reached the fifth ring and is in no haste for the throne.</p>
+<h3 id="hooks-6">Hooks</h3>
+<ul><li id="the-charter-of-morina" data-term><strong>The charter of Morina.</strong> A Euphir has come out of Awwadiya bearing the founding charter of Morina, in an Aidnesi king's own hand. He will give it to the library on the day Gnotis publicly lays down the title. The king wants charter and title both, and would have the scroll go missing from the Euphir's ship. The Council of Morina in Nevmora has sent a man to buy it first. The Inmost wants it too, and will not see a book put at risk.</li><li id="the-priest-at-the-second-ring" data-term><strong>The priest at the second ring.</strong> Three years running a Haltami priest from the dwarven district of <a href="pergos-the-city-under-the-star.html">Pergos</a> has made the asking for the third ring, dogged as a hammer, and been failed each time on a different step. He believes the examiners fail him by design. He will pay anyone already inside to copy one shelf mark for him, and will not say what he hopes it leads to.</li><li id="a-gap-at-the-centre" data-term><strong>A gap at the centre.</strong> One case in the centre ring stands empty, and only the Inmost has ever entered that room. She cannot report a theft without admitting it. She needs it traced quietly, by people with no ring on their hem, beginning with the last three scholars to leave the island.</li></ul>
+<details class="underneath"><summary>Underneath</summary><p>The library's rings are older than the library. They follow seven circles cut in the rock by the <a href="the-sea-cities.html#the-pelgasians-the-people-who-would-not-build">Pelgasians</a>, and the centre chamber is hewn, not built. That plan is Aidnes's unexplained thing, and no Aidnesi would thank you for saying so.</p>
+<p>In the centre ring are some hundreds of thin <a href="trade-goods.html#kerinth">kerinth</a> sheets, scratched with marks that look like very old oath-marks. Nobody in Aidnes can read them. The examiners have standing orders, generations old and without a stated reason, never to pass a Haltami beyond the second ring. Do not confirm what the sheets say.</p>
+<p>The empty case held the Ilmaqi scrolls on old machinery that Na'mat's agents once tried to buy. One of her viziers has it now. Werta took the payment herself, to mend the library roof, and has regretted it since.</p></details>
+<h2 id="sontagor-the-open-hand">Sontagor, the Open Hand</h2>
+<p class="subhead">region 46</p>
+<p class="note"><em>Full article: <a href="sontagor-the-open-hand.html">Sontagor, the Open Hand</a>.</em></p>
+<p class="note"><em>The priests of the All-Giving feed every beggar in the city with an open and smiling hand; and of all who have spoken against them, not one has died in their bed.</em></p>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Land</strong></td><td>The Sea Cities; a walled temple city on a coast pocked with sea caves</td></tr><tr><td><strong>People</strong></td><td><a href="the-oremi-the-people-of-the-four-crowns.html">Oremi</a>; <a href="the-pelgasians-the-people-of-the-sea-caves.html">Pelgasian</a> families in the caves; many foreign poor who came for the bread</td></tr><tr><td><strong>Languages</strong></td><td>Pergan; Pelgasian in the caves</td></tr><tr><td><strong>Faith</strong></td><td>Gydraz, the All-Giving, to the exclusion of all others inside the walls; Muryssa in the caves</td></tr><tr><td><strong>Rule</strong></td><td>A theocracy of the priests of Gydraz. The High Almoner is called the Open Hand: at present Dotis</td></tr><tr><td><strong>Known for</strong></td><td>The priests of Gydraz, the tithe, a great assassins' guild, cave <a href="the-sea-cities.html#the-pelgasians-the-people-who-would-not-build">Pelgasians</a>, slavers on the coast</td></tr></tbody></table></div>
+<h3 id="overview-7">Overview</h3>
+<p><a href="sontagor-the-open-hand.html">Sontagor</a>, the walled temple city, is a theocracy, and the priests of Gydraz hold it in their soft hands. Every temple of Gydraz in the world sends a share of its takings here.</p>
+<p>Behind those walls Sontagor shelters one of the largest assassins' guilds in the world. The guild gladly looses its killers on any who question Gydraz, like hounds, and it takes paid work besides.</p>
+<p>The coasts are pocked with caves, and the Pelgasians dwell live there. The priests give them no protection, and the slavers come down on them like wolves.</p>
+<h3 id="customs-7">Customs</h3>
+<ul><li id="the-token-of-the-tenth" data-term><strong>The token of the tenth.</strong> At the harbour chain every purse is opened, fat or lean, and a tenth is taken for the temple. The receipt is a clay hand, stamped with the month and worn at the belt. No one in Sontagor will sell bread, a bed or a passage to any who lack it.</li><li id="asking-forgiveness" data-term><strong>Asking forgiveness.</strong> The faithful must forgive any wrong when asked. So a Sontine who has cheated or injured another comes with a priest for witness and asks forgiveness in the open street. The wronged party must grant it there, and the matter is closed. To refuse is an offence against the god. The priest's fee is set by the size of the wrong.</li><li id="the-bread-tables" data-term><strong>The Bread Tables.</strong> Twice a day the temple feeds any who sit down. Each mouth is fed and each name written. A name that has eaten for a month owes the temple a month of labour: on the walls, at the oar, or bearing a message without asking what it is.</li></ul>
+<h3 id="who-rules-7">Who rules</h3>
+<p id="dotis" data-term><strong>Dotis</strong>, High Almoner and Open Hand, is a man of sixty who washes beggars' feet in public every tenth day and has never been heard to raise his voice. Under him a council of twelve Almoners keeps the ledgers. The assassins name themselves <strong>the <a href="organizations.html#the-closed-hand">Closed Hand</a></strong>. Their master is known only as the Fist; and their warning is a clay token like the tithe receipt, with the fingers shut. No one may question a priest, and so no one asks where the two hands meet.</p>
+<h3 id="hooks-7">Hooks</h3>
+<ul><li id="the-shut-token" data-term><strong>The shut token.</strong> A wine merchant of the <a href="the-heartland.html#the-semna-league-the-sworn-cities">Semna League</a> jested at his own table that Gydraz had the lightest fingers of any god. A clay fist came with his next shipment. He has until the month turns to come to Sontagor, ask forgiveness and name his gift, and he does not expect to be allowed to leave. He wants an escort, or a price, or the name of whoever at his table repeated the jest.</li><li id="salinthos-is-empty" data-term><strong>Salinthos is empty.</strong> In a single night a slaver crew stripped a cave village of thirty-four Pelgasians. A dwarf factor from <a href="the-sea-cities.html#teknes-the-isles-of-the-old-works">Teknes</a> was buying <a href="trade-goods.html#kerinth">kerinth</a> there, and wants his divers back before they are sold at <a href="the-sea-cities.html#penkort-the-fifth-city">Penkort</a>. The priests will not stir. The slavers paid their tenth and wear the token.</li><li id="a-name-on-the-tables" data-term><strong>A name on the tables.</strong> A woman who ate at the Bread Tables for a month was sent with a sealed jar to a house in <a href="ausona-the-golden-city.html">Ausona</a>, and the householder died. She did not know what she carried. She has fled, both hands of the temple hunt her, and she will tell what she knows to anyone who can get her past the harbour chain.</li></ul>
+<details class="underneath"><summary>Underneath</summary><p>Gydraz is a fraud. The priests invented him, and the faith began here in Sontagor. Enough people have been tricked into believing that the belief now sometimes answers, which the upper priests find more frightening than convenient. The twelve Almoners all know. Most of the lesser priests do not.</p>
+<p>The Closed Hand is the temple's own. The Fist is <strong>Dotis</strong> himself, the Open Hand who forgives in the street. Nekwis, the Almoner who keeps the tithe ledger, pays the killers from the tenth.</p>
+<p>The cave folk are left to the slavers because the slavers' tenth is large and the cave folk have never paid one. The cave Pelgasians are also the one people in Sontagor who were here before the god was, and some of the old families remember the hill without a temple on it.</p></details>
+<h2 id="teknes-the-isles-of-the-old-works">Teknes, the Isles of the Old Works</h2>
+<p class="subhead">region 47</p>
+<p class="note"><em>In the echoing workshops of a vanished people the dwarves dwell, copying engines they do not understand and guarding doors they cannot open.</em></p>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Land</strong></td><td>The Sea Cities; a set of small rocky islands at the eastern end, cut through with old halls</td></tr><tr><td><strong>People</strong></td><td><a href="the-oremi-the-people-of-the-four-crowns.html">Oremi</a> dwarves. Human traders are kept to the wharves</td></tr><tr><td><strong>Languages</strong></td><td>Pergan; a few priests keep Haltam for the rites</td></tr><tr><td><strong>Faith</strong></td><td>Donlis, the Smith King. Oaths are sworn on iron</td></tr><tr><td><strong>Rule</strong></td><td>The <a href="organizations.html#the-bench-of-seven">Bench of Seven</a>, one warden for each of the great works. First Warden: Tworis</td></tr><tr><td><strong>Known for</strong></td><td>The ruins of the Harash, fine metalwork, copied engines, the forgers of the <a href="trade-goods.html#orichalcum">orichalcum</a> swords</td></tr></tbody></table></div>
+<h3 id="overview-8">Overview</h3>
+<p>Of old these islands were once the home of an ancient line of dwarves, the Harash. They were no Haltami, and they spoke a tongue of their own. When the Moonblooded stood at the height of their pride, the Harash forged their weapons, and the halls rang with their hammers. Then the elves broke an accord. The Harash would craft for them no more, and the Moonblooded turned on them. The sky-fire of the Pelgasian wars fell on the isles, the halls sickened, and the Harash took ship westward with the burnt-out Oremi of the desert coast.</p>
+<p>The Harash settled among the wrack elves in the far west, and there, under that people's patronage, they forged the orichalcum swords from a broken pillar. When that civilisation went down in ruin, most of them were slain. Some of their descendants dwell live on the far shores, and a handful live in <a href="the-storm-coast.html#samuthra-the-storm-chasers-isle">Samuthra</a>.</p>
+<p>Today Oremi dwarves hold the islands. They find the dwarf-sized ruins useful and the old works stirring, as a man is stirred by a dead king's armour, and out of both they have made a living and a pride.</p>
+<h3 id="customs-8">Customs</h3>
+<ul><li id="nothing-is-melted" data-term><strong>Nothing is melted.</strong> No Harash-made thing, be it ever so worn, may be melted, recut or mended with new metal. A dwarf who would use an old tool must first make a copy, and use the copy. The penalty is exile, with the hammer hand branded.</li><li id="the-unread-wall" data-term><strong>The unread wall.</strong> Every child learns to draw the Harash letters by rote, without sound or meaning. A line of them is cut into every finished work for luck, copied from whichever wall the maker likes best. Buyers abroad take it for a maker's mark.</li><li id="the-tall-market" data-term><strong>The Tall Market.</strong> The halls were cut for dwarves, and Teknes has never raised a lintel since. Humans do their business under an awning on the salt-wet pier and sleep aboard their ships. A human invited below is expected to go bent double through the low halls, and say nothing of it.</li></ul>
+<h3 id="who-rules-8">Who rules</h3>
+<p>Each island is built around one great work of the Harash: a dry dock, an anvil, a bridge, a water-lift, a furnace and others. The clan that keeps each work sends a warden to the Bench, and the place is the work's: a clan that lost its work would lose its seat with it. This is the bench of the holds as the Oremi dwarves carried it west. The seven sit level, the First Warden puts each matter round, and each seat swears to it on iron or keeps silent. What all seven have sworn is cut in Harash letters nobody can read, under a line of Pergan that everybody can. <strong>Tworis</strong>, First Warden, keeps the Cold Furnace, the largest forge in the isles, which has never been lit, for no one knows what it burned. <strong>Trekna</strong>, warden of the dry dock, builds hulls for the <a href="the-heartland.html#the-semna-league-the-sworn-cities">Semna League</a> and holds that the old works should earn their keep. She has put the lighting of the Cold Furnace round the Bench every spring for fourteen years, and every spring one seat has kept silent. It has not always been the same seat.</p>
+<h3 id="hooks-8">Hooks</h3>
+<ul><li id="the-key-from-the-west" data-term><strong>The key from the west.</strong> A dwarf named Sibbat has come out of Samuthra with eleven kin at her back, claiming descent from the Harash. She carries a key that fits a door under the anvil island, a door the wardens have failed to open for three hundred years. She will open it if the Bench acknowledges her people's right to the hall behind it. The Bench is split. At least one warden would sooner have the key without her.</li><li id="the-hound-below" data-term><strong>The Hound below.</strong> Two oathsworn of the Hounds came to search the sealed halls for pillar-metal or any record of the Brands' making. The Bench refused them. One went down by night regardless and has not come up. His oathsworn wants him found before the order sends a fleet to ask. The First Warden wants the same, and neither will be seen to help the other.</li><li id="lighting-the-furnace" data-term><strong>Lighting the furnace.</strong> Trekna has bought a Harash tablet at <a href="the-sea-cities.html#penkort-the-fifth-city">Penkort</a>, and she believes it names the fuel of the Cold Furnace. She needs it read, and no one in Teknes can read it. A Harash of Samuthra could, or perhaps a scholar of <a href="the-sea-cities.html#aidnes-the-ringed-library">Aidnes</a>. She wants it done before Tworis learns she has it.</li></ul>
+<details class="underneath"><summary>Underneath</summary><p>The Harash tongue is a corrupted form of the old race's speech. Nobody alive knows this. The Blooded elves' tongues come from the same root, so an Ilmaqi scribe could half-read a Harash wall, which is the last thing either people would think to try.</p>
+<p>The lines the dwarves copy for luck are mostly shop rules and weights. One wall, the favourite, is a curse on the Moonblooded for the broken accord. Teknes has stamped it on a thousand sword-hilts, some of them sold in <a href="the-pilgrim-coast.html#somayt-the-unlit-isles">Somayt</a>.</p>
+<p>The hall behind the anvil-island door holds the Harash copy of the accord, cut in their own letters and in the elves'. What the elves broke is cut on that copy and nowhere else. Sibbat does not know what is in the hall. Her key came down nine generations with one instruction: go back when it is safe.</p>
+<p>The tablet does not name a fuel. The Cold Furnace was never a forge.</p></details>
+<h3 id="trade-goods-3">Trade goods</h3>
+<p id="second-works-trade-goods-html-second-works" data-term><strong><a href="trade-goods.html#second-works">Second-works</a>.</strong> Bright-edged working copies of the tools the Harash left behind: shears, augers, pulley-blocks, pump-screws, surgeons' knives. A line of Harash letters is cut into each. <em>Used for:</em> The building of ships, the laying of stone and the surgeon's red craft. A second-work keeps its edge and its fit longer than anything made to a newer pattern. <em>Who buys it:</em> The Keel and the Plumb of the Semna League, the yards of <a href="the-oaklands.html#suriac-the-white-villas">Suriac</a>, the Ilmaqi healing-houses of <a href="the-pilgrim-coast.html#nevmora-morina-in-exile">Nevmora</a>. <em>Worth:</em> A shipwright's set costs an apprentice his seven years' wages.</p>
+</article>
+<footer class="pager"><a class="prev" href="kernavad-the-last-stilts.html">← Kernavad, the Last Stilts</a><a class="next" href="ausona-the-golden-city.html">Ausona, the Golden City →</a></footer>
+</main>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
