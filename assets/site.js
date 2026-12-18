@@ -7,7 +7,8 @@
     "the-thunder-hills#the-roof-and-the-eyries": "the-roof.html",
     "the-thunder-hills#the-roof": "the-roof.html",
     "the-thunder-hills#the-eyries": "the-eyries.html",
-    "the-red-desert#asla-the-city-of-the-first-pillar": "asla-the-city-of-the-first-pillar.html"
+    "the-red-desert#asla-the-city-of-the-first-pillar": "asla-the-city-of-the-first-pillar.html",
+    "the-pilgrim-coast#the-ascetics-of-the-peaks": "the-pilgrim-coast.html#tasesh-the-land-of-the-ascetics"
   };
   var page = location.pathname.split("/").pop().replace(/\.html$/, "");
   var to = moved[page + location.hash];
