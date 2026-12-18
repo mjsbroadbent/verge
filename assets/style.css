@@ -210,3 +210,6 @@ figure.keeper.lead { margin-top: .5rem; }
 .sidebar ul.landtree { list-style: none; margin: 0 0 0 1rem; padding: 0; border-left: 1px solid var(--rule); }
 .sidebar ul.landtree li.child { margin-left: 0; border-left: 0; }
 .sidebar ul.landtree ul.landtree li.child > a { font-size: .85rem; }
+/* Section links of a parent page shown around its child list (faiths, Chief 2026-12-18). */
+.sidebar li.child.secref > a { font-weight: 600; }
+.sidebar li.child.undersec { margin-left: 2rem; }
