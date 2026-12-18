@@ -165,3 +165,34 @@
     if (e.key === "/" && document.activeElement !== q) { e.preventDefault(); q.focus(); }
   });
 })();
+
+// Keep the sidebar where it was when a link in it is clicked (Chief 2026-12-18).
+// The clicked link's distance from the sidebar's top is remembered, and on the next page
+// the sidebar is scrolled so that the same link (or the current page) sits at that spot.
+(function () {
+  var side = document.querySelector(".sidebar");
+  if (!side) return;
+  var KEY = "verge-sidebar";
+  side.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a");
+    if (!a) return;
+    var off = a.getBoundingClientRect().top - side.getBoundingClientRect().top;
+    try {
+      sessionStorage.setItem(KEY, JSON.stringify({ href: a.getAttribute("href"), off: off, top: side.scrollTop }));
+    } catch (err) {}
+  });
+  var saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(KEY) || "null"); sessionStorage.removeItem(KEY); } catch (err) {}
+  if (!saved) return;
+  var target = null;
+  side.querySelectorAll("a").forEach(function (a) {
+    if (!target && a.getAttribute("href") === saved.href) target = a;
+  });
+  if (!target) target = side.querySelector("li.current > a");
+  if (target) {
+    var now = target.getBoundingClientRect().top - side.getBoundingClientRect().top;
+    side.scrollTop += now - saved.off;
+  } else {
+    side.scrollTop = saved.top;
+  }
+})();
