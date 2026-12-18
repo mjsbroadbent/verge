@@ -6,7 +6,8 @@
     "the-south-shore#toi-riathern": "the-red-desert.html#toi-riathern",
     "the-thunder-hills#the-roof-and-the-eyries": "the-roof.html",
     "the-thunder-hills#the-roof": "the-roof.html",
-    "the-thunder-hills#the-eyries": "the-eyries.html"
+    "the-thunder-hills#the-eyries": "the-eyries.html",
+    "the-red-desert#asla-the-city-of-the-first-pillar": "asla-the-city-of-the-first-pillar.html"
   };
   var page = location.pathname.split("/").pop().replace(/\.html$/, "");
   var to = moved[page + location.hash];
