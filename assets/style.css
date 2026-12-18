@@ -213,3 +213,6 @@ figure.keeper.lead { margin-top: .5rem; }
 /* Section links of a parent page shown around its child list (faiths, Chief 2026-12-18). */
 .sidebar li.child.secref > a { font-weight: 600; }
 .sidebar li.child.undersec { margin-left: 2rem; }
+.gm-warning { margin: 1rem 0 1.4rem; padding: .8rem 1rem; border: 1px solid var(--accent);
+  border-left: 5px solid var(--accent); background: var(--tint); border-radius: 4px; }
+.gm-warning strong { color: var(--accent); }
