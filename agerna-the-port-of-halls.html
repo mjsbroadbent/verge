@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agerna, the Port of Halls · Verge</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("verge-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+</head>
+<body class="section-setting">
+<header class="topbar">
+  <button class="menu-btn" aria-label="Open contents" aria-expanded="false">☰</button>
+  <a class="brand" href="index.html">Verge</a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search Verge" autocomplete="off" aria-label="Search Verge">
+    <div id="results" hidden></div>
+  </div>
+  <button class="theme-btn" type="button" aria-label="Switch to dark mode" title="Light or dark">☾</button>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Contents">
+<div class="nav-section"><div class="nav-label">Setting</div>
+<input class="nav-filter" type="search" placeholder="Type to filter" autocomplete="off" aria-label="Filter the contents">
+<ul>
+<li class="nav-group">The World</li>
+<li><a href="where-to-begin.html">Where to Begin</a></li>
+<li><a href="the-world.html">The World</a></li>
+<li><a href="timeline.html">Timeline</a></li>
+<li><a href="the-thirteen-lands.html">The Thirteen Lands</a></li>
+<li><a href="verges-and-anchors.html">Verges and Anchors</a></li>
+<li class="nav-group">Cultures</li>
+<li class="parent"><a href="peoples-of-the-world.html">Peoples of the World</a></li>
+<li class="child folded has-kin"><a href="the-baju-the-peoples-of-the-twelve-hours.html">The Baju</a><ul class="kinlist"><li class="child folded kin"><a href="the-monkey-folk-the-furred-halfmen.html">The Monkey-Folk</a></li></ul></li>
+<li class="child folded has-kin"><a href="the-elatu-the-people-of-the-stair.html">The Elatu</a><ul class="kinlist"><li class="child folded kin"><a href="the-people-of-namgul-the-subjects-of-the-wonder-kings.html">The People of Namgul</a></li><li class="child folded kin"><a href="the-uruda-the-numbered-dwarves.html">The Uruda</a></li></ul></li>
+<li class="child folded"><a href="the-haltami-the-oath-carvers.html">The Haltami</a></li>
+<li class="child folded"><a href="the-imanen-the-untaught.html">The Imanen</a></li>
+<li class="child folded has-kin"><a href="the-izenak-the-people-of-the-oak.html">The Izenak</a><ul class="kinlist"><li class="child folded kin"><a href="the-half-giants-of-onnoac-the-people-of-the-ring.html">The Half-Giants of Onnoac</a></li><li class="child folded kin"><a href="the-halflings-of-sagaran-the-apple-valley-folk.html">The Halflings of Sagaran</a></li><li class="child folded kin"><a href="the-pelgasians-the-people-of-the-sea-caves.html">The Pelgasians</a></li></ul></li>
+<li class="child folded has-kin"><a href="the-kulmat-the-peoples-of-the-cold.html">The Kulmat</a><ul class="kinlist"><li class="child folded kin"><a href="the-dream-hunters-the-nehkat.html">The Dream Hunters</a></li><li class="child folded kin"><a href="the-river-goblins-the-unruled.html">The River Goblins</a></li></ul></li>
+<li class="child folded has-kin"><a href="the-nashwa-the-peoples-of-the-tents.html">The Nashwa</a><ul class="kinlist"><li class="child folded kin"><a href="the-fire-born-the-red-folk-of-the-city-of-brass.html">The Fire-Born</a></li><li class="child folded kin"><a href="the-highlanders-of-qada-the-keepers-of-the-stair.html">The Highlanders of Qada</a></li><li class="child folded kin"><a href="the-kel-melh-the-fire-salt-dwarves.html">The Kel Melh</a></li><li class="child folded kin"><a href="the-opalescent-sisters-the-families-of-the-reef.html">The Opalescent Sisters</a></li><li class="child folded kin"><a href="the-vamani-the-keepers-of-the-line.html">The Vamani</a></li></ul></li>
+<li class="child folded has-kin"><a href="the-oremi-the-people-of-the-four-crowns.html">The Oremi</a><ul class="kinlist"><li class="child folded kin"><a href="the-aretites-the-people-of-the-shut-valleys.html">The Aretites</a></li><li class="child folded kin"><a href="the-arunes-the-northern-oremi.html">The Arunes</a></li><li class="child folded kin"><a href="the-ascetics-of-the-peaks-the-keepers-of-the-rolls.html">The Ascetics of the Peaks</a></li><li class="child folded kin"><a href="the-bear-tribes-the-people-of-the-brown-one.html">The Bear Tribes</a></li></ul></li>
+<li class="child folded has-kin"><a href="the-svirosi-children-of-the-dead-valley.html">The Svirosi</a><ul class="kinlist"><li class="child folded kin"><a href="the-baltans-the-stopped-short.html">The Baltans</a></li><li class="child folded kin"><a href="the-gani-the-horse-tribes.html">The Gani</a></li><li class="child folded kin"><a href="the-hill-tribes-the-old-stock.html">The Hill Tribes</a></li></ul></li>
+<li class="child folded"><a href="the-tameri-the-people-of-the-river.html">The Tameri</a></li>
+<li class="child folded"><a href="the-yavanan-the-people-of-the-far-shores.html">The Yavanan</a></li>
+<li class="nav-subgroup folded"><details><summary>The Blooded</summary><ul>
+<li class="child"><a href="the-half-elves-the-heirs-of-the-lost-crown.html">The Half-Elves</a></li>
+<li class="child"><a href="the-ilmaqi-the-moonblooded.html">The Ilmaqi</a></li>
+<li class="child"><a href="the-qaryami-the-wrack-elves.html">The Qaryami</a></li>
+<li class="child"><a href="the-sallutu-those-who-lie-down.html">The Sallutu</a></li>
+<li class="child"><a href="the-whalebone-tribes-the-elves-of-atmatan.html">The Whalebone Tribes</a></li>
+</ul></details></li>
+<li class="nav-subgroup folded"><details><summary>Outside the families</summary><ul>
+<li class="child"><a href="the-byagri-the-striped-folk.html">The Byagri</a></li>
+<li class="child"><a href="the-free-orcs-the-burned-brand.html">The Free Orcs</a></li>
+<li class="child"><a href="the-gnomes-of-sushan-the-menders.html">The Gnomes of Sushan</a></li>
+<li class="child"><a href="the-hollowborn-the-quiet-souls.html">The Hollowborn</a></li>
+<li class="child"><a href="the-little-dreamers-the-laughing-goblins.html">The Little Dreamers</a></li>
+<li class="child"><a href="the-muskmen-the-hunters-nothing-fears.html">The Muskmen</a></li>
+<li class="child"><a href="the-northern-orcs-the-sold-legions.html">The Northern Orcs</a></li>
+<li class="child"><a href="the-old-clans-the-unblooded-elves.html">The Old Clans</a></li>
+<li class="child"><a href="the-sayis-the-dragon-grooms.html">The Sayis</a></li>
+<li class="child"><a href="the-serpent-marked-the-lords-of-the-great-serpent.html">The Serpent-Marked</a></li>
+</ul></details></li>
+<li class="nav-group">Bloods</li>
+<li class="parent"><a href="men-the-holders-of-the-ground.html">Men</a></li>
+<li class="child folded"><a href="elves-the-old-clans-and-the-taught.html">Elves</a></li>
+<li class="child folded"><a href="orcs-the-forged.html">Orcs</a></li>
+<li class="child folded"><a href="vergeborn-the-changed-lines.html">Vergeborn</a></li>
+<li><a href="dwarves-the-oath-carvers-and-the-scattered.html">Dwarves</a></li>
+<li><a href="halfmen-the-small-folk.html">Halfmen</a></li>
+<li><a href="changelings-the-half-made.html">Changelings</a></li>
+<li><a href="the-elder-races-the-peoples-before.html">The Elder Races</a></li>
+<li class="nav-group">Tongues and Faiths</li>
+<li><a href="tongues-of-the-world.html">Tongues of the World</a></li>
+<li class="parent"><a href="faiths-of-the-world.html">Faiths of the World</a></li>
+<li class="child folded"><a href="the-celestial-hierarchy.html">The Celestial Hierarchy</a></li>
+<li class="child folded"><a href="the-high-house.html">The High House</a></li>
+<li class="child folded"><a href="hirahwa.html">Hir&#x27;ahwa</a></li>
+<li class="child folded"><a href="odulbide-the-blood-road.html">Odulbide</a></li>
+<li class="child folded"><a href="the-twelve-hours.html">The Twelve Hours</a></li>
+<li class="child folded"><a href="pana-the-wager.html">Pana</a></li>
+<li class="child folded"><a href="the-river-and-the-field.html">The River and the Field</a></li>
+<li class="child folded"><a href="the-old-way-of-sekrom.html">The Old Way of Sekrom</a></li>
+<li class="child folded"><a href="the-dual-faced-gods-of-the-imanen.html">The Dual-Faced Gods of the Imanen</a></li>
+<li class="child folded"><a href="the-carved-oath.html">The Carved Oath</a></li>
+<li class="child folded"><a href="the-geshtic-mysteries.html">The Geshtic Mysteries</a></li>
+<li class="child folded"><a href="the-temple-of-gydraz.html">The Temple of Gydraz</a></li>
+<li class="child folded"><a href="the-rites-of-the-twin-serpent.html">The Rites of the Twin Serpent</a></li>
+<li class="child folded"><a href="the-night-faith-of-somayt.html">The Night Faith of Somayt</a></li>
+<li class="child folded"><a href="muryssa-the-dream-tide.html">Muryssa</a></li>
+<li class="nav-group">Powers and Trade</li>
+<li><a href="movers-of-the-world.html">Movers of the World</a></li>
+<li><a href="organizations.html">Organizations</a></li>
+<li><a href="trade-goods.html">Trade Goods</a></li>
+<li class="nav-group">Inner Sea</li>
+<li class="parent open"><a href="the-heartland.html">The Heartland</a></li>
+<li class="child"><a href="pergos-the-city-under-the-star.html">Pergos</a></li>
+<li class="child"><a href="pergos-districts.html">Districts</a></li>
+<li class="child"><a href="pergos-people.html">People</a></li>
+<li class="child"><a href="pergos-at-the-table.html">At the Table</a></li>
+<li class="current child"><a href="agerna-the-port-of-halls.html">Agerna</a><ul class="toc"><li class="d0"><a href="#the-city-at-a-glance">The city at a glance</a></li><li class="d0"><a href="#districts">Districts</a></li><li class="d0"><a href="#powers-and-figures">Powers and figures</a></li><li class="d0"><a href="#city-hooks">City hooks</a></li><li class="d0"><a href="#at-the-table">At the table</a></li></ul></li>
+<li class="child"><a href="irsalatar-the-leased-city.html">Irsalatar</a></li>
+<li class="child"><a href="navigard-the-coffin-port.html">Navigard</a></li>
+<li class="child"><a href="ankort-the-last-safe-harbour.html">Ankort</a></li>
+<li class="child"><a href="verges-of-heartland.html">Verges of the Heartland</a></li>
+<li class="child"><a href="kernavad-the-last-stilts.html">Kernavad</a></li>
+<li class="parent"><a href="the-sea-cities.html">The Sea Cities</a></li>
+<li class="child folded"><a href="ausona-the-golden-city.html">Ausona</a></li>
+<li class="child folded"><a href="sontagor-the-open-hand.html">Sontagor</a></li>
+<li class="parent"><a href="the-south-shore.html">The South Shore</a></li>
+<li class="child folded"><a href="sushan-the-city-of-eight-towers.html">Sushan of Gleaming Towers</a></li>
+<li class="child folded"><a href="sushan-districts.html">Districts</a></li>
+<li class="child folded"><a href="sushan-people.html">People</a></li>
+<li class="child folded"><a href="sushan-at-the-table.html">At the Table</a></li>
+<li class="child folded"><a href="thigrem-the-unbaked-city.html">Thigrem</a></li>
+<li class="child folded"><a href="the-second-heaven-the-humming-isles.html">The Second Heaven</a></li>
+<li class="child folded"><a href="verges-of-south-shore.html">Verges of the South Shore</a></li>
+<li class="child folded"><a href="twerlim-the-doorstep.html">Twerlim</a></li>
+<li class="parent"><a href="the-oaklands.html">The Oaklands</a></li>
+<li class="child folded"><a href="kerdon-the-city-of-coloured-smoke.html">Kerdon</a></li>
+<li class="child folded"><a href="sutegi-the-hall-of-the-cauldron.html">Sutegi</a></li>
+<li class="child folded"><a href="verges-of-oaklands.html">Verges of the Oaklands</a></li>
+<li class="child folded"><a href="sagast-the-long-table.html">Sagast</a></li>
+<li class="nav-group">North</li>
+<li class="parent"><a href="the-wolfmarch.html">The Wolfmarch</a></li>
+<li class="child folded"><a href="varnak-the-city-of-princes.html">Varnak</a></li>
+<li class="child folded"><a href="varnak-districts.html">Districts</a></li>
+<li class="child folded"><a href="varnak-people.html">People</a></li>
+<li class="child folded"><a href="varnak-at-the-table.html">At the Table</a></li>
+<li class="child folded"><a href="verges-of-wolfmarch.html">Verges of the Wolfmarch</a></li>
+<li class="parent"><a href="the-thunder-hills.html">The Thunder Hills</a></li>
+<li class="child folded"><a href="zimaun-the-winter-queens-port.html">Zimaun</a></li>
+<li class="child folded"><a href="verges-of-thunder-hills.html">Verges of the Thunder Hills</a></li>
+<li class="parent"><a href="the-hungering-white.html">The Hungering White</a></li>
+<li class="child folded"><a href="jangota-the-ice-port.html">Jängota</a></li>
+<li class="child folded"><a href="verges-of-hungering-white.html">Verges of the Hungering White</a></li>
+<li class="nav-group">East</li>
+<li class="parent"><a href="the-pilgrim-coast.html">The Pilgrim Coast</a></li>
+<li class="child folded"><a href="khantaru-the-dry-shod-port.html">Khantaru</a></li>
+<li class="child folded"><a href="marsat-the-lawful-market.html">Marsat</a></li>
+<li class="child folded"><a href="madaf-the-guest-roost.html">Madaf</a></li>
+<li class="child folded"><a href="verges-of-pilgrim-coast.html">Verges of the Pilgrim Coast</a></li>
+<li class="parent"><a href="the-lands-under-the-sun.html">The Lands Under the Sun</a></li>
+<li class="child folded"><a href="kibabar-the-noon-city.html">Kibabar</a></li>
+<li class="child folded"><a href="verges-of-lands-under-the-sun.html">Verges of the Lands Under the Sun</a></li>
+<li class="child folded"><a href="geyaan-the-thieves-landing.html">Geyaan</a></li>
+<li class="child folded"><a href="kagal-sig-the-low-gate.html">Kagal-sig</a></li>
+<li class="parent"><a href="the-wyrm-sea.html">The Wyrm Sea</a></li>
+<li class="child folded"><a href="verges-of-wyrm-sea.html">Verges of the Wyrm Sea</a></li>
+<li class="child folded"><a href="barsag-under-cliff-the-cold-ledges.html">Barsag Under-Cliff</a></li>
+<li class="child folded"><a href="karabba-the-harbour-of-told-names.html">Karabba</a></li>
+<li class="nav-group">South</li>
+<li class="parent"><a href="the-red-desert.html">The Red Desert</a></li>
+<li class="child folded"><a href="awwadiya-the-twice-named-city.html">Awwadiya</a></li>
+<li class="child folded"><a href="the-city-of-brass.html">The City of Brass</a></li>
+<li class="child folded"><a href="verges-of-red-desert.html">Verges of the Red Desert</a></li>
+<li class="child folded"><a href="anukhra-the-last-well.html">Anukh&#x27;ra</a></li>
+<li class="parent"><a href="the-coils.html">The Coils</a></li>
+<li class="child folded"><a href="kesrang-the-city-under-scaffold.html">Kesrang</a></li>
+<li class="child folded"><a href="ngram-the-hooded-rock.html">Ngram</a></li>
+<li class="nav-group">West</li>
+<li class="parent"><a href="the-storm-coast.html">The Storm Coast</a></li>
+<li class="child folded"><a href="marigard-the-dreaming-city.html">Marigard</a></li>
+<li class="child folded"><a href="zalapyra-the-half-drowned-city.html">Zalapyra</a></li>
+<li class="child folded"><a href="verges-of-storm-coast.html">Verges of the Storm Coast</a></li>
+<li class="child folded"><a href="razopyra-the-rope-post.html">Razopyra</a></li>
+<li class="child folded"><a href="tsung-the-captains-temple.html">Tsung</a></li>
+<li class="nav-group">Indexes</li>
+<li><a href="cities-and-hubs.html">Cities and Hubs</a></li>
+<li><a href="verges.html">Verges</a></li>
+<li><a href="nations-and-regions.html">Nations and Regions</a></li>
+<li><a href="a-to-z.html">A to Z</a></li>
+<li class="nav-group">Past the Edge</li>
+<li><a href="beyond-the-map.html">Beyond the Map</a></li>
+<li><a href="realms-of-the-sheer.html">Realms of the Sheer</a></li>
+</ul></div>
+</nav>
+<main>
+<article class="page">
+
+<h1 id="agerna-the-port-of-halls">Agerna, the Port of Halls</h1><figure class="keeper lead"><a href="images/keepers/045-agerna.webp"><img src="images/keepers/045-agerna.webp" alt="Agerna, the Winter Port" width="1100" height="619"></a></figure><nav class="page-toc"><div class="page-toc-label">Contents</div><ol><li><a href="#the-city-at-a-glance">The city at a glance</a></li><li><a href="#districts">Districts</a></li><li><a href="#powers-and-figures">Powers and figures</a></li><li><a href="#city-hooks">City hooks</a></li><li><a href="#at-the-table">At the table</a></li></ol></nav>
+<p class="note"><em>In <a href="the-heartland.html">The Heartland</a>.</em></p>
+<p class="note"><em>Every sword for hire on the Inner Sea sits out the cold months in this tar-reeking harbour, and a stranger has only until the colour on the wrist runs out to find someone who will pay for it.</em></p>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Where</strong></td><td>The <a href="the-heartland.html">Heartland</a>, the <a href="the-heartland.html#the-semna-league-the-sworn-cities">Semna League</a>, region 33. A deep harbour behind the Serpent Shoals, across the bay from <a href="pergos-the-city-under-the-star.html">Pergos</a></td></tr><tr><td><strong>People</strong></td><td>A great port that doubles in winter. <a href="the-oremi-the-people-of-the-four-crowns.html">Oremi</a>, dwarves, orcs, <a href="the-half-elves-the-heirs-of-the-lost-crown.html">half-elves</a>, <a href="the-ilmaqi-the-moonblooded.html">Ilmaqi</a>, <a href="the-nashwa-the-peoples-of-the-tents.html">Nashwa</a> and <a href="the-yavanan-the-people-of-the-far-shores.html">Yavanan</a>, sworn to a hall or lodged with a company. Many unsworn, many debt-slaves</td></tr><tr><td><strong>Rule</strong></td><td>The League's council of grand masters sits here, chaired by Keel's Nauna. The <a href="organizations.html#the-free-blades">Free Blades</a> keep the peace under their grand master, Blades' Mistos</td></tr><tr><td><strong>Languages</strong></td><td>Pergan and the halls' trade cants. On the Winter Lines, every tongue that has an army</td></tr><tr><td><strong>Faith</strong></td><td>Donlis, whose iron takes the hall oaths. Morna at the harbour mouth. Kasp, the Buried, at every counting bench. Azu in the houses of the Basin. A soldiers' shrine to Nertis, and whatever gods the companies bring</td></tr><tr><td><strong>Known for</strong></td><td>The sellsword market, the council of the League, guest-cords, blind judging, debt slavery</td></tr></tbody></table></div>
+<h2 id="the-city-at-a-glance">The city at a glance</h2>
+<p>No ship comes into Agerna unaided. Beyond the Serpent Shoals a Pilot boards her and takes her through. Past the last bar the first sight is a mile of beached and anchored hulls, lying like a herd of sleeping sea-beasts, with the banners of the companies standing over the east shore. Agerna squats on a hooked spit and the hill behind it. It reeks of tar, of horse lines and of the dye creek.</p>
+<p>The harbour lies on the spit. Hall Hill rises behind it, the six great halls ringed about the council house like captains round a table. The Winter Lines sprawl east of a ditch, where the companies lodge, and Spoil Street binds the Lines to the wharves. The creek of the Vats runs downwind to the west. The Strand lies below the tide wall, where the unsworn live; and the burying fields wait on the far headland.</p>
+<p>The first day's business is the guest-cord. On the wharf a scribe of the Roll ties a dyed cord on every stranger's wrist, for a fee, and its colour tells the day it lapses. After dark the Nightwatch comes to look at wrists and tokens, and whoever fails goes to the Debt-brokers. Have foreign coin weighed and sealed by a Weigher before it is spent. Ask a man his hall, never his family. Outside the Lines steel stays sheathed, and the <a href="organizations.html#the-free-blades">Free Blades</a> fine by the hand's breadth of blade shown.</p>
+<h2 id="districts">Districts</h2>
+<h3 id="knot-wharf">Knot Wharf</h3>
+<p>On the landing on the spit the League decides what a stranger is. The scribes of the Roll sit under an awning at a row of benches, their cords heaped in baskets beside them like coiled and many-coloured serpents. Weighers try coin at the next row, and Pilots wait at the stair for outbound fees. Guest right is priced by the week, and the price climbs with the look of the buyer. The inns behind ask to see a wrist before they name a bed.</p>
+<ul><li id="landmark" data-term><strong>Landmark:</strong> The Colour Board, a tall frame where the Roll hangs the day's cord and, beneath it, the cord that lapses at dusk. Children run the lower streets crying the dying colour like small heralds, for a coin from any who wear it.</li><li id="figure" data-term><strong>Figure:</strong> Roll's Nedna, knot-mistress of the wharf. She ties the cords of the rich with her own hands, and she remembers every wrist. She wants a master's seat on Hall Hill. To her a stranger is an entry, to be set down correctly.</li><li id="hook" data-term><strong>Hook:</strong> <strong>A Faded Cord.</strong> A batch of cords has washed pale in a week of rain. Thirty guests who paid for a month now wear yesterday's colour, and at dusk the Nightwatch began to take them. One of them is the adventurers' paymaster. The Roll blames the Dyers, the Dyers blame the Roll, and the Debt-brokers have the bills of sale already drawn.</li></ul>
+<h3 id="the-winter-lines">The Winter Lines</h3>
+<p>The <a href="organizations.html#the-free-blades">Free Blades</a> lease out the flat ground east of the ditch, plot by plot, to the companies; and the bought steel of the Inner Sea winters here. The great ones keep houses. <a href="organizations.html#atash-the-thirst">A'tash</a> hold horse-yards around a well that was once somebody's fee. The Unbranded drill at dawn in a barracks square, to legion calls. The <a href="organizations.html#the-saesika-the-daring">Saesika</a> haul their fleet up on the shingle, the prows scrubbed bare between contracts. The <a href="organizations.html#the-grey-hundred">Grey Hundred</a> keep a hall where no one speaks. The Undermen live half under the earth, and the stables of the Unhorsed are finer than their hall. The tents of a hundred lesser bands stand about them, like crows, and a company's standing may be read by how near the ditch it is let to camp.</p>
+<ul><li id="landmark-2" data-term><strong>Landmark:</strong> The Signing Post, an iron post on the muster ground. Here a contract is read aloud once, in Pergan, before a Free Blade, and both captains lay a hand on the cold iron. The Blades keep a copy and a fee.</li><li id="figure-2" data-term><strong>Figure:</strong> Blades' Mistos, grand master of the Free Blades. He has never fought in a war; he has ended a thousand brawls. He wants the rent paid, and no company grown strong enough to stop paying it. Every stranger with a sword is a tenant he has yet to bill.</li><li id="hook-2" data-term><strong>Hook:</strong> <strong>Half Price.</strong> An envoy of King Wasirku of <a href="the-pilgrim-coast.html#nuara-the-pilgrim-gate">Nuara</a> is hiring quietly, for a king who wants an army the Empire did not give him. The Unbranded have got wind of it, and they fight the Empire at half price. The envoy cannot be seen landing orc deserters in an imperial satrapy, nor can he afford to have them say so on the docks. He needs go-betweens the Unbranded will heed.</li></ul>
+<h3 id="spoil-street">Spoil Street</h3>
+<p>What the companies bring home is sold between the Lines and the wharves, the red harvest of far wars laid out on trestles for whoever has silver. The stalls hang with captured banners, dented helms, ransom tokens, verge-beast horns and the hides of things that have no name in Pergan. A Weigher sits at each end with a scale. Dragon trophies out of <a href="ankort-the-last-safe-harbour.html">Ankort</a> fetch more here than anywhere else. No one on the street has ever been heard to ask where a thing came from.</p>
+<ul><li id="landmark-3" data-term><strong>Landmark:</strong> The Tooth Wall, an arcade where dragon teeth are sold mounted on plaques and stands, row on grinning row. They are never sold as pendants. The dealers tell every buyer why, once.</li><li id="figure-3" data-term><strong>Figure:</strong> Scale's Kersa, trophy factor, through whose hands the great stag's rack that came out of the <a href="verges-of-heartland.html#the-woods-of-lekna">Woods of Lekna</a> passed. She wants goods without histories. To sellers she is friendly; to all others, hard of hearing.</li><li id="hook-3" data-term><strong>Hook:</strong> <strong>Colours for Sale.</strong> The banner of the Unhorsed, lost in a rout on the <a href="the-south-shore.html">South Shore</a>, hangs on Kersa's stall like a hide. Their vows forbid theft and their purse forbids the price. A rival company means to buy it and hang it in a latrine. Their captain, Adaris, will owe a great deal to whoever wins it back by a road his vows can live with.</li></ul>
+<h3 id="hall-hill">Hall Hill</h3>
+<p>The six great halls stand in a ring about the council house, and each is a boast made huge. The Keel's is roofed like an upturned hull. The Anvil's forge has not gone cold in living memory. The Plumb's hall is square to a hair. The Basin's has a washing court, the Roll's has no windows, and the Scale's counting room is said to hold half of a carved Pergan seat. The streets are swept and still as a temple court, and tokens are checked at the foot of the hill at every hour.</p>
+<ul><li id="landmark-4" data-term><strong>Landmark:</strong> The Blind Room, a long chamber in the council house. Here the year's masterpieces lie on one bench, numbered and nameless, while the judges pace the line. Afterwards the public may file past.</li><li id="figure-4" data-term><strong>Figure:</strong> Roll's Gerpos, grand master of the scribes and keeper of the rolls, the most courted man in the League. He wants every soul on the hill in his debt. A stranger holds his eye only while they owe no one else.</li><li id="hook-4" data-term><strong>Hook:</strong> <strong>The Blank Token.</strong> An unsworn woman on the Strand has built a hull model that a Keel journeyman swears is the best work he has seen. No hall will stand for an unsworn candidate. But a masterpiece is judged with no name upon it, and the journeyman wants the model carried up the hill and set on the bench among the rest.</li></ul>
+<h3 id="the-vats">The Vats</h3>
+<p>The Dyers and the Tanners share the creek west of the city, and by noon the water runs three colours. Dyers wear their rank on their hands: the deeper the stain, the higher the dyer. The Tanners are the lowest hall in the League and the proudest. A tanner's apprentice has rights that an unsworn lord has not, and the apprentices say so often.</p>
+<ul><li id="landmark-5" data-term><strong>Landmark:</strong> The Lord's Bench, a stone seat before the Tanners' hall. By custom a man of high birth abroad who comes begging entry to the hall must first wait here a full day, and the quarter comes out to look at him.</li><li id="figure-5" data-term><strong>Figure:</strong> Tanners' Keutna, master of the hall. She wants her hall's vote counted for more than an echo of the Anvil's. To knotted strangers she shows a careful courtesy, and relishes it.</li><li id="hook-5" data-term><strong>Hook:</strong> <strong>Pale Hands.</strong> A master dyer has been found drowned in her own vat, her hands scrubbed white. The Mourners hire by rank and cannot bill a funeral for a woman with no colour. The Dyers want to know who stripped her, and whether it was done before she died or after.</li></ul>
+<h3 id="the-strand">The Strand</h3>
+<p>The unsworn huddle below the tide wall, in huts of hull planking, on ground that floods twice a month. They have no rights. Foremen come at dawn to pick the day's labour as drovers pick cattle, and the Debt-brokers keep their pens and their selling block at the dry end. From here the unsworn dead go into the sea with no mourners. Yet still they come, every week, afoot and by ship, drawn like moths, for a hall may take anyone, and a masterpiece bears no name.</p>
+<ul><li id="landmark-6" data-term><strong>Landmark:</strong> The Low House, the Basin's hall on the Strand. It tends the unsworn for a price and buys the bodies of dead debt-slaves. Its floor is the only clean one below the wall.</li><li id="figure-6" data-term><strong>Figure:</strong> Brokers' Tolmis, master of the Debt-brokers. He buys debts by the bundle and sells the debtors, and every hall that scorns him sends him work. He looks to a stranger's wrist before the face.</li><li id="hook-6" data-term><strong>Hook:</strong> <strong>Arrears.</strong> A company of seventy spears has come back from a contract whose paymaster died. It owes rent to the Free Blades and a winter's drink to the Cellarers. Tolmis has bought both debts, and at the thaw he will sell the company whole to <a href="the-oaklands.html#vertana-the-laughing-kingdom">Vertana</a>. Its captain needs a signed contract, any contract, before that day.</li></ul>
+<h3 id="the-wailing-ground">The Wailing Ground</h3>
+<p>The headland east of the Lines belongs to the Mourners, and to the dead they are paid to weep for. Funerals are hired by rank, and a soldier who dies in Agerna far from home gets the burial his company will pay for. Each great company has its plot. The Grey Hundred's is a row of unmarked stones, one for every man they have carried back. By day apprentice mourners practise on the cliff, and the sound carries to the Lines like the crying of sea-birds.</p>
+<ul><li id="landmark-7" data-term><strong>Landmark:</strong> The Company Ground, the soldiers' plots. A recruit choosing between companies is told to walk it first, and see who brings their dead home.</li><li id="figure-7" data-term><strong>Figure:</strong> Mourners' Reudna, mistress of the hall. She knows the true rank of every soul in the city, since she bills by it. She is gentle with strangers, and takes their measure the whole while.</li><li id="hook-7" data-term><strong>Hook:</strong> <strong>One Short.</strong> The Grey Hundred came home from the south one body short, for the first time in the company's history. They do not speak, and so their captain, Tikamir, has handed the adventurers a written line: find him. The burial coin from the missing man's collar was spent in Agerna a week ago.</li></ul>
+<h2 id="powers-and-figures">Powers and figures</h2>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Role</th><th>What they want</th></tr></thead><tbody><tr><td>Keel's Nauna</td><td>Grand master of the shipwrights, chair of the council</td><td>Her ninety-first launch, and no war before it</td></tr><tr><td>Scale's Meitna</td><td>Grand master of the factors</td><td><a href="pergos-the-city-under-the-star.html">Pergos</a> humbled, and the charter of a certain seat</td></tr><tr><td>Roll's Gerpos</td><td>Grand master of the scribes</td><td>Everyone's debt, held unspent</td></tr><tr><td>Anvil's Gishtuk</td><td>Grand master of the smiths, an orc</td><td>His hall's name clean</td></tr><tr><td>Basin's Rapu</td><td>Grand master of the physicians</td><td>Bodies, records and old scores</td></tr><tr><td>Blades' Mistos</td><td>Grand master of the <a href="organizations.html#the-free-blades">Free Blades</a></td><td>The rent, and the best price for his vote</td></tr><tr><td>Brokers' Tolmis</td><td>Master of the Debt-brokers</td><td>A whole company on the block, to show it can be done</td></tr><tr><td><a href="movers-of-the-world.html#captain-nuzag-of-the-unbranded">Nuzag</a></td><td>Captain of the Unbranded</td><td>Any contract that points at the Empire</td></tr><tr><td>War'id</td><td>Suk of <a href="organizations.html#atash-the-thirst">A'tash</a></td><td>What is written, exactly</td></tr><tr><td>Tikamir</td><td>Captain of the <a href="organizations.html#the-grey-hundred">Grey Hundred</a></td><td>His count made whole</td></tr></tbody></table></div>
+<h2 id="city-hooks">City hooks</h2>
+<ul><li id="the-spearmans-name" data-term><strong>The Spearman's Name.</strong> A man who carried a spear in the Unhorsed for thirteen winters has sailed for <a href="pergos-the-city-under-the-star.html">Pergos</a>, and says there that he is the king's grandson. Now three strangers are buying wine on the Lines. A veteran of the Spear House wants to know whether Rektis can truly fight. A factor of the <a href="organizations.html#the-hundred-tables">Hundred Tables</a> pays for any old comrade who will swear he is a liar. The Unhorsed themselves want to know which answer brings their banner home, and will sell the truth to whoever tells them.</li><li id="the-sold-vote" data-term><strong>The Sold Vote.</strong> The council stands split three and three on answering Pergos with hired war: every company on the Lines loosed upon Pergan shipping at the spring sailing. The <a href="organizations.html#the-free-blades">Free Blades</a>' vote will decide it, and is for sale as always. The Keel bids for peace and the Scale for war. Both need their offers carried to Mistos unseen, and each would pay to read the other's first.</li><li id="the-letter-of-it" data-term><strong>The Letter of It.</strong> Years ago a League city hired <a href="organizations.html#atash-the-thirst">A'tash</a> and promised a well. The well was never dug. The contract copy at the Signing Post gives the Thirst the right to take water of equal worth from the hirer, and War'id has given out that at the thaw he will take the cistern of Hall Hill. The council wants a flaw found in the wording, or a well found somewhere else. A'tash keep every contract to the letter.</li><li id="under-the-wall" data-term><strong>Under the Wall.</strong> Someone has been digging beneath the harbour wall. The Plumb accuse the Undermen, who are banned from the League's walls and say the work is too clumsy to be theirs. Cast out, they will take the first offer made, and Pergos stands ready to make it. Nauna wants the true diggers found before the council votes.</li></ul>
+<details class="underneath"><summary>Underneath</summary><ul><li>The Pilots do wreck Pergan ships, and the Scale pays a bounty for each. The Roll keeps a second roll of every name struck for a bribe, and Gerpos has read it.</li><li>The cords were dyed to fade. Tolmis paid a journeyman dyer, and has done it before in wet winters.</li><li>The drowned woman in the vat is not the master dyer. She is an unsworn woman from the Strand, scrubbed and dressed for the part. The master has crossed the bay with her hall's dye-book and a promise of a seat from Krepa of Pergos.</li><li>The tunnel under the harbour wall is being dug by debt-slaves owned by the Plumb, on the orders of one of its wardens. The Keel was about to hire the Undermen to test the footings of the new mole, which are unsound, and he wants them gone first.</li><li>The missing man of the <a href="organizations.html#the-grey-hundred">Grey Hundred</a> is alive. He cut the coin from his own collar, bought a guest-cord with it, and is living on the Strand under a borrowed name, talking all day.</li><li>A cult of Abda meets under the tide wall on the Strand. Its people call themselves the Looked-Up and scratch an upturned face on the Debt-brokers' doors. It is small, and it has a friend in the Low House who alters the Basin's count of the dead when someone needs to stop existing.</li></ul></details>
+<h2 id="at-the-table">At the table</h2>
+<h3 id="heard-in-the-city">Heard in the city</h3>
+<p class="subhead">d6</p>
+<div class="table-wrap"><table><thead><tr><th>d6</th><th>Rumour</th></tr></thead><tbody><tr><td>1</td><td>The Pilots wreck Pergan ships on the Serpent Shoals for a bounty. (True.)</td></tr><tr><td>2</td><td>The children who cry the dying colour are paid to name the wrists that wear it. (True.)</td></tr><tr><td>3</td><td>A man of the <a href="organizations.html#the-grey-hundred">Grey Hundred</a> was heard talking on the Strand. (True; he no longer counts himself one of them.)</td></tr><tr><td>4</td><td>Forged cords are for sale behind the inns. (True; the sellers are the Nightwatch's informers.)</td></tr><tr><td>5</td><td>War'id of <a href="organizations.html#atash-the-thirst">A'tash</a> will take the cistern of Hall Hill at the thaw. (True.)</td></tr><tr><td>6</td><td>Anvil's Gishtuk has bought a masterpiece for the Blind Room from an unsworn orc. (False; the orc is sworn, to the Plumb.)</td></tr></tbody></table></div>
+<h3 id="work-in-the-city">Work in the city</h3>
+<p class="subhead">d6</p>
+<div class="table-wrap"><table><thead><tr><th>d6</th><th>Who asks</th><th>The task</th></tr></thead><tbody><tr><td>1</td><td>Roll's Nedna</td><td>Bring her every cord on the Strand that she did not tie.</td></tr><tr><td>2</td><td>Scale's Kersa</td><td>Carry a covered trophy to a tent in the Lines without looking under the cloth.</td></tr><tr><td>3</td><td>Blades' Mistos</td><td>Collect a winter's rent from a band at the far edge of the Lines who say their contract makes them guests.</td></tr><tr><td>4</td><td>Tanners' Keutna</td><td>Sit a day on the Lord's Bench dressed as a foreign lord, while her apprentices search his real rooms.</td></tr><tr><td>5</td><td>Mourners' Reudna</td><td>Learn the true rank of a dead captain whose company bills him as a lord, before she prices his funeral.</td></tr><tr><td>6</td><td><a href="movers-of-the-world.html#captain-nuzag-of-the-unbranded">Nuzag</a> of the Unbranded</td><td>Read his contract aloud at the Signing Post without letting slip who the hirer is.</td></tr></tbody></table></div>
+<h3 id="when-the-adventurers-come-back">When the adventurers come back</h3>
+<p class="subhead">d6</p>
+<div class="table-wrap"><table><thead><tr><th>d6</th><th>What has changed</th></tr></thead><tbody><tr><td>1</td><td>Their cord is the colour the children are crying, a week early.</td></tr><tr><td>2</td><td>A Debt-broker has drawn a bill of sale with their names on it, dated tomorrow.</td></tr><tr><td>3</td><td>A company they worked for has been let a plot nearer the ditch, and its captain buys the drink.</td></tr><tr><td>4</td><td>Something they lost on the road is on a trestle on Spoil Street, with a Weigher's seal on it.</td></tr><tr><td>5</td><td>The council has voted for hired war. The Lines are emptying toward <a href="pergos-the-city-under-the-star.html">Pergos</a> and every wrist is checked twice.</td></tr><tr><td>6</td><td>Reudna's apprentices are practising a lament with their names in it. Someone asked for an estimate.</td></tr></tbody></table></div>
+<details class="underneath"><summary>Underneath</summary><ul><li>Tolmis pays the children a copper for each lapsed wrist they point out. The Roll takes a share.</li><li>The Plumb set Gishtuk's orc candidate in the Anvil's path so that, if he wins, the Anvil's name is shamed when the oath comes out.</li></ul></details>
+</article>
+<footer class="pager"><a class="prev" href="pergos-at-the-table.html">← Pergos: At the Table</a><a class="next" href="irsalatar-the-leased-city.html">Irsalatar, the Leased City →</a></footer>
+</main>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
