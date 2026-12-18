@@ -135,6 +135,10 @@ details.underneath[open] > summary { border-bottom: 1px dashed var(--rule); marg
 .chapters ul.sub { list-style: none; margin: 0 0 .4rem 1rem; padding: 0; }
 .chapters ul.sub a { font-size: 1rem; line-height: 1.6; color: var(--muted); }
 .sidebar li.folded { display: none; }
+.sidebar ul.kinlist { list-style: none; margin: 0; padding: 0; }
+.sidebar li.child.kin { margin-left: .9rem; }
+.sidebar li.child.kin > a { font-size: .85rem; }
+.sidebar li.has-kin > a::after { content: " ›"; color: var(--muted); }
 .sidebar.filtering li { display: none; }
 .sidebar.filtering li.hit { display: block; }
 .sidebar .nav-filter { width: 100%; box-sizing: border-box; margin: .2rem 0 .5rem; padding: .3rem .5rem;
