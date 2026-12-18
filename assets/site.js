@@ -1,3 +1,14 @@
+// Sections moved to another page: send old links on.
+(function () {
+  var moved = {
+    "the-oaklands#oinokis-the-island-of-cyclopes": "the-sea-cities.html#oinokis-the-island-of-cyclopes",
+    "the-south-shore#awwadiya-the-coastal-empire": "the-red-desert.html#awwadiya-the-coastal-empire",
+    "the-south-shore#toi-riathern": "the-red-desert.html#toi-riathern"
+  };
+  var page = location.pathname.split("/").pop().replace(/\.html$/, "");
+  var to = moved[page + location.hash];
+  if (to) location.replace(to);
+})();
 // Menu toggle on small screens and full-text search over every page.
 (function () {
   var btn = document.querySelector(".menu-btn");
