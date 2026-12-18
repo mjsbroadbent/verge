@@ -49,7 +49,8 @@
     "the-storm-coast#customs-5": "the-wildering.html#customs-5",
     "the-storm-coast#who-rules-6": "the-wildering.html#who-rules-6",
     "the-storm-coast#hooks-6": "the-wildering.html#hooks-6",
-    "the-storm-coast#mandupyra-the-frog-village": "the-wildering.html#mandupyra-the-frog-village",
+    "the-storm-coast#mandupyra-the-frog-village": "mandupyra-the-frog-village.html",
+    "the-wildering#mandupyra-the-frog-village": "mandupyra-the-frog-village.html",
     "the-storm-coast#overview-8": "the-wildering.html#overview-8",
     "the-storm-coast#customs-6": "the-wildering.html#customs-6",
     "the-storm-coast#the-wet-mother": "the-wildering.html#the-wet-mother",
@@ -67,7 +68,8 @@
     "the-storm-coast#who-rules-8": "the-wildering.html#who-rules-8",
     "the-storm-coast#hooks-9": "the-wildering.html#hooks-9",
     "the-storm-coast#the-childrens-river": "the-wildering.html#the-childrens-river",
-    "the-storm-coast#dzeng-the-drowned-wells": "the-wildering.html#dzeng-the-drowned-wells"
+    "the-storm-coast#dzeng-the-drowned-wells": "dzeng-the-drowned-wells.html",
+    "the-wildering#dzeng-the-drowned-wells": "dzeng-the-drowned-wells.html"
   };
   var page = location.pathname.split("/").pop().replace(/\.html$/, "");
   var to = moved[page + location.hash];
