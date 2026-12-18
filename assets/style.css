@@ -199,3 +199,6 @@ article.page a { text-decoration: underline dotted var(--accent); text-decoratio
 article.page a:hover { color: var(--accent); text-decoration-style: solid; }
 article.page .page-toc a { text-decoration: none; }
 article.page .page-toc a:hover { text-decoration: underline; color: inherit; }
+figure.keeper { margin: 1rem 0 1.25rem; }
+figure.keeper img { display: block; width: 100%; height: auto; max-height: 80vh; object-fit: contain; border: 1px solid var(--rule); }
+figure.keeper.lead { margin-top: .5rem; }
