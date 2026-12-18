@@ -8,6 +8,7 @@
     "the-thunder-hills#the-roof": "the-roof.html",
     "the-thunder-hills#the-eyries": "the-eyries.html",
     "the-red-desert#asla-the-city-of-the-first-pillar": "asla-the-city-of-the-first-pillar.html",
+  "the-thunder-hills#brendava-the-port-under-the-roof": "brendava-the-port-under-the-roof.html",
     "the-pilgrim-coast#the-ascetics-of-the-peaks": "the-pilgrim-coast.html#tasesh-the-land-of-the-ascetics",
     "the-storm-coast#the-stormblooded-the-wrack-elves": "the-wildering.html#the-stormblooded-the-wrack-elves",
     "the-storm-coast#qaryam-the-lost-capital": "the-wildering.html#qaryam-the-lost-capital",
