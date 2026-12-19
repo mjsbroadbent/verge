@@ -1,6 +1,7 @@
 // Sections moved to another page: send old links on.
 (function () {
   var moved = {
+    "the-heartland#the-uncounted-straits-with-ankort": "the-heartland.html#the-uncounted-straits",
     "the-oaklands#oinokis-the-island-of-cyclopes": "the-sea-cities.html#oinokis-the-island-of-cyclopes",
     "the-south-shore#awwadiya-the-coastal-empire": "the-red-desert.html#awwadiya-the-coastal-empire",
     "the-south-shore#toi-riathern": "the-red-desert.html#toi-riathern",
