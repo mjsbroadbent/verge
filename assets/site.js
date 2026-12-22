@@ -1,3 +1,12 @@
+// Put the folded sidebar trees (kept once in nav-parts.js) back under their land or family.
+(function () {
+  var parts = window.NAV_PARTS || {};
+  document.querySelectorAll(".sidebar li.parent > a, .sidebar li.has-kin > a").forEach(function (a) {
+    var h = parts[a.getAttribute("href")], n = a.nextElementSibling;
+    if (h && !(n && /landtree|kinlist/.test(n.className))) a.insertAdjacentHTML("afterend", h);
+  });
+})();
+
 // Sections moved to another page: send old links on.
 (function () {
   var moved = {
