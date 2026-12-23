@@ -1,21 +1,28 @@
 // Put the folded sidebar trees (kept once in nav-parts.js) back under their land or family.
 (function () {
   var parts = window.NAV_PARTS || {};
-  document.querySelectorAll(".sidebar li.parent > a, .sidebar li.has-kin > a").forEach(function (a) {
-    var h = parts[a.getAttribute("href")], n = a.nextElementSibling;
-    if (h && !(n && /landtree|kinlist/.test(n.className))) a.insertAdjacentHTML("afterend", h);
-  });
   // "after:PAGE" lists stand beside their page's link, not inside it.
   Object.keys(parts).forEach(function (k) {
     if (k.slice(0, 6) !== "after:") return;
     var a = document.querySelector('.sidebar li:not([class]) > a[href="' + k.slice(6) + '"]');
     if (a) { a.parentNode.className = "parent"; a.parentNode.insertAdjacentHTML("afterend", parts[k]); }
   });
+  document.querySelectorAll(".sidebar li.parent > a, .sidebar li.has-kin > a").forEach(function (a) {
+    var h = parts[a.getAttribute("href")], n = a.nextElementSibling;
+    if (h && !(n && /landtree|kinlist/.test(n.className))) a.insertAdjacentHTML("afterend", h);
+  });
 })();
 
 // Sections moved to another page: send old links on.
 (function () {
   var moved = {
+    "the-coils#the-court-of-hours": "kesrang-the-city-under-scaffold.html#the-court-of-hours",
+    "the-coils#the-great-temple": "kesrang-the-city-under-scaffold.html#the-great-temple",
+    "the-coils#the-freed": "kesrang-the-city-under-scaffold.html#the-freed-quarter",
+    "the-coils#the-behemoth-yards": "kesrang-the-city-under-scaffold.html",
+    "the-coils#the-causeways": "kesrang-the-city-under-scaffold.html",
+    "the-coils#the-new-harbour": "kesrang-the-city-under-scaffold.html",
+    "pergos-people#sair": "pergos-people.html#hazim",
     "tongues-of-the-world#camp-runes": "scripts-of-the-world.html#camp-runes",
     "tongues-of-the-world#hands-without-kin": "scripts-of-the-world.html#hands-without-kin",
     "tongues-of-the-world#orem-letters": "scripts-of-the-world.html#orem-letters",
