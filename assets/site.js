@@ -5,6 +5,12 @@
     var h = parts[a.getAttribute("href")], n = a.nextElementSibling;
     if (h && !(n && /landtree|kinlist/.test(n.className))) a.insertAdjacentHTML("afterend", h);
   });
+  // "after:PAGE" lists stand beside their page's link, not inside it.
+  Object.keys(parts).forEach(function (k) {
+    if (k.slice(0, 6) !== "after:") return;
+    var a = document.querySelector('.sidebar li:not([class]) > a[href="' + k.slice(6) + '"]');
+    if (a) { a.parentNode.className = "parent"; a.parentNode.insertAdjacentHTML("afterend", parts[k]); }
+  });
 })();
 
 // Sections moved to another page: send old links on.
