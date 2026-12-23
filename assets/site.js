@@ -16,6 +16,13 @@
 // Sections moved to another page: send old links on.
 (function () {
   var moved = {
+    "tongues-of-the-world#the-hill-speech": "tongues-of-the-world.html#dauska-the-hill-speech",
+    "tongues-of-the-world#the-city-speech-of-sushan": "tongues-of-the-world.html#lishan-the-city-speech-of-sushan",
+    "tongues-of-the-world#the-speech-of-the-sallutu": "tongues-of-the-world.html#sallit-the-speech-of-the-sallutu",
+    "tongues-of-the-world#the-reef-tongue": "tongues-of-the-world.html#yarheto-the-reef-tongue",
+    "tongues-of-the-world#the-tongue-of-the-harash": "tongues-of-the-world.html#harashat-the-tongue-of-the-harash",
+    "tongues-of-the-world#the-whistled-tongue": "tongues-of-the-world.html#benuka-the-whistled-tongue",
+    "tongues-of-the-world#the-little-dreamers-chatter": "tongues-of-the-world.html#tikkatik-the-little-dreamers-chatter",
     "the-heartland#the-uncounted-straits-with-ankort": "the-heartland.html#the-uncounted-straits",
     "the-oaklands#oinokis-the-island-of-cyclopes": "the-sea-cities.html#oinokis-the-island-of-cyclopes",
     "the-south-shore#awwadiya-the-coastal-empire": "the-red-desert.html#awwadiya-the-coastal-empire",
