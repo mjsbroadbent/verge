@@ -246,3 +246,16 @@ figure.signs .scroll { overflow-x: auto; }
 .signs-built .tools button { cursor: pointer; }
 .signs-built .found { font-size: .85rem; color: var(--muted); }
 figure.signs [hidden] { display: none; }
+
+/* The family tree of the scripts. */
+figure.script-tree { padding: .8rem .8rem .7rem; }
+.script-tree svg { width: 100%; min-width: 600px; height: auto; fill: none; }
+.script-tree rect { fill: var(--paper); stroke: var(--muted); stroke-width: 1; }
+.script-tree .dead rect { stroke-dasharray: 5 4; }
+figure.script-tree .t-line { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+.script-tree .t-sign { fill: currentColor; }
+.script-tree text { font: 12.5px var(--body); fill: currentColor; text-anchor: middle; }
+.script-tree .t-note { font: italic 14.5px var(--head-it); fill: var(--muted); }
+article.page .script-tree a { text-decoration: none; }
+.script-tree a:hover rect, .script-tree a:focus-visible rect { fill: var(--tint); stroke: var(--accent); stroke-width: 1.8; }
+.script-tree figcaption { font: italic .92rem/1.4 var(--head-it); color: var(--muted); margin-top: .7rem; }
