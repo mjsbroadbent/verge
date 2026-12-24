@@ -22,6 +22,7 @@
     "the-coils#the-behemoth-yards": "kesrang-the-city-under-scaffold.html",
     "the-coils#the-causeways": "kesrang-the-city-under-scaffold.html",
     "the-coils#the-new-harbour": "kesrang-the-city-under-scaffold.html",
+    "the-fallen-peoples#the-western-baju-the-baju-who-wrote": "the-fallen-peoples.html#the-kren-the-baju-who-wrote",
     "pergos-people#sair": "pergos-people.html#hazim",
     "tongues-of-the-world#camp-runes": "scripts-of-the-world.html#camp-runes",
     "tongues-of-the-world#hands-without-kin": "scripts-of-the-world.html#hands-without-kin",
