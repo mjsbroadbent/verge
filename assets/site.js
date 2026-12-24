@@ -28,6 +28,7 @@
     "the-wildering#gut-striders": "creatures-of-the-wildering.html#gut-striders",
     "the-wildering#jewel-eagles": "creatures-of-the-wildering.html#jewel-eagles",
     "the-wildering#red-teeth": "creatures-of-the-wildering.html#red-teeth",
+    "the-oaklands#the-giants": "creatures-of-the-oaklands.html#the-giants", "the-oaklands#giants-of-note": "creatures-of-the-oaklands.html#the-giants",
     "faiths-of-the-world#the-owed-tribute-of-the-stormblooded": "the-edat-of-the-stormblooded.html#the-owed-tribute", "faiths-of-the-world#the-owed-tribute": "the-edat-of-the-stormblooded.html#the-owed-tribute",
     "the-thunder-hills#the-debate-over-brendava": "siyankush-the-tablet-house.html#the-debate-over-brendava",
     "the-coils#the-court-of-hours": "kesrang-the-city-under-scaffold.html#the-court-of-hours",
