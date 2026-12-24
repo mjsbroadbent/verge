@@ -16,6 +16,7 @@
 // Sections moved to another page: send old links on.
 (function () {
   var moved = {
+    "the-thunder-hills#the-debate-over-brendava": "siyankush-the-tablet-house.html#the-debate-over-brendava",
     "the-coils#the-court-of-hours": "kesrang-the-city-under-scaffold.html#the-court-of-hours",
     "the-coils#the-great-temple": "kesrang-the-city-under-scaffold.html#the-great-temple",
     "the-coils#the-freed": "kesrang-the-city-under-scaffold.html#the-freed-quarter",
