@@ -16,6 +16,18 @@
 // Sections moved to another page: send old links on.
 (function () {
   var moved = {
+    "the-red-desert#the-qnol": "creatures-of-the-red-desert.html#the-qnol",
+    "the-red-desert#the-ghuls": "creatures-of-the-red-desert.html#the-ghuls",
+    "faiths-of-the-world#cold-ashes": "creatures-of-the-hungering-white.html#cold-ashes",
+    "faiths-of-the-world#rime-walkers": "creatures-of-the-hungering-white.html#rime-walkers",
+    "faiths-of-the-world#drum-skins": "creatures-of-the-hungering-white.html#drum-skins",
+    "faiths-of-the-world#the-antlerbound": "creatures-of-the-hungering-white.html#the-antlerbound",
+    "faiths-of-the-world#split-bellies": "creatures-of-the-hungering-white.html#split-bellies",
+    "faiths-of-the-world#steaming-men": "creatures-of-the-hungering-white.html#steaming-men",
+    "the-wildering#the-season-snake": "creatures-of-the-wildering.html#the-season-snake",
+    "the-wildering#gut-striders": "creatures-of-the-wildering.html#gut-striders",
+    "the-wildering#jewel-eagles": "creatures-of-the-wildering.html#jewel-eagles",
+    "the-wildering#red-teeth": "creatures-of-the-wildering.html#red-teeth",
     "faiths-of-the-world#the-owed-tribute-of-the-stormblooded": "the-edat-of-the-stormblooded.html#the-owed-tribute", "faiths-of-the-world#the-owed-tribute": "the-edat-of-the-stormblooded.html#the-owed-tribute",
     "the-thunder-hills#the-debate-over-brendava": "siyankush-the-tablet-house.html#the-debate-over-brendava",
     "the-coils#the-court-of-hours": "kesrang-the-city-under-scaffold.html#the-court-of-hours",
