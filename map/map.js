@@ -22,9 +22,12 @@
   function where(p) { return p.w ? ' in ' + p.w.replace(/(^|, )The /g, '$1the ') : ''; }
 
   // ---------- map ----------
-  var bounds = L.latLngBounds([-D.h, 0], [0, D.w]);
+  // Places keep the map file's own numbers. The sheet may start above zero (D.y is its top), so the
+  // pixel grid is moved to start there and the first row of tiles is always row 0.
+  var top = D.y || 0, bounds = L.latLngBounds([-top - D.h, 0], [-top, D.w]);
+  var crs = L.extend({}, L.CRS.Simple, { transformation: new L.Transformation(1, 0, -1, -top) });
   var hiDpi = devicePixelRatio > 1.4;
-  var map = L.map('map', { crs: L.CRS.Simple, minZoom: -2.5, maxZoom: 2.75, zoomSnap: .25, zoomDelta: .75, wheelPxPerZoomLevel: 90,
+  var map = L.map('map', { crs: crs, minZoom: -2.5, maxZoom: 2.75, zoomSnap: .25, zoomDelta: .75, wheelPxPerZoomLevel: 90,
     zoomControl: false, attributionControl: false, maxBounds: bounds.pad(.25), maxBoundsViscosity: .8, renderer: L.svg({ padding: .4 }) });
   // A phone starts on the Inner Sea; a wide screen starts on the whole world.
   var fit = map.getBoundsZoom(bounds);
@@ -42,7 +45,7 @@
   // The paper carries on past the map's edge and thins out, so there is no straight cut.
   if (D.edge) {
     map.createPane('edge').style.zIndex = 250; map.getPane('edge').style.pointerEvents = 'none';
-    L.imageOverlay('map/edge.webp', [[-D.h - D.edge, -D.edge], [D.edge, D.w + D.edge]], { pane: 'edge', interactive: false }).addTo(map);
+    L.imageOverlay('map/edge.webp', [[-top - D.h - D.edge, -D.edge], [D.edge - top, D.w + D.edge]], { pane: 'edge', interactive: false }).addTo(map);
   }
 
   // ---------- names and nation shapes, in one drawing that moves with the map ----------
