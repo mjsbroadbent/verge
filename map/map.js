@@ -39,6 +39,11 @@
     getTileUrl: function (c) { return 'map/tiles/' + (c.z + (hiDpi ? 2 : 1)) + '/' + c.x + '-' + c.y + '.webp'; }
   });
   new Tiles('', { tileSize: tilePx, minZoom: -2.5, maxZoom: 2.75, minNativeZoom: hiDpi ? -2 : -1, maxNativeZoom: hiDpi ? 1 : 2, bounds: bounds, keepBuffer: 1 }).addTo(map);
+  // The paper carries on past the map's edge and thins out, so there is no straight cut.
+  if (D.edge) {
+    map.createPane('edge').style.zIndex = 250; map.getPane('edge').style.pointerEvents = 'none';
+    L.imageOverlay('map/edge.webp', [[-D.h - D.edge, -D.edge], [D.edge, D.w + D.edge]], { pane: 'edge', interactive: false }).addTo(map);
+  }
 
   // ---------- names and nation shapes, in one drawing that moves with the map ----------
   var renderer = map.getRenderer(L.rectangle(bounds)).addTo(map);
@@ -121,6 +126,7 @@
   }
 
   map.on('click', function (e) {
+    if (window.VMAP_BUSY) return;              // the notes tools are using the click
     var t = e.originalEvent.target, h = t.closest && t.closest('[data-i]');
     if (document.activeElement === $('mq')) $('mq').blur();
     choose(h ? +h.dataset.i : -1);
@@ -212,6 +218,7 @@
     document.addEventListener('fullscreenchange', face);
   }
 
+  window.VMAP_UI = { map: map, places: P, areas: areas, kinds: D.kinds, close: function () { choose(-1); } };
   place(); fromHash();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
 })();

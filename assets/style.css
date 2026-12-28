@@ -120,7 +120,7 @@ tbody tr:nth-child(even) td { background: var(--tint); }
 .callout strong { text-decoration: none !important; font-weight: 700 !important; }
 
 figure.map { margin: 1rem 0 1.5rem; }
-figure.map img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+figure.map img { display: block; width: 100%; height: auto; border: 0; background: none; }
 figure.map figcaption { font: italic .9rem var(--head-it); color: var(--muted); margin-top: .4rem; }
 
 details.underneath { margin: .4rem 0 1.2rem; border: 1px dashed var(--rule); border-radius: 4px;

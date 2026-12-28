@@ -100,3 +100,34 @@ body { font: 14px/1.6 var(--body); color: var(--ink); background: #d8c698; }
 }
 .full { width: 44px; height: 44px; display: grid; place-items: center; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 4px; box-shadow: 0 2px 12px rgba(40, 25, 5, .28); cursor: pointer; }
 .full:hover { background: var(--tint); }
+
+/* Notes (only where notes.js is loaded) */
+.notes { position: fixed; z-index: 1001; left: 50%; bottom: 14px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 24px); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.notes .tools, .notes .edit, .notes .hint { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; box-shadow: 0 2px 12px rgba(40, 25, 5, .28); }
+.notes [hidden] { display: none !important; }
+.notes .tools { display: flex; overflow: hidden; }
+.notes .hint { margin: 0; padding: .35rem .8rem; font-size: 12.5px; }
+.notes button { min-height: 44px; padding: 0 .95rem; border: 0; background: none; color: var(--ink); font: 13px/1.3 var(--body); cursor: pointer; }
+.notes .tools button + button { border-left: 1px solid var(--rule); }
+.notes button:hover { background: var(--tint); }
+.notes button:disabled { color: var(--muted); cursor: default; background: none; }
+.notes button[aria-pressed="true"] { background: #1f4fd8; color: #fff; }
+.notes .copy:not(:disabled) { font-weight: 700; }
+.notes .edit { width: min(420px, calc(100vw - 24px)); max-height: 46vh; overflow: auto; padding: .7rem .8rem .3rem; }
+.notes label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: .35rem; }
+.notes textarea { display: block; width: 100%; resize: vertical; padding: .5rem .6rem; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper); color: var(--ink); font: 16px/1.45 var(--body); }
+.notes .ends { display: flex; justify-content: flex-end; }
+.notes ol { margin: 0; padding-left: 1.8rem; }
+.notes ol button { width: 100%; text-align: left; padding: .4rem .3rem; }
+.npin { display: grid; place-items: center; border-radius: 50%; background: #1f4fd8; color: #fff; border: 2px solid #fff; font: 700 12px/1 var(--body); box-shadow: 0 1px 5px rgba(0, 0, 0, .45); }
+.npin.on { background: #0d2a80; outline: 3px solid #1f4fd8; }
+.nname span { position: absolute; left: 20px; top: -10px; white-space: nowrap; padding: 0 5px; background: #fff; color: #1f4fd8; border-radius: 3px; font: 700 13px/20px var(--body); }
+#map[data-tool="pin"], #map[data-tool="pin"] *, #map[data-tool="draw"], #map[data-tool="draw"] * { cursor: crosshair; }
+#map[data-tool="move"] .lb { cursor: grab; }
+#map[data-tool="draw"] { touch-action: none; }
+#map[data-tool="draw"] .ar:hover, #map[data-tool="move"] .ar:hover { fill: transparent; }
+@media (max-width: 640px) {
+  .notes button { padding: 0 .7rem; }
+  body:has(.notes) .leaflet-bottom { bottom: 122px; }
+  body.carded .notes { display: none; }
+}
