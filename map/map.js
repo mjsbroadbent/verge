@@ -41,7 +41,7 @@
   var Tiles = L.TileLayer.extend({
     getTileUrl: function (c) { return 'map/tiles/' + (c.z + (hiDpi ? 2 : 1)) + '/' + c.x + '-' + c.y + '.webp'; }
   });
-  new Tiles('', { tileSize: tilePx, minZoom: -2.5, maxZoom: 2.75, minNativeZoom: hiDpi ? -2 : -1, maxNativeZoom: hiDpi ? 1 : 2, bounds: bounds, keepBuffer: 1 }).addTo(map);
+  new Tiles('', { tileSize: tilePx, minZoom: -3, maxZoom: 3, minNativeZoom: hiDpi ? -2 : -1, maxNativeZoom: hiDpi ? 1 : 2, bounds: bounds, keepBuffer: 1 }).addTo(map);
   // The paper carries on past the map's edge and thins out, so there is no straight cut.
   if (D.edge) {
     map.createPane('edge').style.zIndex = 250; map.getPane('edge').style.pointerEvents = 'none';
