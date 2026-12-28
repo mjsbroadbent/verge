@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map · Verge</title>
+<link rel="stylesheet" href="map/leaflet.css">
+<link rel="stylesheet" href="map/map-fonts.css">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="map/map.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("verge-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+</head>
+<body>
+<div id="map" role="application" aria-label="Map of the known world"></div>
+
+<div class="find" role="search">
+  <a class="brand" href="index.html">Verge</a>
+  <input id="mq" type="search" placeholder="Find a place" autocomplete="off" spellcheck="false"
+    role="combobox" aria-expanded="false" aria-controls="hits" aria-label="Find a place on the map">
+  <ul id="hits" role="listbox" hidden></ul>
+</div>
+
+<aside id="card" aria-live="polite" hidden></aside>
+
+<div class="keybox">
+  <button id="keybtn" type="button" aria-expanded="false" aria-controls="key">Key</button>
+  <div id="key" hidden>
+    <fieldset id="shows"><legend>Show on the map</legend></fieldset>
+    <img src="map/legend.webp" alt="What the marks on the map mean" width="368" height="312" loading="lazy">
+  </div>
+</div>
+
+<script src="map/leaflet.js"></script>
+<script src="map/map-data.js"></script>
+<script src="map/map.js"></script>
+</body>
+</html>
