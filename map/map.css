@@ -23,6 +23,12 @@ body { font: 14px/1.6 var(--body); color: var(--ink); background: #d8c698; }
 .names .ar { fill: transparent; stroke: none; pointer-events: fill; cursor: pointer; vector-effect: non-scaling-stroke; }
 .names .ar:hover { fill: rgba(255, 246, 214, .2); }
 .names .ar.on { fill: rgba(255, 246, 214, .28); stroke: #a30014; stroke-width: 2.5px; stroke-linejoin: round; }
+.names .re path { fill: none; stroke: #fbf2da; stroke-opacity: .66; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.names .rl path { fill: none; stroke-linejoin: round; pointer-events: none; }
+.names .rh path { fill: none; stroke: transparent; stroke-linecap: round; pointer-events: stroke; cursor: pointer; }
+.names .re path.on { stroke: #ffe27a; stroke-opacity: 1; }
+.names .rh path:hover { stroke: rgba(255, 246, 214, .35); }
+#map[data-tool="draw"] .rh path, #map[data-tool="move"] .rh path { pointer-events: none; }
 .names .lb { transform: scale(var(--k, 1)); pointer-events: visiblePainted; cursor: pointer; transition: opacity .2s; }
 .names .k-land { transform: scale(var(--kl, 1)); }
 .names.near .k-land:not(.on) { opacity: .6; }

@@ -12,6 +12,7 @@
     hub: [1.05, 99], vergeplace: [1.05, 99], town: [1.4, 99], site: [1.4, 99] };
   var GROUPS = [['Nations and peoples', ['nation']], ['Cities', ['capital', 'city']], ['Towns and forts', ['town']],
     ['Adventure hubs', ['hub']], ['Ruins and sites', ['site']], ['Verges', ['verge', 'vergeplace']]];
+  if ((D.routes || []).length) GROUPS.push(['Roads', ['road', 'track']], ['Sea lanes', ['sea', 'risk']]);
   var hiddenKinds = {};
 
   function nice(n) {
@@ -52,7 +53,11 @@
   var renderer = map.getRenderer(L.rectangle(bounds)).addTo(map);
   var NS = 'http://www.w3.org/2000/svg', root = document.createElementNS(NS, 'g');
   root.setAttribute('class', 'names');
-  root.innerHTML = window.VMAP_SHAPES + window.VMAP_LABELS;
+  // Roads and sea lanes lie between the two: a light edge, the line itself, and a wide unseen line that takes the click.
+  var KINDS = Object.keys(D.looks || {}), ROUTE = /^(road|track|sea|risk)$/;
+  function lines(k, cls) { return '<g class="' + cls + ' r-' + k + '">' + D.routes.filter(function (r) { return r.k === k; }).map(function (r) { return '<path data-i="' + r.i + '" d="' + r.d + '"/>'; }).join('') + '</g>'; }
+  var ways = KINDS.map(function (k) { return lines(k, 're'); }).join('') + KINDS.map(function (k) { return lines(k, 'rl'); }).join('') + KINDS.map(function (k) { return lines(k, 'rh'); }).join('');
+  root.innerHTML = window.VMAP_SHAPES + '<g class="ways">' + ways + '</g>' + window.VMAP_LABELS;
   renderer._container.appendChild(root);
   var labels = [].slice.call(root.querySelectorAll('.lb')), areas = [].slice.call(root.querySelectorAll('.ar'));
   labels.forEach(function (g) { g._k = /k-(\w+)/.exec(g.getAttribute('class'))[1]; });
@@ -65,6 +70,15 @@
     root.style.setProperty('--k', s < 1 ? Math.pow(s, -.4) : Math.pow(s, -.8));
     root.style.setProperty('--kl', s < .45 ? .45 / s : 1);
     root.classList.toggle('near', s >= 1);
+    // Lines grow more slowly than the land too, so they can be seen from far out and stay thin close up.
+    var t = s < 1 ? Math.pow(s, -.6) : Math.pow(s, -.5);
+    KINDS.forEach(function (k) {
+      var v = D.looks[k], e = root.querySelector('.re.r-' + k), l = root.querySelector('.rl.r-' + k), h = root.querySelector('.rh.r-' + k);
+      e.setAttribute('stroke-width', v.e * t); l.setAttribute('stroke-width', v.w * t); h.setAttribute('stroke-width', 14 / s);
+      l.setAttribute('stroke', v.c); l.setAttribute('stroke-linecap', v.cap);
+      if (v.d.length) l.setAttribute('stroke-dasharray', v.d.map(function (n) { return n * t; }).join(' '));
+      [e, l, h].forEach(function (g) { g.style.display = hiddenKinds[k] ? 'none' : ''; });
+    });
     labels.forEach(function (g) {
       var r = SHOW[g._k], on = +g.dataset.i === sel;
       g.classList.toggle('off', !on && (hiddenKinds[g._k] || s < r[0] || s >= r[1]));
@@ -105,7 +119,7 @@
     if (!p) { card.hidden = true; place(); return setHash(''); }
     root.querySelectorAll('[data-i="' + i + '"]').forEach(function (e) { e.classList.add('on'); });
     fill(p); place(); setHash(p.s);
-    var area = /^(land|nation|verge|feature)$/.test(p.k);
+    var area = /^(land|nation|verge|feature|road|track|sea|risk)$/.test(p.k);
     if (!area) pin = L.marker([-p.y, p.x], { icon: L.divIcon({ className: 'pin', iconSize: [0, 0] }), interactive: false, keyboard: false }).addTo(map);
     if (move) go(p, i, area); else reveal(p);
   }
@@ -113,6 +127,7 @@
   function pads() { return phone() ? { paddingTopLeft: [20, 70], paddingBottomRight: [20, innerHeight * .46 + 10] } : { paddingTopLeft: [372, 40], paddingBottomRight: [70, 40] }; }
   function go(p, i, area) {
     var o = pads(), b, a = areas.filter(function (e) { return +e.dataset.i === i; });
+    if (ROUTE.test(p.k)) a = [].slice.call(root.querySelectorAll('.rh [data-i="' + i + '"]'));
     if (a.length) {
       b = L.latLngBounds([]);
       a.forEach(function (e) { var r = e.getBBox(); b.extend([-r.y, r.x]).extend([-r.y - r.height, r.x + r.width]); });
