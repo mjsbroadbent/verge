@@ -357,3 +357,46 @@
     side.scrollTop = saved.top;
   }
 })();
+
+/* Play buttons in the Languages rows of place tables (Chief 2026-12-28).
+   The pages carry a plain link after each tongue: tongues-of-the-world.html?clip=ID#its-title.
+   Without this script it goes to the tongue's title. With it, the link is a button that plays assets/tongues/ID.mp3 where it stands. */
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('a[href*=".html?clip="]'));
+  if (!links.length) return;
+  var audio = new Audio(), now = null;
+  function mark() {
+    links.forEach(function (e) {
+      var on = e.getAttribute('data-row-clip') === now;
+      e.classList.toggle('playing', on);
+      e.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function stop() { audio.pause(); now = null; mark(); }
+  function go(k) {
+    if (k === now) return stop();
+    now = k; audio.src = 'assets/tongues/' + k + '.mp3'; mark();
+    var p = audio.play();
+    if (p) p.catch(function () { if (now === k && audio.error) stop(); });
+  }
+  audio.addEventListener('ended', stop);
+  audio.addEventListener('error', stop);
+  links.forEach(function (e) {
+    var m = /[?&]clip=([a-z0-9-]+)/.exec(e.getAttribute('href'));
+    if (!m) return;
+    var name = e.previousElementSibling ? e.previousElementSibling.textContent : 'this tongue';
+    e.setAttribute('data-row-clip', m[1]);
+    e.classList.add('row-clip');
+    e.setAttribute('role', 'button');
+    e.setAttribute('aria-label', 'Hear ' + name + ' spoken');
+    e.title = 'Hear ' + name + ' spoken';
+    e.textContent = '';
+    e.addEventListener('click', function (ev) {
+      if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+      ev.preventDefault(); go(m[1]);
+    });
+    e.addEventListener('keydown', function (ev) {
+      if (ev.key === ' ') { ev.preventDefault(); go(m[1]); }
+    });
+  });
+})();

@@ -290,3 +290,11 @@ figure.signs-clips { margin: 1rem 0 1.5rem; border: 1px solid var(--rule); borde
 .signs-clips button.playing, .signs-clips button.playing:hover { background: var(--accent); }
 .signs-clips button.playing::before { width: 12px; height: 12px; margin: 0; border: 0; background: var(--paper); }
 .signs-clips button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Play buttons in the Languages rows of place tables (Chief 2026-12-28). Builds on the clip buttons of the Tongues page. */
+a.row-clip { display: inline-grid; place-items: center; width: 1.15rem; height: 1.15rem; margin: 0 .15rem 0 .05rem; vertical-align: middle; border: 1px solid var(--accent); border-radius: 50%; background: var(--paper); text-decoration: none; cursor: pointer; }
+a.row-clip::before { content: ""; width: 0; height: 0; margin-left: 2px; border: solid transparent; border-width: 4px 0 4px 7px; border-left-color: var(--accent); }
+a.row-clip:hover { background: var(--tint); }
+a.row-clip.playing, a.row-clip.playing:hover { background: var(--accent); }
+a.row-clip.playing::before { width: 7px; height: 7px; margin: 0; border: 0; background: var(--paper); }
+a.row-clip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
