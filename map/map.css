@@ -107,6 +107,18 @@ body { font: 14px/1.6 var(--body); color: var(--ink); background: #d8c698; }
 .full { width: 44px; height: 44px; display: grid; place-items: center; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 4px; box-shadow: 0 2px 12px rgba(40, 25, 5, .28); cursor: pointer; }
 .full:hover { background: var(--tint); }
 
+/* Scale */
+.ruler { padding: .45rem .7rem .5rem; background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; box-shadow: 0 2px 12px rgba(40, 25, 5, .28); pointer-events: none; font: 13px/1.5 var(--body); color: var(--ink); }
+.leaflet-left .ruler.leaflet-control { margin: 0 0 12px 12px; }
+.ruler p { display: flex; align-items: center; gap: .5rem; margin: 0; white-space: nowrap; }
+.ruler i { flex: none; height: 7px; border: 1px solid var(--ink); background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); }
+.ruler .foot i { background: #7d2b17; border-color: #7d2b17; } .ruler .sea i { background: #0f4f80; border-color: #0f4f80; }
+:root[data-theme="dark"] .ruler .foot i { background: #c9694c; border-color: #c9694c; } :root[data-theme="dark"] .ruler .sea i { background: #5b9bd0; border-color: #5b9bd0; }
+@media (min-width: 641px) {
+  body.carded .leaflet-bottom.leaflet-left { left: 352px; }
+  body.carded:has(.notes) .leaflet-bottom.leaflet-left { bottom: 60px; }
+}
+
 /* Notes (only where notes.js is loaded) */
 .notes { position: fixed; z-index: 1001; left: 50%; bottom: 14px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 24px); display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .notes .tools, .notes .edit, .notes .hint { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; box-shadow: 0 2px 12px rgba(40, 25, 5, .28); }

@@ -236,6 +236,24 @@
     document.addEventListener('fullscreenchange', face);
   }
 
+  // ---------- scale ----------
+  // D.km is kilometres to one unit of the map. Three bars: a round number of kilometres, and a week (or, close up, a day)
+  // on foot and by galley. A week on foot is six days of 30 km; a galley makes 80 km and goes ashore every night.
+  if (D.km) {
+    var ruler = L.control({ position: 'bottomleft' }), rb = el('div', 'ruler'), rows = ['km', 'foot', 'sea'].map(function (c) {
+      var r = rb.appendChild(el('p', c)); return [r.appendChild(el('i')), r.appendChild(el('span'))];
+    });
+    rb.setAttribute('role', 'img'); ruler.onAdd = function () { return rb; }; ruler.addTo(map);
+    var rule = function () {
+      var px = scale() / D.km, most = phone() ? 110 : 190, n = most / px, ten = Math.pow(10, Math.floor(Math.log(n) / Math.LN10)), km = ten * (n / ten >= 5 ? 5 : n / ten >= 2 ? 2 : 1);
+      var way = function (day, week, how) { return week * px <= most ? [week, 'A week ' + how] : [day, 'A day ' + how]; };
+      var say = [[km, km.toLocaleString('en-CA') + ' km, ' + (+(km * .6214).toPrecision(2)).toLocaleString('en-CA') + ' miles'], way(30, 180, 'on foot'), way(80, 560, 'by galley')];
+      rows.forEach(function (r, i) { r[0].style.width = say[i][0] * px + 'px'; r[1].textContent = say[i][1]; });
+      rb.setAttribute('aria-label', 'Scale: the first bar is ' + say[0][1]);
+    };
+    map.on('zoom zoomend resize', rule); rule();
+  }
+
   window.VMAP_UI = { map: map, places: P, areas: areas, kinds: D.kinds, close: function () { choose(-1); } };
   place(); fromHash();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
