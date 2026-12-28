@@ -384,7 +384,9 @@
   links.forEach(function (e) {
     var m = /[?&]clip=([a-z0-9-]+)/.exec(e.getAttribute('href'));
     if (!m) return;
-    var name = e.previousElementSibling ? e.previousElementSibling.textContent : 'this tongue';
+    // The name is the link before the button, with the dialect's link before that when only a space parts them.
+    var a = e.previousElementSibling, name = a ? a.textContent : 'this tongue', gap = a && a.previousSibling;
+    if (gap && gap.nodeType === 3 && !gap.data.trim() && gap.previousSibling && gap.previousSibling.nodeName === 'A' && !/\?clip=/.test(gap.previousSibling.getAttribute('href'))) name = gap.previousSibling.textContent + ' ' + name;
     e.setAttribute('data-row-clip', m[1]);
     e.classList.add('row-clip');
     e.setAttribute('role', 'button');
