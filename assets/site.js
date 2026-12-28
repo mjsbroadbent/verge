@@ -27,6 +27,7 @@
 // Sections moved to another page: send old links on.
 (function () {
   var moved = {
+    "tongues-of-the-world#sahrit-the-whaletongue-of-the-dawn-isles": "tongues-of-the-world.html#sahrit-the-whaletongue-of-the-dawn-coast",
     "the-lands-under-the-sun#utuwe-the-dawn-isles": "the-lands-under-the-sun.html#utuwe-the-dawn-coast",
     "the-red-desert#the-qnol": "creatures-of-the-red-desert.html#the-qnol",
     "the-red-desert#the-ghuls": "creatures-of-the-red-desert.html#the-ghuls",
