@@ -27,6 +27,7 @@
 // Sections moved to another page: send old links on.
 (function () {
   var moved = {
+    "the-lands-under-the-sun#utuwe-the-dawn-isles": "the-lands-under-the-sun.html#utuwe-the-dawn-coast",
     "the-red-desert#the-qnol": "creatures-of-the-red-desert.html#the-qnol",
     "the-red-desert#the-ghuls": "creatures-of-the-red-desert.html#the-ghuls",
     "faiths-of-the-world#cold-ashes": "creatures-of-the-hungering-white.html#cold-ashes",
