@@ -265,6 +265,8 @@ article.page .script-tree a { text-decoration: none; }
 .tongue-tree .t-box a { cursor: pointer; outline: none; }
 .tongue-tree .dia rect { fill: var(--tint); }
 .tongue-tree .dia text { font: italic 14px var(--head-it); }
+/* The place where a dialect is spoken, beside its box on the tree (2026-12-28). Goes after the line ".tongue-tree .dia text". */
+.tongue-tree .t-at { font: italic 13px var(--head-it); fill: var(--muted); text-anchor: start; }
 figure.tongue-tree .t-dots { stroke-dasharray: 1.5 3.5; }
 .tongue-tree .t-tri, .tongue-tree .t-stop { fill: var(--accent); }
 .tongue-tree .t-stop { display: none; }
