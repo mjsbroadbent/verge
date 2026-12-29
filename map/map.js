@@ -56,6 +56,9 @@
     L.imageOverlay('map/edge.webp', [[-top - D.h - D.edge, left - D.edge], [D.edge - top, left + D.w + D.edge]], { pane: 'edge', interactive: false }).addTo(map);
   }
 
+  // The ring round a chosen place lies under the names, so it never covers a letter.
+  map.createPane('ring').style.zIndex = 350; map.getPane('ring').style.pointerEvents = 'none';
+
   // ---------- names and nation shapes, in one drawing that moves with the map ----------
   var renderer = map.getRenderer(L.rectangle(bounds)).addTo(map);
   var NS = 'http://www.w3.org/2000/svg', root = document.createElementNS(NS, 'g');
@@ -90,7 +93,8 @@
       if (!v.e) e.style.display = 'none';
     });
     labels.forEach(function (g) {
-      var r = SHOW[g._k], on = +g.dataset.i === sel;
+      // A chosen name stays on show, but the smallest ones still go when the map is drawn back; the ring marks the spot.
+      var r = SHOW[g._k], on = +g.dataset.i === sel && !(SMALL[g._k] && s < r[0]);
       g.classList.toggle('off', !on && (hiddenKinds[g._k] || s < r[0] || s >= r[1]));
     });
   }
@@ -130,7 +134,7 @@
     root.querySelectorAll('[data-i="' + i + '"]').forEach(function (e) { e.classList.add('on'); });
     fill(p); place(); setHash(p.s);
     var area = ROUTE.test(p.k) || /^(land|nation|verge|feature|water|range|lake|ocean)$/.test(p.k);
-    if (!area) pin = L.marker([-p.y, p.x], { icon: L.divIcon({ className: SMALL[p.k] ? 'pin small' : 'pin', iconSize: [0, 0] }), interactive: false, keyboard: false }).addTo(map);
+    if (!area) pin = L.marker([-p.y, p.x], { pane: 'ring', icon: L.divIcon({ className: SMALL[p.k] ? 'pin small' : 'pin', iconSize: [0, 0] }), interactive: false, keyboard: false }).addTo(map);
     if (move) go(p, i, area); else reveal(p);
   }
 
@@ -141,7 +145,7 @@
     if (a.length) {
       b = L.latLngBounds([]);
       a.forEach(function (e) { var r = e.getBBox(); b.extend([-r.y, r.x]).extend([-r.y - r.height, r.x + r.width]); });
-    } else { var m = p.k === 'land' ? 330 : SMALL[p.k] ? 60 : area ? 170 : 150; b = L.latLngBounds([-p.y - m, p.x - m], [-p.y + m, p.x + m]); }
+    } else { var m = p.k === 'land' ? 330 : SMALL[p.k] ? 40 : area ? 170 : 150; b = L.latLngBounds([-p.y - m, p.x - m], [-p.y + m, p.x + m]); }
     o.maxZoom = Math.max(SMALL[p.k] ? 1.5 : 1, Math.min(map.getZoom(), 2));
     if (p.k === 'land') o.maxZoom = .5;
     if (still) o.animate = false; else o.duration = .9;
