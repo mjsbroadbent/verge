@@ -1,1 +1,2 @@
 body, #map { background: #ceba92; }
+.terrain body, .terrain #map { background: #82aeb4; }

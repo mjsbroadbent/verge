@@ -15,9 +15,8 @@ body { font: 14px/1.6 var(--body); color: var(--ink); background: #d8c698; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #map:focus-visible { outline-offset: -3px; }
 
-/* Tiles overlap by a hair so no seams show between zoom steps. */
-.leaflet-tile-container img { width: calc(var(--tile) + .6px) !important; height: calc(var(--tile) + .6px) !important; }
-.leaflet-container img.leaflet-tile { mix-blend-mode: normal; }
+/* Tiles meet exactly. The map library's own blend (leaflet.css, plus-lighter) hides the hairline between them:
+   don't switch it off, and don't stretch tiles to overlap, which puts a step in every coast at the join. */
 
 /* Names and markers, drawn over the art */
 .names .ar { fill: transparent; stroke: none; pointer-events: fill; cursor: pointer; vector-effect: non-scaling-stroke; }
@@ -33,8 +32,8 @@ body { font: 14px/1.6 var(--body); color: var(--ink); background: #d8c698; }
 .names .lb { transform: scale(var(--k, 1)); pointer-events: visiblePainted; cursor: pointer; transition: opacity .2s; }
 .names .k-land { transform: scale(var(--kl, 1)); }
 /* Written small on the printed map, so they are drawn larger here; they only show close up, where there is room. */
-.names .k-smalltown { transform: scale(calc(var(--k, 1) * 1.4)); }
-.names .k-fort, .names .k-smallsite, .names .k-village, .names .k-camp { transform: scale(calc(var(--k, 1) * 1.7)); }
+.names .sm { transform: scale(calc(var(--k, 1) * 1.7)); }
+.names .sm.k-town, .names .sm.k-recourse, .names .sm.k-hub { transform: scale(calc(var(--k, 1) * 1.4)); }
 .names.near .k-land:not(.on) { opacity: .6; }
 .names .lb.off, .names.near .k-land.off { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
 .names .lb:hover text { fill: #a30014 !important; }
@@ -53,7 +52,7 @@ body { font: 14px/1.6 var(--body); color: var(--ink); background: #d8c698; }
 }
 
 /* Search */
-.find, #card, #key, #keybtn { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; box-shadow: 0 2px 12px rgba(40, 25, 5, .28); }
+.find, #card, #key, #keybtn, #landbtn { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; box-shadow: 0 2px 12px rgba(40, 25, 5, .28); }
 .find { position: fixed; z-index: 1000; left: 12px; top: 12px; width: 340px; display: flex; align-items: center; }
 .brand { font: 1.6rem/1 var(--head); color: var(--ink); text-decoration: none; padding: .55rem .8rem .6rem; border-right: 1px solid var(--rule); }
 .brand:hover { color: var(--accent); }
@@ -84,8 +83,16 @@ body { font: 14px/1.6 var(--body); color: var(--ink); background: #d8c698; }
 
 /* Key */
 .keybox { position: fixed; z-index: 1000; right: 12px; top: 12px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; max-height: calc(100% - 24px); }
-#keybtn { height: 46px; padding: 0 1.1rem; font: 1.15rem/1 var(--head); color: var(--ink); cursor: pointer; flex: none; }
-#keybtn:hover { background: var(--tint); }
+.keys { display: flex; gap: 6px; flex: none; }
+#keybtn, #landbtn { height: 46px; padding: 0 1.1rem; font: 1.15rem/1 var(--head); color: var(--ink); cursor: pointer; flex: none; }
+#keybtn:hover, #landbtn:hover { background: var(--tint); }
+#landbtn[aria-pressed="true"] { background: #5d6b34; border-color: #5d6b34; color: #fbf6e6; }
+#ground { display: none; grid-template-columns: 1fr 1fr; gap: .15rem .8rem; padding: .1rem 1rem .9rem; font-size: 13px; }
+.terrain #ground { display: grid; }
+#ground h2 { grid-column: 1 / -1; margin: 0; padding: .3rem 0; font: italic 1.15rem/1.2 var(--head-it); }
+#ground p { display: flex; align-items: center; gap: .5rem; margin: 0; min-height: 24px; }
+#ground i { flex: none; width: 26px; height: 16px; border: 1px solid var(--rule); border-radius: 2px; }
+.terrain .leaflet-shift-pane { display: none; }
 #key { width: min(368px, calc(100vw - 24px)); overflow: auto; }
 #key img { display: block; width: 100%; height: auto; }
 #shows { border: 0; margin: 0; padding: .7rem 1rem .8rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0 .8rem; }
@@ -100,6 +107,7 @@ body { font: 14px/1.6 var(--body); color: var(--ink); background: #d8c698; }
 
 @media (max-width: 640px) {
   .find { right: 82px; width: auto; }
+  .keys { flex-direction: column-reverse; align-items: flex-end; }
   .brand { padding-inline: .6rem; font-size: 1.4rem; }
   #hits { right: -71px; }
   #card { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 46%; border-radius: 10px 10px 0 0; border-width: 1px 0 0; }

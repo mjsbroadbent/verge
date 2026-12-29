@@ -12,7 +12,8 @@
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="map/map.css">
 <link rel="stylesheet" href="map/paper.css">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("verge-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("verge-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}
+try{if(localStorage.getItem("verge-map-view")==="terrain")document.documentElement.classList.add("terrain")}catch(e){}</script>
 </head>
 <body>
 <div id="map" role="application" aria-label="Map of the known world"></div>
@@ -27,10 +28,14 @@
 <aside id="card" aria-live="polite" hidden></aside>
 
 <div class="keybox">
-  <button id="keybtn" type="button" aria-expanded="false" aria-controls="key">Key</button>
+  <div class="keys">
+    <button id="landbtn" type="button" aria-pressed="false">Terrain</button>
+    <button id="keybtn" type="button" aria-expanded="false" aria-controls="key">Key</button>
+  </div>
   <div id="key" hidden>
     <fieldset id="shows"><legend>Show on the map</legend></fieldset>
-    <img src="map/legend.webp" alt="What the marks on the map mean" width="313" height="334" loading="lazy">
+    <div id="ground"><h2>The colours of the ground</h2></div>
+    <img src="map/legend.webp" alt="What the marks on the map mean" width="313" height="356" loading="lazy">
   </div>
 </div>
 

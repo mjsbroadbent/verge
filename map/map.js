@@ -9,14 +9,14 @@
 
   // Each kind of name shows from one closeness (screen pixels per map unit) to another.
   var SHOW = { land: [0, 1.75], capital: [0, 99], nation: [.74, 99], feature: [.74, 99], city: [.74, 99], verge: [.88, 99],
-    hub: [1.05, 99], vergeplace: [1.05, 99], town: [1.4, 99], site: [1.4, 99],
-    ocean: [0, 99], lake: [1.18, 99], range: [1.18, 99], water: [1.4, 99], smalltown: [1.6, 99], fort: [2, 99], smallsite: [2, 99], camp: [2, 99], village: [2.35, 99],
+    hub: [1.05, 99], vergeplace: [1.05, 99], town: [1.4, 99], fort: [1.4, 99], recourse: [1.4, 99], site: [1.4, 99], village: [1.4, 99], camp: [1.4, 99],
+    ocean: [0, 99], lake: [1.18, 99], range: [1.18, 99], water: [1.4, 99],
     // lines that come with closeness: the great roads and sea lanes are there from the start
     byroad: [.7, 99], barge: [.7, 99], path: [1.18, 99], villagepath: [2.35, 99] };
-  // The smallest places: found after the others in a search, and looked at from closer by.
-  var SMALL = { smalltown: 1, fort: 1, smallsite: 1, village: 1, camp: 1 };
-  var GROUPS = [['Nations and peoples', ['nation']], ['Cities', ['capital', 'city']], ['Towns and forts', ['town', 'smalltown', 'fort']],
-    ['Adventure hubs', ['hub']], ['Ruins and sites', ['site', 'smallsite']], ['Verges', ['verge', 'vergeplace']]];
+  // The smallest places (p.m) come later, are found after the others in a search, and are looked at from closer by.
+  var LATER = { town: [1.6, 99], recourse: [1.6, 99], hub: [1.6, 99], fort: [2, 99], site: [2, 99], camp: [2, 99], village: [2.35, 99] };
+  var GROUPS = [['Nations and peoples', ['nation']], ['Cities', ['capital', 'city']], ['Towns and forts', ['town', 'fort']],
+    ['Hubs and recourses', ['hub', 'recourse']], ['Ruins and sites', ['site']], ['Verges', ['verge', 'vergeplace']]];
   if ((D.routes || []).length) GROUPS.push(['Roads', ['road', 'track', 'byroad', 'path', 'villagepath']], ['Sea lanes', ['sea', 'barge', 'risk']]);
   if (P.some(function (p) { return p.k === 'village'; })) GROUPS.push(['Villages and camps, close up', ['village', 'camp', 'villagepath']]);
   if (P.some(function (p) { return p.k === 'water'; })) GROUPS.push(['Rivers and ranges', ['water', 'range', 'lake']]);
@@ -46,14 +46,18 @@
 
   var tilePx = hiDpi ? 512 : 1024;
   document.documentElement.style.setProperty('--tile', tilePx + 'px');
+  // Two pictures of the same map: the nations' colours, or the colours of the ground (the Terrain button).
+  var page = document.documentElement, bare = page.classList.contains('terrain'), rim;
   var Tiles = L.TileLayer.extend({
-    getTileUrl: function (c) { return 'map/tiles/' + (c.z + (hiDpi ? 2 : 1)) + '/' + c.x + '-' + c.y + '.webp'; }
+    initialize: function (u, o) { this.of = bare ? 'terrain/' : 'tiles/'; L.TileLayer.prototype.initialize.call(this, u, o); },
+    getTileUrl: function (c) { return 'map/' + this.of + (c.z + (hiDpi ? 2 : 1)) + '/' + c.x + '-' + c.y + '.webp'; }
   });
-  new Tiles('', { tileSize: tilePx, minZoom: -3, maxZoom: 3, minNativeZoom: hiDpi ? -2 : -1, maxNativeZoom: hiDpi ? 1 : 2, bounds: bounds, keepBuffer: 1 }).addTo(map);
+  function sheet() { return new Tiles('', { tileSize: tilePx, minZoom: -3, maxZoom: 3, minNativeZoom: hiDpi ? -2 : -1, maxNativeZoom: hiDpi ? 1 : 2, bounds: bounds, keepBuffer: 1 }).addTo(map); }
+  var tiles = [sheet()], coat = 1;
   // The paper carries on past the map's edge and thins out, so there is no straight cut.
   if (D.edge) {
     map.createPane('edge').style.zIndex = 250; map.getPane('edge').style.pointerEvents = 'none';
-    L.imageOverlay('map/edge.webp', [[-top - D.h - D.edge, left - D.edge], [D.edge - top, left + D.w + D.edge]], { pane: 'edge', interactive: false }).addTo(map);
+    rim = L.imageOverlay(bare ? 'map/edge-terrain.webp' : 'map/edge.webp', [[-top - D.h - D.edge, left - D.edge], [D.edge - top, left + D.w + D.edge]], { pane: 'edge', interactive: false }).addTo(map);
   }
 
   // The ring round a chosen place lies under the names, so it never covers a letter.
@@ -72,7 +76,7 @@
   renderer._container.appendChild(root);
   var labels = [].slice.call(root.querySelectorAll('.lb')), areas = [].slice.call(root.querySelectorAll('.ar'));
   // data-from on a mark: it shows later than its kind does (the smaller cities and hubs).
-  labels.forEach(function (g) { g._k = /k-(\w+)/.exec(g.getAttribute('class'))[1]; g._r = g.dataset.from ? [+g.dataset.from, 99] : SHOW[g._k]; });
+  labels.forEach(function (g) { g._k = /k-(\w+)/.exec(g.getAttribute('class'))[1]; g._r = g.dataset.from ? [+g.dataset.from, 99] : g.classList.contains('sm') ? LATER[g._k] : SHOW[g._k]; });
   var scale = function () { return Math.pow(2, map.getZoom()); };
 
   function place() {
@@ -95,7 +99,7 @@
     });
     labels.forEach(function (g) {
       // A chosen name stays on show, but the smallest ones still go when the map is drawn back; the ring marks the spot.
-      var r = g._r, on = +g.dataset.i === sel && !(SMALL[g._k] && s < r[0]);
+      var r = g._r, on = +g.dataset.i === sel && !(P[sel].m && s < r[0]);
       g.classList.toggle('off', !on && (hiddenKinds[g._k] || s < r[0] || s >= r[1]));
     });
   }
@@ -136,7 +140,7 @@
     root.querySelectorAll('[data-i="' + i + '"]').forEach(function (e) { e.classList.add('on'); });
     fill(p); place(); setHash(p.s);
     var area = ROUTE.test(p.k) || /^(land|nation|verge|feature|water|range|lake|ocean)$/.test(p.k);
-    if (!area) pin = L.marker([-p.y, p.x], { pane: 'ring', icon: L.divIcon({ className: SMALL[p.k] ? 'pin small' : 'pin', iconSize: [0, 0] }), interactive: false, keyboard: false }).addTo(map);
+    if (!area) pin = L.marker([-p.y, p.x], { pane: 'ring', icon: L.divIcon({ className: p.m ? 'pin small' : 'pin', iconSize: [0, 0] }), interactive: false, keyboard: false }).addTo(map);
     if (move) go(p, i, area); else reveal(p);
   }
 
@@ -147,8 +151,8 @@
     if (a.length) {
       b = L.latLngBounds([]);
       a.forEach(function (e) { var r = e.getBBox(); b.extend([-r.y, r.x]).extend([-r.y - r.height, r.x + r.width]); });
-    } else { var m = p.k === 'land' ? 330 : SMALL[p.k] ? 40 : area ? 170 : 150; b = L.latLngBounds([-p.y - m, p.x - m], [-p.y + m, p.x + m]); }
-    o.maxZoom = Math.max(SMALL[p.k] ? 1.5 : 1, Math.min(map.getZoom(), 2));
+    } else { var m = p.k === 'land' ? 330 : p.m ? 40 : area ? 170 : 150; b = L.latLngBounds([-p.y - m, p.x - m], [-p.y + m, p.x + m]); }
+    o.maxZoom = Math.max(p.m ? 1.5 : 1, Math.min(map.getZoom(), 2));
     if (p.k === 'land') o.maxZoom = .5;
     if (still) o.animate = false; else o.duration = .9;
     map[still ? 'fitBounds' : 'flyToBounds'](b, o);
@@ -188,7 +192,7 @@
     if (!s) return shut();
     found = P.map(function (p, i) {
       var r = p.q.indexOf(s) === 0 ? 0 : (' ' + p.q).indexOf(' ' + s) >= 0 ? 1 : p.q.indexOf(s) >= 0 ? 2 : s.length > 2 && !p.f && (' ' + p.q2).indexOf(' ' + s) >= 0 ? 3 : 9;
-      return [r < 9 && SMALL[p.k] ? r + .5 : r, i];
+      return [r < 9 && p.m ? r + .5 : r, i];
     }).filter(function (r) { return r[0] < 9; }).sort(function (a, b) { return a[0] - b[0] || P[a[1]].q.length - P[b[1]].q.length; }).slice(0, 12);
     cur = 0; hits.textContent = '';
     found.forEach(function (r, n) {
@@ -226,6 +230,22 @@
     l.appendChild(c); l.appendChild(document.createTextNode(g[0])); $('shows').appendChild(l);
   });
   $('keybtn').onclick = function () { var h = !$('key').hidden; $('key').hidden = h; this.setAttribute('aria-expanded', String(!h)); };
+
+  // ---------- terrain ----------
+  (D.ground || []).forEach(function (g) {
+    var p = el('p'), i = p.appendChild(el('i')); i.style.background = 'linear-gradient(135deg,' + g[1] + ',' + g[2] + ')'; p.appendChild(el('span', '', g[0])); $('ground').appendChild(p);
+  });
+  var lb = $('landbtn'), view = function () {
+    lb.setAttribute('aria-pressed', String(bare)); lb.title = bare ? 'Show the nations in their colours' : 'Show the ground without the nations\u2019 colours';
+  };
+  lb.onclick = function () {
+    bare = !bare; page.classList.toggle('terrain', bare); try { localStorage.setItem('verge-map-view', bare ? 'terrain' : 'nations'); } catch (e) {}
+    // The old picture stays until the new one has loaded, so the ground never goes blank.
+    var now = sheet(); tiles.push(now); now.setZIndex(++coat);
+    now.once('load', function () { while (tiles.indexOf(now) > 0) tiles.shift().remove(); });
+    if (rim) rim.setUrl(bare ? 'map/edge-terrain.webp' : 'map/edge.webp'); view();
+  };
+  view();
 
   // ---------- full screen ----------
   // Opened from a site page by open-map.js, the map is already full screen and the button goes back to that page.
