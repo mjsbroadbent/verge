@@ -415,3 +415,10 @@
     });
   });
 })();
+
+/* The tab icon, for any page built before it was in the page head. */
+if (!document.querySelector('link[rel="icon"]')) {
+  const icon = document.createElement("link");
+  icon.rel = "icon"; icon.type = "image/svg+xml"; icon.href = "assets/favicon.svg";
+  document.head.append(icon);
+}
