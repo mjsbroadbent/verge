@@ -12,12 +12,12 @@
     hub: [1.05, 99], vergeplace: [1.05, 99], town: [1.4, 99], site: [1.4, 99],
     ocean: [0, 99], lake: [1.18, 99], range: [1.18, 99], water: [1.4, 99], smalltown: [1.6, 99], fort: [2, 99], smallsite: [2, 99], village: [2.35, 99],
     // lines that come with closeness: the great roads and sea lanes are there from the start
-    byroad: [.7, 99], path: [1.18, 99], villagepath: [2.35, 99] };
+    byroad: [.7, 99], barge: [.7, 99], path: [1.18, 99], villagepath: [2.35, 99] };
   // The smallest places: found after the others in a search, and looked at from closer by.
   var SMALL = { smalltown: 1, fort: 1, smallsite: 1, village: 1 };
   var GROUPS = [['Nations and peoples', ['nation']], ['Cities', ['capital', 'city']], ['Towns and forts', ['town', 'smalltown', 'fort']],
     ['Adventure hubs', ['hub']], ['Ruins and sites', ['site', 'smallsite']], ['Verges', ['verge', 'vergeplace']]];
-  if ((D.routes || []).length) GROUPS.push(['Roads', ['road', 'track', 'byroad', 'path', 'villagepath']], ['Sea lanes', ['sea', 'risk']]);
+  if ((D.routes || []).length) GROUPS.push(['Roads', ['road', 'track', 'byroad', 'path', 'villagepath']], ['Sea lanes', ['sea', 'barge', 'risk']]);
   if (P.some(function (p) { return p.k === 'village'; })) GROUPS.push(['Villages, close up', ['village', 'villagepath']]);
   if (P.some(function (p) { return p.k === 'water'; })) GROUPS.push(['Rivers and ranges', ['water', 'range', 'lake']]);
   var hiddenKinds = {};
@@ -64,7 +64,7 @@
   var NS = 'http://www.w3.org/2000/svg', root = document.createElementNS(NS, 'g');
   root.setAttribute('class', 'names');
   // Roads and sea lanes lie between the two: a light edge, the line itself, and a wide unseen line that takes the click.
-  var KINDS = Object.keys(D.looks || {}), ROUTE = /^(road|track|byroad|path|sea|risk)$/;
+  var KINDS = Object.keys(D.looks || {}), ROUTE = /^(road|track|byroad|path|sea|barge|risk)$/;
   // A line with no name (r.i below zero) has no card, so it takes no click.
   function lines(k, cls) { return '<g class="' + cls + ' r-' + k + '">' + D.routes.filter(function (r) { return r.k === k && (cls !== 'rh' || r.i >= 0); }).map(function (r) { return '<path data-i="' + r.i + '" d="' + r.d + '"/>'; }).join('') + '</g>'; }
   var ways = KINDS.map(function (k) { return lines(k, 're'); }).join('') + KINDS.map(function (k) { return lines(k, 'rl'); }).join('') + KINDS.map(function (k) { return lines(k, 'rh'); }).join('');
