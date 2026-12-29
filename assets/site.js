@@ -30,6 +30,8 @@
     "tongues-of-the-world#sahrit-the-whaletongue-of-the-dawn-isles": "tongues-of-the-world.html#sahrit-the-whaletongue-of-the-dawn-coast",
     "the-lands-under-the-sun#utuwe-the-dawn-isles": "the-lands-under-the-sun.html#utuwe-the-dawn-coast",
     "flora-and-fauna-of-the-south-shore#the-lions-and-hawks-of-ismaven": "flora-and-fauna-of-the-south-shore.html#the-lions-of-ismaven", "flora-and-fauna-of-the-coils#tigers-snakes-and-bats": "flora-and-fauna-of-the-coils.html#tigers",
+    "the-thunder-hills#tirdava-the-capped-forts": "the-oaklands.html#tirdava-the-capped-forts",
+    "organizations-of-the-thunder-hills#the-capped-nobles-of-tirdava": "organizations-of-the-oaklands.html#the-capped-nobles-of-tirdava",
     "the-red-desert#the-qnol": "flora-and-fauna-of-the-red-desert.html#the-qnol",
     "the-red-desert#the-ghuls": "flora-and-fauna-of-the-red-desert.html#the-ghuls",
     "faiths-of-the-world#cold-ashes": "flora-and-fauna-of-the-hungering-white.html#cold-ashes",
