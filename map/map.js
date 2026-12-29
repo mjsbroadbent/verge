@@ -111,6 +111,7 @@
     if (p.p) { var im = el('img'); im.src = (window.VMAP_PICS || {})[p.p] || p.p; im.alt = ''; im.onerror = function () { im.remove(); }; row.appendChild(im); }
     box.appendChild(el('h1', '', p.t));
     box.appendChild(el('p', 'what', D.kinds[p.k] + where(p)));
+    if (p.u) box.appendChild(el('p', 'what', 'About ' + p.u.toLocaleString('en') + (p.u === 1 ? ' person' : ' people')));
     if (p.b) box.appendChild(el('p', 'say', p.b));
     p.l.forEach(function (l, i) {
       var a = el('a', i ? '' : 'go', i ? l[0] : (p.f ? 'Found under ' : 'Read: ') + l[0]);
