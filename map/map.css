@@ -27,10 +27,14 @@ body { font: 14px/1.6 var(--body); color: var(--ink); background: #d8c698; }
 .names .rl path { fill: none; stroke-linejoin: round; pointer-events: none; }
 .names .rh path { fill: none; stroke: transparent; stroke-linecap: round; pointer-events: stroke; cursor: pointer; }
 .names .re path.on { stroke: #ffe27a; stroke-opacity: 1; }
+.names .far path:not(.on) { display: none; }
 .names .rh path:hover { stroke: rgba(255, 246, 214, .35); }
 #map[data-tool="draw"] .rh path, #map[data-tool="move"] .rh path { pointer-events: none; }
 .names .lb { transform: scale(var(--k, 1)); pointer-events: visiblePainted; cursor: pointer; transition: opacity .2s; }
 .names .k-land { transform: scale(var(--kl, 1)); }
+/* Written small on the printed map, so they are drawn larger here; they only show close up, where there is room. */
+.names .k-smalltown { transform: scale(calc(var(--k, 1) * 1.4)); }
+.names .k-fort, .names .k-smallsite, .names .k-village { transform: scale(calc(var(--k, 1) * 1.7)); }
 .names.near .k-land:not(.on) { opacity: .6; }
 .names .lb.off, .names.near .k-land.off { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
 .names .lb:hover text { fill: #a30014 !important; }
@@ -41,6 +45,8 @@ body { font: 14px/1.6 var(--body); color: var(--ink); background: #d8c698; }
 .pin { width: 0; height: 0; pointer-events: none; }
 .pin::before { box-sizing: border-box; content: ""; position: absolute; left: -19px; top: -19px; width: 38px; height: 38px;
   border: 3px solid #a30014; border-radius: 50%; box-shadow: 0 0 0 2px #fbf2dacc, inset 0 0 0 2px #fbf2dacc; }
+/* a small place has small letters close beside its mark */
+.pin.small::before { left: -11px; top: -11px; width: 22px; height: 22px; border-width: 2px; }
 @media (prefers-reduced-motion: no-preference) {
   .pin::before { animation: drop .45s ease-out; }
   @keyframes drop { from { transform: scale(2.6); opacity: 0; } }

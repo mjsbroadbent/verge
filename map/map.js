@@ -9,10 +9,17 @@
 
   // Each kind of name shows from one closeness (screen pixels per map unit) to another.
   var SHOW = { land: [0, 1.75], capital: [0, 99], nation: [.74, 99], feature: [.74, 99], city: [.74, 99], verge: [.88, 99],
-    hub: [1.05, 99], vergeplace: [1.05, 99], town: [1.4, 99], site: [1.4, 99] };
-  var GROUPS = [['Nations and peoples', ['nation']], ['Cities', ['capital', 'city']], ['Towns and forts', ['town']],
-    ['Adventure hubs', ['hub']], ['Ruins and sites', ['site']], ['Verges', ['verge', 'vergeplace']]];
-  if ((D.routes || []).length) GROUPS.push(['Roads', ['road', 'track']], ['Sea lanes', ['sea', 'risk']]);
+    hub: [1.05, 99], vergeplace: [1.05, 99], town: [1.4, 99], site: [1.4, 99],
+    ocean: [0, 99], lake: [1.18, 99], range: [1.18, 99], water: [1.4, 99], smalltown: [1.6, 99], fort: [2, 99], smallsite: [2, 99], village: [2.35, 99],
+    // lines that come with closeness: the great roads and sea lanes are there from the start
+    byroad: [.7, 99], path: [1.18, 99], villagepath: [2.35, 99] };
+  // The smallest places: found after the others in a search, and looked at from closer by.
+  var SMALL = { smalltown: 1, fort: 1, smallsite: 1, village: 1 };
+  var GROUPS = [['Nations and peoples', ['nation']], ['Cities', ['capital', 'city']], ['Towns and forts', ['town', 'smalltown', 'fort']],
+    ['Adventure hubs', ['hub']], ['Ruins and sites', ['site', 'smallsite']], ['Verges', ['verge', 'vergeplace']]];
+  if ((D.routes || []).length) GROUPS.push(['Roads', ['road', 'track', 'byroad', 'path', 'villagepath']], ['Sea lanes', ['sea', 'risk']]);
+  if (P.some(function (p) { return p.k === 'village'; })) GROUPS.push(['Villages, close up', ['village', 'villagepath']]);
+  if (P.some(function (p) { return p.k === 'water'; })) GROUPS.push(['Rivers and ranges', ['water', 'range', 'lake']]);
   var hiddenKinds = {};
 
   function nice(n) {
@@ -54,8 +61,9 @@
   var NS = 'http://www.w3.org/2000/svg', root = document.createElementNS(NS, 'g');
   root.setAttribute('class', 'names');
   // Roads and sea lanes lie between the two: a light edge, the line itself, and a wide unseen line that takes the click.
-  var KINDS = Object.keys(D.looks || {}), ROUTE = /^(road|track|sea|risk)$/;
-  function lines(k, cls) { return '<g class="' + cls + ' r-' + k + '">' + D.routes.filter(function (r) { return r.k === k; }).map(function (r) { return '<path data-i="' + r.i + '" d="' + r.d + '"/>'; }).join('') + '</g>'; }
+  var KINDS = Object.keys(D.looks || {}), ROUTE = /^(road|track|byroad|path|sea|risk)$/;
+  // A line with no name (r.i below zero) has no card, so it takes no click.
+  function lines(k, cls) { return '<g class="' + cls + ' r-' + k + '">' + D.routes.filter(function (r) { return r.k === k && (cls !== 'rh' || r.i >= 0); }).map(function (r) { return '<path data-i="' + r.i + '" d="' + r.d + '"/>'; }).join('') + '</g>'; }
   var ways = KINDS.map(function (k) { return lines(k, 're'); }).join('') + KINDS.map(function (k) { return lines(k, 'rl'); }).join('') + KINDS.map(function (k) { return lines(k, 'rh'); }).join('');
   root.innerHTML = window.VMAP_SHAPES + '<g class="ways">' + ways + '</g>' + window.VMAP_LABELS;
   renderer._container.appendChild(root);
@@ -77,7 +85,9 @@
       e.setAttribute('stroke-width', v.e * t); l.setAttribute('stroke-width', v.w * t); h.setAttribute('stroke-width', 14 / s);
       l.setAttribute('stroke', v.c); l.setAttribute('stroke-linecap', v.cap);
       if (v.d.length) l.setAttribute('stroke-dasharray', v.d.map(function (n) { return n * t; }).join(' '));
-      [e, l, h].forEach(function (g) { g.style.display = hiddenKinds[k] ? 'none' : ''; });
+      var far = SHOW[k] && s < SHOW[k][0], gone = hiddenKinds[k] ? 'none' : '';
+      [e, l, h].forEach(function (g) { g.style.display = gone; g.classList.toggle('far', !!far); });
+      if (!v.e) e.style.display = 'none';
     });
     labels.forEach(function (g) {
       var r = SHOW[g._k], on = +g.dataset.i === sel;
@@ -119,8 +129,8 @@
     if (!p) { card.hidden = true; place(); return setHash(''); }
     root.querySelectorAll('[data-i="' + i + '"]').forEach(function (e) { e.classList.add('on'); });
     fill(p); place(); setHash(p.s);
-    var area = /^(land|nation|verge|feature|road|track|sea|risk)$/.test(p.k);
-    if (!area) pin = L.marker([-p.y, p.x], { icon: L.divIcon({ className: 'pin', iconSize: [0, 0] }), interactive: false, keyboard: false }).addTo(map);
+    var area = ROUTE.test(p.k) || /^(land|nation|verge|feature|water|range|lake|ocean)$/.test(p.k);
+    if (!area) pin = L.marker([-p.y, p.x], { icon: L.divIcon({ className: SMALL[p.k] ? 'pin small' : 'pin', iconSize: [0, 0] }), interactive: false, keyboard: false }).addTo(map);
     if (move) go(p, i, area); else reveal(p);
   }
 
@@ -131,8 +141,8 @@
     if (a.length) {
       b = L.latLngBounds([]);
       a.forEach(function (e) { var r = e.getBBox(); b.extend([-r.y, r.x]).extend([-r.y - r.height, r.x + r.width]); });
-    } else { var m = p.k === 'land' ? 330 : area ? 170 : 150; b = L.latLngBounds([-p.y - m, p.x - m], [-p.y + m, p.x + m]); }
-    o.maxZoom = Math.max(1, Math.min(map.getZoom(), 2));
+    } else { var m = p.k === 'land' ? 330 : SMALL[p.k] ? 60 : area ? 170 : 150; b = L.latLngBounds([-p.y - m, p.x - m], [-p.y + m, p.x + m]); }
+    o.maxZoom = Math.max(SMALL[p.k] ? 1.5 : 1, Math.min(map.getZoom(), 2));
     if (p.k === 'land') o.maxZoom = .5;
     if (still) o.animate = false; else o.duration = .9;
     map[still ? 'fitBounds' : 'flyToBounds'](b, o);
@@ -172,7 +182,7 @@
     if (!s) return shut();
     found = P.map(function (p, i) {
       var r = p.q.indexOf(s) === 0 ? 0 : (' ' + p.q).indexOf(' ' + s) >= 0 ? 1 : p.q.indexOf(s) >= 0 ? 2 : s.length > 2 && !p.f && (' ' + p.q2).indexOf(' ' + s) >= 0 ? 3 : 9;
-      return [r, i];
+      return [r < 9 && SMALL[p.k] ? r + .5 : r, i];
     }).filter(function (r) { return r[0] < 9; }).sort(function (a, b) { return a[0] - b[0] || P[a[1]].q.length - P[b[1]].q.length; }).slice(0, 12);
     cur = 0; hits.textContent = '';
     found.forEach(function (r, n) {
@@ -205,7 +215,8 @@
   // ---------- key ----------
   GROUPS.forEach(function (g, n) {
     var l = el('label'), c = el('input'); c.type = 'checkbox'; c.checked = true; c.id = 'show' + n;
-    c.onchange = function () { g[1].forEach(function (k) { hiddenKinds[k] = !c.checked; }); place(); };
+    g.box = c;
+    c.onchange = function () { hiddenKinds = {}; GROUPS.forEach(function (h) { if (!h.box.checked) h[1].forEach(function (k) { hiddenKinds[k] = true; }); }); place(); };
     l.appendChild(c); l.appendChild(document.createTextNode(g[0])); $('shows').appendChild(l);
   });
   $('keybtn').onclick = function () { var h = !$('key').hidden; $('key').hidden = h; this.setAttribute('aria-expanded', String(!h)); };

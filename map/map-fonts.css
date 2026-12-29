@@ -2,3 +2,11 @@
 @font-face{font-family:'Alegreya Sans';font-weight:bold;font-style:normal;src:url(alegreya-sans-bold.woff2);font-display:swap}
 @font-face{font-family:'Alegreya Sans';font-weight:bold;font-style:italic;src:url(alegreya-sans-bold-italic.woff2);font-display:swap}
 @font-face{font-family:'Alegreya Sans';font-weight:normal;font-style:normal;src:url(alegreya-sans.woff2);font-display:swap}
+.z0{fill:#fbf2da;stroke:#2b1d0e;stroke-width:1.1}
+.z1{paint-order:stroke;stroke-linejoin:round;font-size:7.6px;fill:#2b1d0e;stroke:#fbf2da;stroke-width:1.8px;font-style:italic;font-family:'Alegreya Sans',serif;font-weight:bold}
+.z2{fill:#7d2b17;stroke:#2b1d0e;stroke-width:.7}
+.z3{paint-order:stroke;stroke-linejoin:round;font-size:5.6px;fill:#5a2a17;stroke:#fbf2da;stroke-width:1.4px;font-style:italic;font-family:'Alegreya Sans',serif;font-weight:normal}
+.z4{fill:#b9b0a0;stroke:#2b1d0e;stroke-width:.8}
+.z5{paint-order:stroke;stroke-linejoin:round;font-size:5.6px;fill:#5a4a36;stroke:#fbf2da;stroke-width:1.4px;font-style:italic;font-family:'Alegreya Sans',serif;font-weight:normal}
+.z6{fill:#fbf2da;stroke:#2b1d0e;stroke-width:0.7}
+.z7{paint-order:stroke;stroke-linejoin:round;font-size:5.6px;fill:#3b2c1a;stroke:#fbf2da;stroke-width:1.4px;font-style:italic;font-family:'Alegreya Sans',serif;font-weight:normal}
