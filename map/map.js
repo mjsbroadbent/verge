@@ -71,7 +71,8 @@
   root.innerHTML = window.VMAP_SHAPES + '<g class="ways">' + ways + '</g>' + window.VMAP_LABELS;
   renderer._container.appendChild(root);
   var labels = [].slice.call(root.querySelectorAll('.lb')), areas = [].slice.call(root.querySelectorAll('.ar'));
-  labels.forEach(function (g) { g._k = /k-(\w+)/.exec(g.getAttribute('class'))[1]; });
+  // data-from on a mark: it shows later than its kind does (the smaller cities and hubs).
+  labels.forEach(function (g) { g._k = /k-(\w+)/.exec(g.getAttribute('class'))[1]; g._r = g.dataset.from ? [+g.dataset.from, 99] : SHOW[g._k]; });
   var scale = function () { return Math.pow(2, map.getZoom()); };
 
   function place() {
@@ -94,7 +95,7 @@
     });
     labels.forEach(function (g) {
       // A chosen name stays on show, but the smallest ones still go when the map is drawn back; the ring marks the spot.
-      var r = SHOW[g._k], on = +g.dataset.i === sel && !(SMALL[g._k] && s < r[0]);
+      var r = g._r, on = +g.dataset.i === sel && !(SMALL[g._k] && s < r[0]);
       g.classList.toggle('off', !on && (hiddenKinds[g._k] || s < r[0] || s >= r[1]));
     });
   }
@@ -111,7 +112,7 @@
     if (p.p) { var im = el('img'); im.src = (window.VMAP_PICS || {})[p.p] || p.p; im.alt = ''; im.onerror = function () { im.remove(); }; row.appendChild(im); }
     box.appendChild(el('h1', '', p.t));
     box.appendChild(el('p', 'what', D.kinds[p.k] + where(p)));
-    if (p.u) box.appendChild(el('p', 'what', p.u === 1 ? 'One person' : 'About ' + p.u.toLocaleString('en') + ' people'));
+    if (p.u) box.appendChild(el('p', 'what', p.u === 1 ? 'One person' : (p.c ? 'City of about ' : 'About ') + p.u.toLocaleString('en') + ' people'));
     if (p.b) box.appendChild(el('p', 'say', p.b));
     p.l.forEach(function (l, i) {
       var a = el('a', i ? '' : 'go', i ? l[0] : (p.f ? 'Found under ' : 'Read: ') + l[0]);
