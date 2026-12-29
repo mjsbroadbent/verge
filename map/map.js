@@ -10,15 +10,15 @@
   // Each kind of name shows from one closeness (screen pixels per map unit) to another.
   var SHOW = { land: [0, 1.75], capital: [0, 99], nation: [.74, 99], feature: [.74, 99], city: [.74, 99], verge: [.88, 99],
     hub: [1.05, 99], vergeplace: [1.05, 99], town: [1.4, 99], site: [1.4, 99],
-    ocean: [0, 99], lake: [1.18, 99], range: [1.18, 99], water: [1.4, 99], smalltown: [1.6, 99], fort: [2, 99], smallsite: [2, 99], village: [2.35, 99],
+    ocean: [0, 99], lake: [1.18, 99], range: [1.18, 99], water: [1.4, 99], smalltown: [1.6, 99], fort: [2, 99], smallsite: [2, 99], camp: [2, 99], village: [2.35, 99],
     // lines that come with closeness: the great roads and sea lanes are there from the start
     byroad: [.7, 99], barge: [.7, 99], path: [1.18, 99], villagepath: [2.35, 99] };
   // The smallest places: found after the others in a search, and looked at from closer by.
-  var SMALL = { smalltown: 1, fort: 1, smallsite: 1, village: 1 };
+  var SMALL = { smalltown: 1, fort: 1, smallsite: 1, village: 1, camp: 1 };
   var GROUPS = [['Nations and peoples', ['nation']], ['Cities', ['capital', 'city']], ['Towns and forts', ['town', 'smalltown', 'fort']],
     ['Adventure hubs', ['hub']], ['Ruins and sites', ['site', 'smallsite']], ['Verges', ['verge', 'vergeplace']]];
   if ((D.routes || []).length) GROUPS.push(['Roads', ['road', 'track', 'byroad', 'path', 'villagepath']], ['Sea lanes', ['sea', 'barge', 'risk']]);
-  if (P.some(function (p) { return p.k === 'village'; })) GROUPS.push(['Villages, close up', ['village', 'villagepath']]);
+  if (P.some(function (p) { return p.k === 'village'; })) GROUPS.push(['Villages and camps, close up', ['village', 'camp', 'villagepath']]);
   if (P.some(function (p) { return p.k === 'water'; })) GROUPS.push(['Rivers and ranges', ['water', 'range', 'lake']]);
   var hiddenKinds = {};
 
@@ -111,7 +111,7 @@
     if (p.p) { var im = el('img'); im.src = (window.VMAP_PICS || {})[p.p] || p.p; im.alt = ''; im.onerror = function () { im.remove(); }; row.appendChild(im); }
     box.appendChild(el('h1', '', p.t));
     box.appendChild(el('p', 'what', D.kinds[p.k] + where(p)));
-    if (p.u) box.appendChild(el('p', 'what', 'About ' + p.u.toLocaleString('en') + (p.u === 1 ? ' person' : ' people')));
+    if (p.u) box.appendChild(el('p', 'what', p.u === 1 ? 'One person' : 'About ' + p.u.toLocaleString('en') + ' people'));
     if (p.b) box.appendChild(el('p', 'say', p.b));
     p.l.forEach(function (l, i) {
       var a = el('a', i ? '' : 'go', i ? l[0] : (p.f ? 'Found under ' : 'Read: ') + l[0]);
