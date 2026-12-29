@@ -61,6 +61,7 @@
     "metaphysics#what-happens-at-death": "metaphysics.html#the-soul",
     "metaphysics#oaths-names-and-pacts": "metaphysics.html#binding",
     "metaphysics#minds": "metaphysics.html#binding",
+    "beyond-the-map#nistaranka-the-waveless": "the-wildering.html#nistaranka-the-waveless",
     "the-red-desert#the-qnol": "flora-and-fauna-of-the-red-desert.html#the-qnol",
     "the-red-desert#the-ghuls": "flora-and-fauna-of-the-red-desert.html#the-ghuls",
     "faiths-of-the-world#cold-ashes": "flora-and-fauna-of-the-hungering-white.html#cold-ashes",
