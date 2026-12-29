@@ -42,6 +42,7 @@
     "organizations-of-the-pilgrim-coast#the-pilots-of-madaf": "organizations-of-the-wyrm-sea.html#the-pilots-of-madaf",
     "organizations-of-the-pilgrim-coast#thuvan": "organizations-of-the-wyrm-sea.html#thuvan",
     "the-pilgrim-coast#thuvan-the-dragon-heresy": "the-wyrm-sea.html#thuvan-the-dragon-heresy",
+    "metaphysics#the-red-pillars": "metaphysics.html#the-network-of-the-old-race",
     "metaphysics#the-cost-of-a-spell": "metaphysics.html#mana",
     "metaphysics#what-holds-the-world": "metaphysics.html#anchors",
     "metaphysics#who-can-bind": "metaphysics.html#shaping",
