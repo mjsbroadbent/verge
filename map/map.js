@@ -36,30 +36,30 @@
   var crs = L.extend({}, L.CRS.Simple, { transformation: new L.Transformation(1, -left, -1, -top) });
   var hiDpi = devicePixelRatio > 1.4;
   var map = L.map('map', { crs: crs, minZoom: -2.5, maxZoom: 2.75, zoomSnap: .25, zoomDelta: .75, wheelPxPerZoomLevel: 90,
-    zoomControl: false, attributionControl: false, maxBounds: bounds.pad(.25), maxBoundsViscosity: .8, renderer: L.svg({ padding: .4 }) });
-  // A phone starts on the Inner Sea; a wide screen starts on the whole world.
-  var fit = map.getBoundsZoom(bounds);
+    zoomControl: false, attributionControl: false, maxBoundsViscosity: .8, renderer: L.svg({ padding: .4 }) });
+  // The sheet of paper, and the border round the map (src/frame.js). `whole` is all of it.
+  var whole = VMAP_FRAME(map, D, hiDpi);
+  // A little of the wall shows past the sheet, so that a corner can be drawn out from under the search box, but never the wall alone.
+  function room() { var m = 150 / Math.pow(2, map.getZoom()), a = whole.getSouthWest(), b = whole.getNorthEast(); map.options.maxBounds = L.latLngBounds([a.lat - m, a.lng - m], [b.lat + m, b.lng + m]); }
+  map.on('zoomend', room).on('moveend', map._panInsideMaxBounds);
+  // A phone starts on the Inner Sea; a wide screen starts on the whole sheet.
+  var fit = map.getBoundsZoom(whole);
   map.setMinZoom(Math.min(fit, 0));
   if (phone()) map.setView([-760, 1200], Math.max(map.getBoundsZoom(bounds, true), -1.25));
-  else map.setView(bounds.getCenter(), fit);
+  else map.setView(whole.getCenter(), fit);
+  room();
   L.control.zoom({ position: 'bottomright' }).addTo(map);
 
   var tilePx = hiDpi ? 512 : 1024;
   document.documentElement.style.setProperty('--tile', tilePx + 'px');
   // Two pictures of the same map: the nations' colours, or the colours of the ground (the Terrain button).
-  var page = document.documentElement, bare = page.classList.contains('terrain'), rim;
+  var page = document.documentElement, bare = page.classList.contains('terrain');
   var Tiles = L.TileLayer.extend({
     initialize: function (u, o) { this.of = bare ? 'terrain/' : 'tiles/'; L.TileLayer.prototype.initialize.call(this, u, o); },
     getTileUrl: function (c) { return 'map/' + this.of + (c.z + (hiDpi ? 2 : 1)) + '/' + c.x + '-' + c.y + '.webp'; }
   });
   function sheet() { return new Tiles('', { tileSize: tilePx, minZoom: -3, maxZoom: 3, minNativeZoom: hiDpi ? -2 : -1, maxNativeZoom: hiDpi ? 1 : 2, bounds: bounds, keepBuffer: 1 }).addTo(map); }
   var tiles = [sheet()], coat = 1;
-  // The paper carries on past the map's edge and thins out, so there is no straight cut.
-  if (D.edge) {
-    map.createPane('edge').style.zIndex = 250; map.getPane('edge').style.pointerEvents = 'none';
-    rim = L.imageOverlay(bare ? 'map/edge-terrain.webp' : 'map/edge.webp', [[-top - D.h - D.edge, left - D.edge], [D.edge - top, left + D.w + D.edge]], { pane: 'edge', interactive: false }).addTo(map);
-  }
-
   // The ring round a chosen place lies under the names, so it never covers a letter.
   map.createPane('ring').style.zIndex = 350; map.getPane('ring').style.pointerEvents = 'none';
 
@@ -239,7 +239,7 @@
     // The old picture stays until the new one has loaded, so the ground never goes blank.
     var now = sheet(); tiles.push(now); now.setZIndex(++coat);
     now.once('load', function () { while (tiles.indexOf(now) > 0) tiles.shift().remove(); });
-    if (rim) rim.setUrl(bare ? 'map/edge-terrain.webp' : 'map/edge.webp'); view();
+    view();
   };
   view();
 

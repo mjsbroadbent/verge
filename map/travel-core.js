@@ -1,6 +1,7 @@
 /* The route finder's sums: the quickest way between two spots on the map, by road, by open country and by water.
    Used by the map (travel.js) and by the journey page (journey.js), and by the tests under node.
-   VMAP is map-data.js. VMAP_GROUND is travel-data.js, made from the map file by travel.py: what every spot of ground is. */
+   VMAP is map-data.js. VMAP_GROUND is travel-data.js, made from the map file by travel.py: what every spot of ground is.
+   VMAP_CURRENTS is travel-currents.js, made by currents.py from the flow behind the current lines on the map. */
 (function (glob) {
   'use strict';
   var KM = 3;                                    // kilometres to one unit of the map
@@ -24,7 +25,10 @@
   // Days spent getting into a boat and out of one.
   var PORT = .5, FISHER = 1.5, WILD = 4, WILD_FELT = 12, ASHORE = .25, BEACH = .5, BEACH_FELT = 6, HAIL = 1.5, BARGE = .25;
   var WARY = 4, GUARDED = 2;                     // how much longer a way round may be before a verge is worth it, and before a road through one is
-  var SHUT = 8;                                  // the same for a road or a country closed to travellers
+  var SHUT = 8, SHUT_QUICK = 2;                  // the same for a road or a country closed to travellers, going safely and going quickly
+  var HASTE = .15, RESTED = 7 / 6;               // someone in a hurry: how much of PATHLESS is left, and every seventh day on the road counted as the rest it is
+  var ROUGH_SEA = .6;                            // how fast a ship goes in broken water
+  var STEERAGE = .25;                            // however strong the stream against it, a ship makes this much of its speed (it waits for wind, or keeps to the edge)
   var PATHLESS = { plain: 1.2, hills: 1.25, forest: 1.3, desert: 1.25, dunes: 1.3, snow: 1.15, marsh: 1.5, jungle: 1.4, mountain: 2.2, peaks: 3, glacier: 1.4 };  // why people keep to roads
   var OFFSHORE = 1.6;                            // a galley far from a beach has nowhere to spend the night
 
@@ -60,13 +64,30 @@
     });
   }
 
-  function Travel(D, G, shapes) {
+  function Travel(D, G, shapes, flow) {
     var P = D.places, W = G.w, H = G.h, N = W * H, X0 = G.x, Y0 = G.y, C = G.cell;
     var ground = unpack(G.ground, N), verge = unpack(G.verge, N), river = unpack(G.river, N), kinds = G.kinds, id = {};
     kinds.forEach(function (k, i) { id[k] = i; });
     var wet = kinds.map(function (k) { return k === 'sea' || k === 'shore' || k === 'ice sea' ? 1 : k === 'lake' ? 2 : 0; });
     function cellAt(x, y) { var c = Math.floor((x - X0) / C), r = Math.floor((y - Y0) / C); return c < 0 || r < 0 || c >= W || r >= H ? -1 : r * W + c; }
     function cx(c) { return X0 + (c % W + .5) * C; } function cy(c) { return Y0 + (Math.floor(c / W) + .5) * C; }
+
+    // ---------- the ocean currents: how far they carry a ship in a day, east (cu) and south (cv), in kilometres ----------
+    var cu = null, cv = null, swift = 0; (function () {
+      if (!flow) return; var n = flow.w * flow.h, b = unpack(flow.flow, n), i, v; cu = new Float32Array(n); cv = new Float32Array(n);
+      for (i = 0; i < n; i++) if (b[i]) { v = ((b[i] - 1) % flow.steps + 1) * flow.unit; var a = Math.floor((b[i] - 1) / flow.steps) / 32 * 2 * Math.PI; cu[i] = v * Math.cos(a); cv[i] = v * Math.sin(a); swift = Math.max(swift, v); }
+    })();
+    // Water that shakes a ship apart where two currents meet. It is slow, and a careful master goes round it.
+    var roughSea = new Uint8Array(N), roughs = (flow && flow.rough) || []; roughs.forEach(function (o, n) {
+      var i, d = o.d, x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; d.forEach(function (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
+      for (var y = y0; y <= y1; y += C) for (var x = x0; x <= x1; x += C) { var c = cellAt(x, y), k = false, j; if (c < 0) continue; for (i = 0, j = d.length - 1; i < d.length; j = i++) if ((d[i][1] > y) !== (d[j][1] > y) && x < (d[j][0] - d[i][0]) * (y - d[i][1]) / (d[j][1] - d[i][1]) + d[i][0]) k = !k; if (k) roughSea[c] = n + 1; }
+    });
+    function flowAt(x, y) { var c = Math.floor((x - flow.x) / flow.cell), r = Math.floor((y - flow.y) / flow.cell); return c < 0 || r < 0 || c >= flow.w || r >= flow.h ? -1 : r * flow.w + c; }
+    // The way a ship of speed v makes good along (dx, dy), a line one long: it steers up into a stream from the side, so that costs it a little too.
+    function madeGood(v, x, y, dx, dy) {
+      var k = cu ? flowAt(x, y) : -1; if (k < 0 || (!cu[k] && !cv[k])) return v;
+      var along = cu[k] * dx + cv[k] * dy, side = cu[k] * dy - cv[k] * dx; return Math.max(v * STEERAGE, along + Math.sqrt(Math.max(0, v * v - side * side)));
+    }
 
     // ---------- the net of roads, lanes, rivers and places laid over the ground ----------
     var nx = [], ny = [], nt = [], nr = [], head = [], next = [], to = [], len = [], cls = [], cellHead = new Int32Array(N).fill(-1), cellNext = [], cellNode = [];
@@ -99,7 +120,7 @@
         });
       });
     });
-    var roadCount = nx.length;
+    var roadCount = nx.length, laneEnd = {}; ends.forEach(function (n) { if (nt[n] === 'lane') laneEnd[n] = 1; });
     (function () {
       for (var n = 0; n < roadCount; n++) {
         var end = ends.indexOf(n) >= 0, t = nt[n]; if (t === 'river') continue;
@@ -169,6 +190,8 @@
           var o = w + ':' + Math.floor((Math.atan2(cy(q) - y, cx(q) - x) + Math.PI) / (Math.PI / 4)); if (!oct[o] || oct[o][0] > d) oct[o] = [d, q];
         }
         Object.keys(oct).forEach(function (o) { tie(oct[o][1], n, 0, 'ashore', o[0] === '2' ? 'quay' : port === 'wild' ? 'port' : port); got++; });
+        // A sea lane that ends just off a town is its harbour's, even where the grid puts the water a little too far away (Vosakot).
+        if (t === 'place' && SETTLED[P[i].k] && !Object.keys(oct).some(function (o) { return o[0] === '1'; })) near(x, y, 8, function (m) { return laneEnd[m]; }).slice(0, 1).forEach(function (q) { arc(n, q[1], q[0], port); arc(q[1], n, q[0], 'ashore'); got++; });
         near(x, y, reachOut || 5, function (m) { return nt[m] === 'river'; }).forEach(function (q) { if (!seen[line[q[1]]]) { seen[line[q[1]]] = 1; arc(n, q[1], q[0], 'quay'); arc(q[1], n, q[0], 'ashore'); } });
       }
       return n;
@@ -182,13 +205,15 @@
         if (wet[i] === 1) return S ? S[k] : 0;
         return L[k] || 0;
       });
-      var top = Math.max.apply(null, v.concat([L.road, SLED, S ? S.lane : 0]));
-      return { L: L, S: S, slow: v.map(function (n) { return n ? KM / n : Infinity; }), far: kinds.map(function (k) { return S && o.water === 'galley' && k === 'sea' ? OFFSHORE : PATHLESS[k] || 1; }), top: top, wary: o.wary !== false ? WARY : 1, guarded: o.wary !== false ? GUARDED : 1 };
+      var top = Math.max.apply(null, v.concat([L.road, SLED, S ? S.lane : 0])), wary = o.wary !== false; if (S && o.currents !== false) top += swift;
+      return { L: L, S: S, slow: v.map(function (n) { return n ? KM / n : Infinity; }), far: kinds.map(function (k) { return S && o.water === 'galley' && k === 'sea' ? (wary ? OFFSHORE : 1) : PATHLESS[k] ? (wary ? PATHLESS[k] : RESTED * (1 + (PATHLESS[k] - 1) * HASTE)) : 1; }), top: top, wary: wary ? WARY : 1, guarded: wary ? GUARDED : 1, shut: wary ? SHUT : SHUT_QUICK, rested: wary ? 1 : RESTED, wild: wary ? WILD_FELT : WILD, beach: wary ? BEACH_FELT : BEACH, still: o.currents === false };
     }
+    // A red pillar holds the water still along the calm lane: no current, and no verge reaches it.
+    var calm = {}; (D.routes || []).forEach(function (r, i) { if (r.i >= 0 && P[r.i].n === 'The calm lane') calm[i] = 1; });
     function sled(r) { return r >= 0 && D.routes[r] && D.routes[r].i >= 0 && /sled/i.test(P[D.routes[r].i].n); }
     // days for one arc of the net from node n
     function arcDays(A, n, m, l, c) {
-      var g, k, v, s;
+      var g, k, v, s, tide = false;
       if (c === 'step') return 0;
       if (c === 'lake') return A.S ? l * KM / BOAT.lake : Infinity;
       if (c === 'port') return A.S ? PORT : Infinity;
@@ -198,18 +223,19 @@
       if (c === 'ashore') return A.S ? ASHORE : Infinity;
       if (c === 'down' || c === 'up') { v = A.S ? BOAT[c] : 0; s = 'water'; }
       else if (c === 'barge' || c === 'join-river') { v = A.S ? 40 : 0; s = 'water'; }
-      else if (c === 'sea' || c === 'risk') { v = A.S ? A.S[c === 'sea' ? 'lane' : 'risk'] : 0; s = 'water'; }
+      else if (c === 'sea' || c === 'risk') { v = A.S ? A.S[c === 'sea' ? 'lane' : 'risk'] : 0; s = 'water'; tide = cu && !A.still && !calm[nr[n]]; }
       else {
         g = cellAt(nx[n], ny[n]); k = g < 0 ? 'plain' : kinds[ground[g]]; s = 'road';
         if (c === 'join') v = Math.max(A.L[k] || 0, A.L.path * (ROUGH[k] || .9)); else v = (sled(nr[n]) ? SLED : A.L[c]) * (ROUGH[k] || .9);
       }
-      g = cellAt(nx[n], ny[n]); if (g >= 0 && verge[g]) v *= IN_VERGE[s];
+      g = cellAt(nx[n], ny[n]); if (g >= 0 && verge[g] && !calm[nr[n]]) v *= IN_VERGE[s];
+      if (tide && v && m !== n) { k = Math.hypot(nx[m] - nx[n], ny[m] - ny[n]); if (k) v = madeGood(v, (nx[n] + nx[m]) / 2, (ny[n] + ny[m]) / 2, (nx[m] - nx[n]) / k, (ny[m] - ny[n]) / k); }
       return v ? l * KM / v : Infinity;
     }
     function feels(A, n, c, days) {
-      var g = cellAt(nx[n], ny[n]), r = nr[n], f = c === 'risk' ? A.wary : g >= 0 && verge[g] ? (ROADS[c] ? A.guarded : A.wary) : 1;
-      if ((ROADS[c] && r >= 0 && shutWay[r]) || (g >= 0 && land && shutLand[land[g]] && nt[n] !== 'river')) f *= SHUT;
-      return days * f;
+      var g = cellAt(nx[n], ny[n]), r = nr[n], f = c === 'risk' ? A.wary : g >= 0 && verge[g] && !(LANES[c] && calm[r]) ? (ROADS[c] ? A.guarded : A.wary) : 1;
+      if ((ROADS[c] && r >= 0 && shutWay[r]) || (g >= 0 && land && shutLand[land[g]] && nt[n] !== 'river')) f *= A.shut;
+      return days * f * (ROADS[c] || c === 'join' ? A.rested : 1);
     }
     // Ways and countries a traveller may not use. land: which country each cell is in, by the order of `nations`.
     var shutWay = {}, shutLand = [], land = null, nations = [];
@@ -240,7 +266,7 @@
       for (i = 0; i < N; i++) { var x = i % W / S, y = Math.floor(i / W) / S, a = Math.floor(x), b = Math.floor(y), p = x - a, q = y - b, k = b * w + a; p = p * p * (3 - 2 * p); q = q * q * (3 - 2 * q);
         drift[i] = .8 + .4 * ((v[k] * (1 - p) + v[k + 1] * p) * (1 - q) + (v[k + w] * (1 - p) + v[k + w + 1] * p) * q); }
     })();
-    function mood(A, c, g, w) { return (verge[c] ? A.wary : 1) * (land && !w && shutLand[land[c]] ? SHUT : 1) * A.far[g] * drift[c]; }
+    function mood(A, c, g, w) { return (verge[c] || roughSea[c] ? A.wary : 1) * (land && !w && shutLand[land[c]] ? A.shut : 1) * A.far[g] * drift[c]; }
 
     // ---------- the search ----------
     // Best-first over the cells and the net together, always taking the spot that could still give the quickest whole way.
@@ -276,14 +302,17 @@
           }
           continue;
         }
-        var g = ground[n], s0 = A.slow[g], x = n % W, y = (n - x) / W, w0 = wet[g], v0 = verge[n], f0 = s0 / (v0 ? (w0 ? IN_VERGE.water : IN_VERGE.off) : 1) * mood(A, n, g, w0);
+        var g = ground[n], s0 = A.slow[g], x = n % W, y = (n - x) / W, w0 = wet[g], v0 = verge[n], f0 = s0 / (v0 ? (w0 ? IN_VERGE.water : IN_VERGE.off) : 1) / (roughSea[n] ? ROUGH_SEA : 1) * mood(A, n, g, w0);
+        var tides = w0 === 1 && cu && !A.still, m0 = tides ? mood(A, n, g, w0) : 0, k0 = tides ? KM / s0 * (v0 ? IN_VERGE.water : 1) * (roughSea[n] ? ROUGH_SEA : 1) : 0;
         for (i = 0; i < 8; i++) {
           var x2 = x + DX[i], y2 = y + DY[i]; if (x2 < 0 || y2 < 0 || x2 >= W || y2 >= H) continue;
           k = y2 * W + x2; if (done[k]) continue;
           var g2 = ground[k], s2 = A.slow[g2]; if (s2 === Infinity) continue;
           if (i > 3) { if (wet[ground[y * W + x2]] !== w0 || wet[ground[y2 * W + x]] !== w0) continue; }
-          var w2 = wet[g2], f2 = s2 / (verge[k] ? (w2 ? IN_VERGE.water : IN_VERGE.off) : 1) * mood(A, k, g2, w2), d = DL[i] * C * (f0 + f2) / 2;
-          if (w0 !== w2) d += w2 ? (w0 ? PORT : WILD_FELT) : BEACH_FELT;
+          var w2 = wet[g2], f2 = s2 / (verge[k] ? (w2 ? IN_VERGE.water : IN_VERGE.off) : 1) * mood(A, k, g2, w2), d;
+          if (tides && w2 === 1) d = DL[i] * C * KM * (m0 / madeGood(k0, cx(n), cy(n), DX[i] / DL[i], DY[i] / DL[i]) + mood(A, k, g2, w2) / madeGood(KM / s2 * (verge[k] ? IN_VERGE.water : 1) * (roughSea[k] ? ROUGH_SEA : 1), cx(k), cy(k), DX[i] / DL[i], DY[i] / DL[i])) / 2;
+          else d = DL[i] * C * (f0 + f2) / 2;
+          if (w0 !== w2) d += w2 ? (w0 ? PORT : A.wild) : A.beach;
           else if (!w2 && river[k] && !river[n]) d += river[k] === 2 ? A.L.wade : A.L.ford;
           reach(k, n, d0 + d, X0 + (x2 + .5) * C, Y0 + (y2 + .5) * C);
         }
@@ -309,7 +338,7 @@
       if (c === 'step') return { t: 'tie', how: c, r: -1, l: 0, n: n };
       if (ROADS[c]) return { t: 'road', how: c, r: nr[n], l: ra, n: n };
       if (c === 'join') return { t: 'road', how: c, r: -2, l: ra, n: n };
-      if (c === 'sea' || c === 'risk') return { t: 'sea', how: c, r: nt[n] === 'lane' ? nr[n] : nr[m], l: ra, n: n };
+      if (c === 'sea' || c === 'risk') return { t: 'sea', how: c, r: nt[n] === 'lane' ? nr[n] : nr[m], l: ra, n: n, m: m };
       if (c === 'down' || c === 'up' || c === 'barge' || c === 'join-river' || c === 'lake') return { t: 'boat', how: c, r: n < roadCount ? nr[n] : -1, l: ra, n: n };
       if (c === 'ashore') return { t: 'ashore', how: c, r: -1, l: ra, n: n };
       return { t: 'board', how: c, r: -1, l: ra, n: n };
@@ -319,14 +348,15 @@
     // Days per unit on open ground or open water at a spot, and what it feels like.
     function drag(A, x, y) {
       var c = cellAt(x, y); if (c < 0) return [Infinity, Infinity, 0];
-      var g = ground[c], w = wet[g], s = A.slow[g], v = verge[c]; if (v) s /= w ? IN_VERGE.water : IN_VERGE.off;
+      var g = ground[c], w = wet[g], s = A.slow[g], v = verge[c]; if (v) s /= w ? IN_VERGE.water : IN_VERGE.off; if (roughSea[c]) s /= ROUGH_SEA;
       return [s, s * mood(A, c, g, w), w];
     }
     function straight(A, a, b, w) {              // days and felt days along a straight line, or null if it leaves this kind of ground
-      var l = Math.hypot(a[0] - b[0], a[1] - b[1]), n = Math.max(1, Math.ceil(l / 1)), d = 0, f = 0, i, q, c, was = -1;
+      var l = Math.hypot(a[0] - b[0], a[1] - b[1]), n = Math.max(1, Math.ceil(l / 1)), d = 0, f = 0, i, q, c, was = -1, tides = w === 1 && cu && !A.still && l > 0, dx = (b[0] - a[0]) / l, dy = (b[1] - a[1]) / l;
       for (i = 0; i < n; i++) {
         var t = (i + .5) / n, x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t; q = drag(A, x, y);
         if (q[2] !== w || q[0] === Infinity) return null;
+        if (tides) { c = KM / madeGood(KM / q[0], x, y, dx, dy); q = [c, q[1] * c / q[0], w]; }
         c = river[cellAt(x, y)]; if (!w && c && !was) { q = [q[0], q[1], q[2]]; d += c === 2 ? A.L.wade : A.L.ford; f += c === 2 ? A.L.wade : A.L.ford; } was = c;
         d += q[0] * l / n; f += q[1] * l / n;
       }
@@ -353,6 +383,13 @@
       forget(keep);
       return out;
     }
+    // The same, remembered for a while, and never slower on the quick way than on the safe one.
+    var kept = [];
+    function trip(a, b, o) {
+      var k = JSON.stringify([a, b, o.by, o.water, o.wary !== false, o.currents !== false]), i, j, q; for (i = 0; i < kept.length; i++) if (kept[i][0] === k) return kept[i][1];
+      j = journey(a, b, o); if (o.wary === false) { q = trip(a, b, { by: o.by, water: o.water, currents: o.currents, wary: true }); if (q && (!j || q.days <= j.days + .05)) { j = {}; for (i in q) j[i] = q[i]; j.options = o; j.safest = true; } }
+      kept.push([k, j]); if (kept.length > 30) kept.shift(); return j;
+    }
     function forget(keep) {                      // take the clicked spots out of the net again
       if (nx.length === keep) return;
       var n, e, c;
@@ -370,12 +407,12 @@
           last = { t: s.t, r: s.r, pts: [xy(way[i - 1])], days: [], hows: [] }; runs.push(last);
         } else if (s.t === 'road' && last.r === -2) last.r = s.r;
         last.pts.push(xy(way[i])); last.hows.push(s.how); [way[i - 1], way[i]].forEach(function (n) { if ((s.t === 'board' || s.t === 'ashore') && n >= N && nt[n - N] === 'place') last.port = nr[n - N]; });
-        last.days.push(s.how === 'cell' ? null : s.how === 'wild' ? WILD : s.how === 'beach' ? BEACH : arcDays(A, s.n, s.n, s.l, s.how));
+        last.days.push(s.how === 'cell' ? null : s.how === 'wild' ? WILD : s.how === 'beach' ? BEACH : arcDays(A, s.n, s.m == null ? s.n : s.m, s.l, s.how)); last.nodes = last.nodes || []; last.nodes[last.days.length - 1] = s.m == null ? null : s;
       }
       // 2. open country and open sea pulled straight, then every run cut into samples: [x, y, km so far, days so far]
       var km = 0, day = 0, since = 0, rests = [], track = [];
       runs.forEach(function (q) {
-        q.day = day; q.km0 = km; q.at = track.length;
+        q.day = day; q.km0 = km; q.at = track.length; q.tide = 0;
         if (q.t === 'board' || q.t === 'ashore') { day += q.days[0]; since = 0; q.end = day; q.km = 0; q.to = track.length; return; }
         var open = q.hows[0] === 'cell', pts = open ? pull(A, q.pts, q.t === 'sea' ? 1 : q.t === 'boat' ? 2 : 0) : q.pts; q.line = pts;
         if (!track.length) track.push([pts[0][0], pts[0][1], 0, 0, runs.indexOf(q)]);
@@ -385,6 +422,10 @@
           for (var u = 1; u <= n; u++) {
             var x = a[0] + (b[0] - a[0]) * u / n, y = a[1] + (b[1] - a[1]) * u / n, e = d;
             if (open) { var g = straight(A, [a[0] + (b[0] - a[0]) * (u - 1) / n, a[1] + (b[1] - a[1]) * (u - 1) / n], [x, y], q.t === 'sea' ? 1 : q.t === 'boat' ? 2 : 0); e = g ? g[0] : l / n * drag(A, x, y)[0]; if (!(e < 9)) e = l / n * .3; }
+            if (cu && q.t === 'sea' && !A.still) {      // the same water without its currents, to say what they give or take
+              A.still = true; if (open) { g = straight(A, [a[0] + (b[0] - a[0]) * (u - 1) / n, a[1] + (b[1] - a[1]) * (u - 1) / n], [x, y], 1); q.tide += e - (g ? g[0] : e); }
+              else { var ar = q.nodes[j - 1]; if (ar) q.tide += e - arcDays(A, ar.n, ar.m, ar.l, ar.how); } A.still = false;
+            }
             km += l / n * KM; day += e;
             if (q.t === 'road' || q.t === 'wild') { since += e; if (since >= 6) { since = 0; rests.push({ day: day, x: x, y: y, at: track.length }); day += 1; } }
             track.push([x, y, km, day, runs.indexOf(q)]);
@@ -401,6 +442,7 @@
     function placeNear(x, y, r, all, not) {
       var best = -1, bs = 1e9; P.forEach(function (p, i) { if (!(all ? SPOTS : SETTLED)[p.k] || (not && not.indexOf(i) >= 0)) return; var d = Math.hypot(p.x - x, p.y - y); if (d <= r && d + RANK[p.k] * .5 < bs) { bs = d + RANK[p.k] * .5; best = i; } }); return best;
     }
+    function named2(n) { for (var i = 0; i < P.length; i++) if (P[i].n.toLowerCase() === n.toLowerCase()) return i; return -1; }
     var lastDay = Infinity;
     function describe(j, a, b) {
       lastDay = j.days >= 9.75 ? Math.round(j.days) : Infinity;
@@ -408,16 +450,17 @@
       j.runs.forEach(function (q) {
         var t = q.t, way = q.r >= 0 && D.routes[q.r] ? D.routes[q.r].i : -1, last = steps[steps.length - 1];
         if (t === 'board') { steps.push({ t: 'sea', ways: [], d0: q.day, d1: q.end, km: 0, a: q.at - 1, b: q.at - 1, wait: q.end - q.day, how: q.hows[0], fresh: true, grab: q.pts[0], port: q.port }); return; }
+        if (t === 'ashore' && last && last.fresh) { steps.pop(); last = steps[steps.length - 1]; }      // in at a river's mouth and straight out on the bank: that is a landing, not a boat
         if (t === 'ashore') { if (last) { last.d1 = q.end; last.shore = q.hows[0]; last.done = true; if (q.port != null) last.end = q.port; } return; }
         if (last && last.fresh) { last.t = t === 'boat' ? 'boat' : 'sea'; last.fresh = false; }
         else if (!last || last.t !== t || last.done || (t === 'road' && last.way !== way)) { last = { t: t, ways: [], way: t === 'road' ? way : -1, d0: q.day, d1: q.end, km: 0, a: q.at === 0 ? 0 : q.at - 1, b: q.to }; steps.push(last); }
         if ((t === 'sea' || t === 'boat') && way >= 0) { g = last.ways.filter(function (w) { return w.i === way; })[0]; if (!g) last.ways.push(g = { i: way, km: 0, risk: D.routes[q.r].k === 'risk' }); g.km += q.km; }
         if (t === 'boat' && q.hows[0] !== 'cell') { last.up = (last.up || 0) + (q.hows.indexOf('up') >= 0 ? q.km : 0); last.stream = (last.stream || 0) + q.km; }
-        last.d1 = q.end; last.km += q.km; last.b = q.to;
+        last.d1 = q.end; last.km += q.km; last.b = q.to; last.tide = (last.tide || 0) + (q.tide || 0);
       });
       for (i = steps.length - 1; i >= 0; i--) if (steps[i].km < 2 && steps.length > 1) { if (steps[i + 1]) steps[i + 1].d0 = steps[i].d0; else steps[i - 1].d1 = steps[i].d1; steps.splice(i, 1); }
       // Short scraps join their neighbours: a traveller does not need telling about a kilometre between two roads.
-      function join(n, m) { var A = steps[n], B = steps[m]; if (m < n) { B.b = A.b; B.d1 = A.d1; } else { B.a = A.a; B.d0 = A.d0; } B.km += A.km; steps.splice(n, 1); }
+      function join(n, m) { var A = steps[n], B = steps[m]; if (m < n) { B.b = A.b; B.d1 = A.d1; } else { B.a = A.a; B.d0 = A.d0; } B.km += A.km; B.tide = (B.tide || 0) + (A.tide || 0); steps.splice(n, 1); }
       function dry(q) { return q && (q.t === 'road' || q.t === 'wild'); }
       for (var again = true; again;) {
         again = false;
@@ -429,7 +472,7 @@
         }
       }
       // Walk the line once, noting what is passed and what is under foot.
-      var lands = [], verges = [], cell, v, l, last = {}, close = {}, order = [], ground0 = {}, gaps = [], seenAt = 0, deep = 0, deeps = [], heights = [], rough = [];
+      var lands = [], verges = [], cell, v, l, last = {}, close = {}, order = [], ground0 = {}, gaps = [], seenAt = 0, deep = 0, deeps = [], heights = [], rough = [], seas = [];
       function stepOf(k) { for (var s = 0; s < steps.length; s++) if (k > steps[s].a && k <= steps[s].b) return steps[s]; return steps[steps.length - 1]; }
       function span(list, k, key, extra) {      // stretches of the same thing, with small breaks forgiven
         var e = last[key]; if (e && tr[k][2] - tr[e.b][2] <= (extra.slack || 20) && list.indexOf(e) >= 0) { e.b = k; e.km += tr[k][2] - tr[k - 1][2]; e.d1 = tr[k][3]; return e; }
@@ -439,11 +482,12 @@
       for (i = 1; i < tr.length; i++) {
         var x = tr[i][0], y = tr[i][1], st = stepOf(i), sea = st.t === 'sea', boat = st.t === 'boat', dkm = tr[i][2] - tr[i - 1][2]; cell = cellAt(x, y); if (cell < 0) continue;
         l = land && nations[land[cell]]; if (l >= 0 && !sea) { var L = span(lands, i, 'l' + l, { i: l, slack: 60 }); if (!boat) L.foot = (L.foot || 0) + dkm; }
-        v = verge[cell]; if (v) { var V = span(verges, i, 'v' + v, { name: G.verges[v - 1], i: byName[G.verges[v - 1].toLowerCase()], slack: 90 }); V[sea ? 'water' : st.t === 'road' ? 'road' : 'off'] = (V[sea ? 'water' : st.t === 'road' ? 'road' : 'off'] || 0) + dkm; }
+        v = j.runs[tr[i][4]].r >= 0 && calm[j.runs[tr[i][4]].r] && sea ? 0 : verge[cell]; if (v) { var V = span(verges, i, 'v' + v, { name: G.verges[v - 1], i: byName[G.verges[v - 1].toLowerCase()], slack: 90 }); V[sea ? 'water' : st.t === 'road' ? 'road' : 'off'] = (V[sea ? 'water' : st.t === 'road' ? 'road' : 'off'] || 0) + dkm; }
         var k = kinds[ground[cell]]; if (!sea && !boat) { st.ground = st.ground || {}; st.ground[k] = (st.ground[k] || 0) + dkm; ground0[k] = (ground0[k] || 0) + dkm; }
         if (!sea && !boat && (k === 'mountain' || k === 'peaks')) span(heights, i, 'h', { slack: 25, off: st.t === 'wild' });
         if (st.t === 'wild' && /desert|dunes|marsh|jungle|glacier/.test(k)) span(rough, i, 'r' + k, { slack: 30, k: k });
         if (sea && (k === 'sea' || k === 'ice sea')) { deep = deep || i; } else if (deep) { if (tr[i][3] - tr[deep][3] >= 1) deeps.push({ d0: tr[deep][3], d1: tr[i][3], km: tr[i][2] - tr[deep][2] }); deep = 0; }
+        if (sea && roughSea[cell]) span(seas, i, 'q' + roughSea[cell], { n: roughs[roughSea[cell] - 1].n, i: named2(roughs[roughSea[cell] - 1].n), slack: 90 });
         var gx = Math.floor(x / 8), gy = Math.floor(y / 8), hit = false;
         for (var u = gx - 1; u <= gx + 1; u++) for (var w = gy - 1; w <= gy + 1; w++) (grid[u + ',' + w] || []).forEach(function (pi) {
           var p = P[pi], d = Math.hypot(p.x - x, p.y - y); if (SETTLED[p.k] && d < 6) hit = true;
@@ -468,8 +512,52 @@
       });
       return { steps: steps, places: order.filter(function (o) { return SETTLED[P[o.i].k] && P[o.i].k !== 'village'; }), villages: order.filter(function (o) { return P[o.i].k === 'village'; }), sights: order.filter(function (o) { return !SETTLED[P[o.i].k]; }),
         lands: lands.filter(function (e) { return e.km >= 12; }), verges: verges.filter(function (e) { return e.km >= 6; }), risks: steps.reduce(function (r, s) { return r.concat(s.ways.filter(function (w) { return w.risk && w.km > 15; }).map(function (w) { return { i: w.i, km: w.km, d0: s.d0, d1: s.d1 }; })); }, []),
-        heights: heights.filter(function (e) { return e.km >= (e.off ? 15 : 45); }), rough: rough.filter(function (e) { return e.km >= 25; }), gaps: gaps, open: deeps, ground: ground0,
+        heights: heights.filter(function (e) { return e.km >= (e.off ? 15 : 45); }), rough: rough.filter(function (e) { return e.km >= 25; }), seas: seas.filter(function (e) { return e.km >= 12; }), gaps: gaps, open: deeps, ground: ground0,
         shut: lands.filter(function (e) { return shutLand[nations.indexOf(e.i)] && e.foot >= 6; }), shutWays: steps.filter(function (s) { return s.t === 'road' && s.way >= 0 && D.routes.some(function (r, n) { return r.i === s.way && shutWay[n]; }); }) };
+    }
+
+    // ---------- what the way asks of a traveller: equipment, and guides where nobody goes without one ----------
+    // F: travel-facts.js (gear, kits, must_guide; see travel/README.md). safe: also what is only worth having.
+    function needs(j, d, F, safe) {
+      var tr = j.track, by = j.options.by, on = {}, rows = [], guides = [], seen = {}, i, seaKm = 0, wagonKm = 0; F = F || {};
+      function landOf(n) { var w = n >= 0 ? (P[n].w || '').split(', ') : []; return (w[w.length - 1] || '').toUpperCase(); }
+      function put(t, k, km, days, at) { var o = on[t + ':' + k.toLowerCase()] = on[t + ':' + k.toLowerCase()] || { km: 0, days: 0, d0: at }; o.km += km; o.days += days; }
+      for (i = 1; i < tr.length; i++) {
+        var c = cellAt(tr[i][0], tr[i][1]), q = j.runs[tr[i][4]], km = tr[i][2] - tr[i - 1][2], dy = tr[i][3] - tr[i - 1][3]; if (c < 0) continue;
+        var wet_ = q.t === 'sea' || q.t === 'boat', k = kinds[ground[c]], n = land ? nations[land[c]] : -1, L = landOf(n), r = q.r >= 0 && D.routes[q.r] && D.routes[q.r].i >= 0 ? P[D.routes[q.r].i].n : '';
+        if (q.t === 'sea') { seaKm += km; if (k === 'ice sea') { put('g', k, km, dy, tr[i - 1][3]); put('gl', L + '|' + k, km, dy, tr[i - 1][3]); } }
+        if (verge[c] && !(q.r >= 0 && calm[q.r])) put('v', G.verges[verge[c] - 1], km, dy, tr[i - 1][3]);
+        if (r) put('r', r, km, dy, tr[i - 1][3]);
+        if (wet_) continue;
+        put('g', k, km, dy, tr[i - 1][3]); put('gl', L + '|' + k, km, dy, tr[i - 1][3]); if (by === 'wagon') wagonKm += km;
+        if (n >= 0) { put('n', P[n].n, km, dy, tr[i - 1][3]); put('n', L, km, dy, tr[i - 1][3]); }
+        // a guide, by the day, for ground nobody crosses alone
+        var R = F.routes && F.routes[r];
+        (F.must_guide || []).forEach(function (m, x) {
+          if (m.grounds.indexOf(k) < 0 || (R && R.guided) || (r && !(R && R.needs_guide))) return;
+          var e = guides[x] = guides[x] || { m: m, km: 0, days: 0, hire: [] }; e.km += km; e.days += dy;
+          var who = n >= 0 && m.by[P[n].n] || m.by[L] || m['else'], h = e.hire.filter(function (o) { return o.who.cost === who.cost && (o.who.page || o.who.what) === (who.page || who.what); })[0]; if (!h) e.hire.push(h = { who: who, km: 0, days: 0, d0: tr[i - 1][3], d1: 0 }); h.km += km; h.days += dy; h.d1 = tr[i][3];
+        });
+      }
+      guides = guides.filter(function (g) { return g && g.km >= (g.m.min_km || 30); });
+      guides.forEach(function (g) {        // a few kilometres of the next country need no second guide
+        g.hire.sort(function (a, b) { return b.days - a.days; }); var keep = g.hire.filter(function (h, n) { return !n || h.km >= 24; }); g.hire.forEach(function (h) { if (keep.indexOf(h) < 0) keep[0].days += h.days; });
+        g.hire = keep.sort(function (a, b) { return a.d0 - b.d0; }); g.hire.forEach(function (h) { h.days = Math.max(1, Math.ceil(h.days - .15)); h.cost = h.days * h.who.cost; });
+      });
+      (F.kits || []).forEach(function (K) {
+        var km = 0, days = 0, hit = false, only = K.sea && !K.grounds && !K.verges && !K.routes && !K.modes && !K.lands_or_nations;
+        (K.grounds || []).forEach(function (g) { (K.lands ? K.lands.map(function (l) { return on['gl:' + (l + '|' + g).toLowerCase()]; }) : [on['g:' + g]]).forEach(function (o) { if (o) { km += o.km; days += o.days; } }); }); if (km && km >= (K.min_km || 15)) hit = true;
+        [['verges', 'v', 6], ['routes', 'r', 30], ['lands_or_nations', 'n', K.min_km || 15]].forEach(function (t) { (K[t[0]] || []).forEach(function (n) { var o = on[t[1] + ':' + n.toLowerCase()]; if (o && o.km >= t[2]) { hit = true; days = Math.max(days, o.days); } }); });
+        if (K.modes && K.modes.indexOf(by) >= 0 && wagonKm >= (K.min_km || 30)) hit = true; if (only && seaKm >= 60) hit = true; if (!hit) return;
+        [['need', true], ['want', false]].forEach(function (t) { if (!t[1] && !safe) return; (K[t[0]] || []).forEach(function (id) {
+          var g = F.gear[id], o = seen[id]; if (!g) return; if (o) { o.need = o.need || t[1]; if (g.day) o.days += days; if (o.kits.indexOf(K) < 0) o.kits.push(K); return; }
+          rows.push(seen[id] = { id: id, g: g, need: t[1], days: days, kits: [K] });
+        }); });
+      });
+      function has(id) { return seen[id] && seen[id].need; }
+      rows = rows.filter(function (o) { return !(o.id === 'boots' && (has('winterboots') || has('nailed'))) && !(o.id === 'cloak' && has('furcloak')) && !(o.g.per === 'wagon' && by !== 'wagon') && !(o.g.per === 'beast' && by === 'foot'); });
+      rows.forEach(function (o) { o.cost = o.g.cost * (o.g.day ? Math.max(1, Math.ceil(o.days - .15)) : 1); }); rows.sort(function (a, b) { return b.need - a.need; });
+      return { gear: rows, guides: guides };
     }
 
     // ---------- wording shared by the map's panel and the journey page ----------
@@ -502,11 +590,18 @@
       return 'By barge ' + (s.up > (s.stream || 0) / 2 ? 'up ' : 'down ') + (g || 'the river') + ' ' + to;
     }
     function lanes(s) { var a = s.ways.filter(function (w) { return w.km >= 30 && !w.risk; }).sort(function (x, y) { return y.km - x.km; }).slice(0, 3).map(function (w) { return named(w.i); }); return a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0] || ''; }
-    var say = { low: low, named: named, span: span2, day: dayOf, days: daysOf, length: length, miles: miles, step: stepText, goal: goal, lanes: lanes, most: most };
+    // What the currents give a ship on one stage, or take from it.
+    function stream(s) { var t = s.tide || 0; return s.t !== 'sea' || Math.abs(t) < .2 ? '' : t < 0 ? 'The current runs with the ship here and saves ' + span2(-t) + '.' : 'The current runs against the ship here and costs ' + span2(t) + '.'; }
+    // How far the way home strays from the way out by water, in kilometres.
+    function apart(j, k) {
+      function sea(q) { return q.track.filter(function (p) { return q.runs[p[4]].t === 'sea'; }).filter(function (p, i) { return i % 4 === 0; }); }
+      var a = sea(j), b = sea(k), far = 0; if (!a.length || !b.length) return 0; b.forEach(function (p) { var m = 1e9; a.forEach(function (q) { m = Math.min(m, Math.hypot(p[0] - q[0], p[1] - q[1])); }); far = Math.max(far, m); }); return far * KM;
+    }
+    var say = { stream: stream, apart: apart, low: low, named: named, span: span2, day: dayOf, days: daysOf, length: length, miles: miles, step: stepText, goal: goal, lanes: lanes, most: most };
 
     function nationAt(x, y) { var c = cellAt(x, y), i = c >= 0 && land ? nations[land[c]] : -1, r, a, b; if (i >= 0) return i; for (r = 1; r < 7; r++) for (a = -r; a <= r; a++) for (b = -r; b <= r; b++) { c = cellAt(x + a * C, y + b * C); if (c >= 0 && land && nations[land[c]] >= 0) return nations[land[c]]; } return -1; }
 
-    return { say: say, nationAt: nationAt, describe: describe, shut: shut, placeNear: placeNear, find: find, journey: journey, spot: spot, ground: ground, verge: verge, river: river, kinds: kinds, wet: wet, cellAt: cellAt, nodes: function () { return nx.length; }, arcs: function () { return to.length; },
+    return { needs: needs, say: say, nationAt: nationAt, describe: describe, shut: shut, placeNear: placeNear, find: find, journey: journey, trip: trip, spot: spot, ground: ground, verge: verge, river: river, kinds: kinds, wet: wet, cellAt: cellAt, nodes: function () { return nx.length; }, arcs: function () { return to.length; },
       spots: SPOTS, settled: SETTLED };
   }
   var NAVIGABLE = 1.2;                          // how wide a river is drawn before a barge can use it
