@@ -144,11 +144,13 @@
       if (sea >= 0) tie(sea, n, 1, 'port', 'port');
     });
     (function () {
+      // Every third spot of a river is a landing. It is counted along each river by itself, so that a new road elsewhere never moves one.
+      var along = {}, landing = {}; nt.forEach(function (t, q) { if (t === 'river' && q < allRivers) { along[line[q]] = (along[line[q]] || 0) + 1; landing[q] = along[line[q]] % 3 === 0; } });
       for (var n = 0; n < allRivers; n++) {
         if (nt[n] !== 'river') continue;
         var c = cellAt(nx[n], ny[n]); if (c < 0) continue;
         if (wet[ground[c]] === 2) tie(c, n, 0, 'step', 'step');
-        else if (n % 3 === 0 && !wet[ground[c]]) tie(c, n, 0, P.some(function (p) { return SETTLED[p.k] && p.k !== 'village' && p.k !== 'camp' && Math.abs(p.x - nx[n]) < 10 && Math.abs(p.y - ny[n]) < 10; }) ? 'quay' : 'hail', 'ashore');
+        else if (landing[n] && !wet[ground[c]]) tie(c, n, 0, P.some(function (p) { return SETTLED[p.k] && p.k !== 'village' && p.k !== 'camp' && Math.abs(p.x - nx[n]) < 10 && Math.abs(p.y - ny[n]) < 10; }) ? 'quay' : 'hail', 'ashore');
         if (n < roadCount) near(nx[n], ny[n], 3, function (m) { return m >= roadCount && nt[m] === 'river'; }).slice(0, 1).forEach(function (q) { both(n, q[1], q[0], 'join-river'); });
       }
     })();
