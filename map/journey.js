@@ -145,7 +145,7 @@
       function stop(pi, day, tail) {
         if (pi == null || pi < 0 || seen[pi]) return; seen[pi] = 1; var q = P[pi], f = F.places && F.places[q.n], dt = el('dt'), dd = el('dd');
         add(dt, el('span', '', 'Day ' + S.day(day)), link(pi, q.t), el('i', '', kind(q))); dl.appendChild(dt);
-        var x = []; if (!told[pi]) { if (q.b) x.push(dot(q.b)); if (f && f.say && !same(q.b, f.say)) x.push(dot(f.say)); told[pi] = 1; } if (tail) x.push(tail); if (f && f.inn && s.t !== 'sea') x.push('Lodging: ' + S.low(f.inn.n) + ', ' + money(f.inn.cost) + '.'); dd.textContent = x.join(' '); if (x.length) dl.appendChild(dd);
+        var x = []; if (!told[pi]) { if (q.b) x.push(dot(q.b)); if (f && f.say && !same(q.b, f.say)) x.push(dot(f.say)); told[pi] = 1; } if (f && f.beware) x.push(dot(f.beware)); if (tail) x.push(tail); if (f && f.inn && s.t !== 'sea') x.push('Lodging: ' + S.low(f.inn.n) + ', ' + money(f.inn.cost) + '.'); dd.textContent = x.join(' '); if (x.length) dl.appendChild(dd);
       }
       if (!n && ia >= 0) stop(ia, s.d0);
       s.places.forEach(function (o) { if (o.i !== s.to && o.i !== s.from) stop(o.i, o.day); });
