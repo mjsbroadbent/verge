@@ -122,7 +122,8 @@
       row('Tongues', add(tn, G1.need.length === 1 ? ' is enough the whole way' : ' between them serve the whole way'));
     }
     var c = el('span'); met.forEach(function (m, n) { add(c, n ? (n === met.length - 1 ? ' and ' : ', ') : '', link(m.i, n ? S.named(m.i) : up(S.named(m.i)))); }); if (met.length) row(met.length === 1 ? 'Country' : 'Countries', c);
-    if (d.verges.length) { c = el('span'); d.verges.forEach(function (v, n) { add(c, n ? (n === d.verges.length - 1 ? ' and ' : ', ') : '', v.i != null ? link(v.i, n ? S.named(v.i) : P[v.i].t) : v.name); }); row(d.verges.length === 1 ? 'Verge' : 'Verges', c); }
+    var onceV = {}, inV = d.verges.filter(function (v) { var k = v.i != null ? v.i : v.name; return onceV[k] ? false : (onceV[k] = true); });      // a verge entered twice is named once
+    if (inV.length) { c = el('span'); inV.forEach(function (v, n) { add(c, n ? (n === inV.length - 1 ? ' and ' : ', ') : '', v.i != null ? link(v.i, n ? S.named(v.i) : P[v.i].t) : v.name); }); row(inV.length === 1 ? 'Verge' : 'Verges', c); }
     var wrap = el('div', 'wide'); wrap.appendChild(g); page.appendChild(wrap);
     var jump = el('p', 'jump'); [['stages', 'The way'], ['tongues', 'Tongues'], ['food', 'Food'], ['costs', 'Costs and tolls'], ['countries', 'Countries'], ['dangers', 'Dangers']].forEach(function (v) { var l = el('button', '', v[1]); l.type = 'button'; l.onclick = function () { var e = document.getElementById(v[0]); if (e) e.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }; jump.appendChild(l); }); page.appendChild(jump);
 
