@@ -113,6 +113,7 @@
     var high = told.heights.filter(function (v) { return within(v, s) && s.t !== 'sea' && s.t !== 'boat'; }); if (high.length) { var km = high.reduce(function (n, v) { return n + v.km; }, 0); out.push(risk(high.length === 1 ? S.days(high[0].d0, high[0].d1) : '', null, 'High mountains', S.length(km) + (s.t === 'wild' ? ' without a road.' : ' of mountain road.'))); }
     told.rough.forEach(function (v) { if (within(v, s) && s.t === 'wild') out.push(risk(S.days(v.d0, v.d1), null, { desert: 'Desert', dunes: 'Dunes', marsh: 'Marsh', jungle: 'Jungle', glacier: 'Glacier' }[v.k], S.length(v.km) + ' without a road.')); });
     if (s.how === 'wild' && s.d0 > 0) out.push(risk('', null, 'No harbour', 'You would have to wait here for a passing boat.'));
+    var at = s.to >= 0 && F.places && F.places[P[s.to].n]; if (at && at.beware) out.push(risk('', s.to, '', at.beware));      // the place at the end of the step
     if (s.shore === 'beach') out.push(risk('', null, 'No harbour', 'A boat has to put you ashore on an empty beach.'));
     return out;
   }
