@@ -118,6 +118,7 @@
     box.appendChild(el('p', 'what', D.kinds[p.k] + where(p)));
     if (p.u) box.appendChild(el('p', 'what', p.u === 1 ? 'One person' : (p.c ? 'City of about ' : 'About ') + p.u.toLocaleString('en') + ' people'));
     if (p.b) box.appendChild(el('p', 'say', p.b));
+    if (window.VMAP_TRIP && window.VMAP_TRIP.takes(p)) box.appendChild(window.VMAP_TRIP.buttons(P.indexOf(p)));
     p.l.forEach(function (l, i) {
       var a = el('a', i ? '' : 'go', i ? l[0] : (p.f ? 'Found under ' : 'Read: ') + l[0]);
       a.href = BASE + l[1];
@@ -144,7 +145,7 @@
     if (move) go(p, i, area); else reveal(p);
   }
 
-  function pads() { return phone() ? { paddingTopLeft: [20, 70], paddingBottomRight: [20, innerHeight * .46 + 10] } : { paddingTopLeft: [372, 40], paddingBottomRight: [70, 40] }; }
+  function pads() { if (window.VMAP_TRIP && window.VMAP_TRIP.open()) return window.VMAP_TRIP.pads(sel >= 0); return phone() ? { paddingTopLeft: [20, 70], paddingBottomRight: [20, innerHeight * .46 + 10] } : { paddingTopLeft: [372, 40], paddingBottomRight: [70, 40] }; }
   function go(p, i, area) {
     var o = pads(), b, a = areas.filter(function (e) { return +e.dataset.i === i; });
     if (ROUTE.test(p.k)) a = [].slice.call(root.querySelectorAll('.rh [data-i="' + i + '"]'));
@@ -166,13 +167,14 @@
   map.on('click', function (e) {
     if (window.VMAP_BUSY) return;              // the notes tools are using the click
     var t = e.originalEvent.target, h = t.closest && t.closest('[data-i]');
+    if (window.VMAP_TRIP && window.VMAP_TRIP.pick(h ? +h.dataset.i : -1, e.latlng)) return;      // choosing where a journey starts or ends
     if (document.activeElement === $('mq')) $('mq').blur();
     choose(h ? +h.dataset.i : -1);
   });
 
   // ---------- address: map.html#pergos opens at Pergos ----------
   var own = '';
-  function setHash(s) { own = s; try { history.replaceState(null, '', s ? '#' + s : location.pathname + location.search); } catch (e) {} }
+  function setHash(s) { s = window.VMAP_TRIP && window.VMAP_TRIP.hash() || s; own = s; try { history.replaceState(null, '', s ? '#' + s : location.pathname + location.search); } catch (e) {} }
   function fromHash() {
     var s = decodeURIComponent(location.hash.slice(1)), i = -1;
     if (!s || s === own) return false;
@@ -187,13 +189,18 @@
   var q = $('mq'), hits = $('hits'), found = [], cur = 0;
   function plain(s) { return s.normalize('NFKD').replace(/[\u0300-\u036f'’]/g, '').toLowerCase(); }
   P.forEach(function (p) { p.q = plain(p.t).replace(/^the /, ''); p.q2 = plain(p.l.map(function (l) { return l[0]; }).join(' ')); });
-  function look() {
-    var s = plain(q.value.trim()).replace(/^the (?=.)/, '');
-    if (!s) return shut();
-    found = P.map(function (p, i) {
+  // The places a few letters could mean, best first. only: a test a place has to pass.
+  function seek(text, only) {
+    var s = plain(text.trim()).replace(/^the (?=.)/, '');
+    if (!s) return null;
+    return P.map(function (p, i) {
+      if (only && !only(p)) return [9, i];
       var r = p.q.indexOf(s) === 0 ? 0 : (' ' + p.q).indexOf(' ' + s) >= 0 ? 1 : p.q.indexOf(s) >= 0 ? 2 : s.length > 2 && !p.f && (' ' + p.q2).indexOf(' ' + s) >= 0 ? 3 : 9;
       return [r < 9 && p.m ? r + .5 : r, i];
     }).filter(function (r) { return r[0] < 9; }).sort(function (a, b) { return a[0] - b[0] || P[a[1]].q.length - P[b[1]].q.length; }).slice(0, 12);
+  }
+  function look() {
+    found = seek(q.value); if (!found) { found = []; return shut(); }
     cur = 0; hits.textContent = '';
     found.forEach(function (r, n) {
       var p = P[r[1]], li = el('li'); li.setAttribute('role', 'option'); li.id = 'hit' + n;
@@ -291,7 +298,7 @@
     map.on('zoom zoomend resize', rule); rule();
   }
 
-  window.VMAP_UI = { map: map, places: P, areas: areas, kinds: D.kinds, close: function () { choose(-1); } };
+  window.VMAP_UI = { map: map, places: P, areas: areas, kinds: D.kinds, close: function () { choose(-1); }, choose: choose, seek: seek, where: where, el: el, root: root, scale: scale, phone: phone, hash: setHash, base: BASE, still: still };
   place(); fromHash();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
 })();

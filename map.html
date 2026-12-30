@@ -22,8 +22,11 @@ try{if(localStorage.getItem("verge-map-view")==="terrain")document.documentEleme
   <a class="brand" href="index.html">Verge</a>
   <input id="mq" type="search" placeholder="Find a place" autocomplete="off" spellcheck="false"
     role="combobox" aria-expanded="false" aria-controls="hits" aria-label="Find a place on the map">
+  <button id="tripbtn" type="button" title="Plan a journey" aria-label="Plan a journey" aria-controls="trip"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M5 21V12a3 3 0 0 1 3-3h10M14 5l4 4-4 4"/></svg></button>
   <ul id="hits" role="listbox" hidden></ul>
 </div>
+
+<aside id="trip" aria-label="Plan a journey" hidden></aside>
 
 <aside id="card" aria-live="polite" hidden></aside>
 
@@ -41,6 +44,7 @@ try{if(localStorage.getItem("verge-map-view")==="terrain")document.documentEleme
 
 <script src="map/leaflet.js"></script>
 <script src="map/map-data.js"></script>
+<script src="map/travel.js"></script>
 <script src="map/map.js"></script>
 <script src="map/alive.js"></script>
 </body>
