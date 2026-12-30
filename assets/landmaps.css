@@ -1,0 +1,21 @@
+/* Small maps on the setting pages (landmaps kit). */
+figure.lm { margin: 0; }
+figure.lm a { display: block; }
+figure.lm img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 3px; }
+figure.lm-land { margin: 1rem 0 1.4rem; }
+.lm-pair { display: flex; align-items: flex-start; gap: 1.1rem; margin: .6rem 0 1.2rem; }
+.lm-pair figure.lm { flex: 0 0 19rem; position: sticky; top: 4.2rem; }
+.lm-pair .table-wrap { flex: 1; min-width: 0; margin: 0; }
+.lm-pair table { width: 100%; }
+.lm-side { display: flow-root; }
+.lm-side figure.lm { float: left; width: 19rem; margin: .2rem 1.2rem .8rem 0; }
+/* wide screens: the pair reaches a little past the text on both sides, so the infobox keeps its room */
+@media (min-width: 1180px) { .lm-pair { margin-left: -2.2rem; margin-right: -2.2rem; } }
+@media (max-width: 700px) {
+  .lm-pair { display: block; }
+  .lm-pair figure.lm { position: static; margin-bottom: .8rem; }
+  .lm-side figure.lm { float: none; width: auto; margin: 0 0 .8rem; }
+}
+html[data-theme="dark"] figure.lm img { filter: brightness(.86); }
+/* a narrow window with the sidebar still open: a smaller map, so the infobox stays readable */
+@media (min-width: 861px) and (max-width: 1120px) { .lm-pair figure.lm { flex-basis: 12rem; } }
