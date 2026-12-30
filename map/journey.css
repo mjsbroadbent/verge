@@ -33,3 +33,10 @@ figure { margin: 0 0 1.4rem; } .mini { height: min(440px, 62vh); border: 1px sol
 .note { font-size: 14px; padding: .45rem .8rem; background: var(--tint); border-radius: 3px; } .reck { margin-top: 2.6rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
 li { margin: .35rem 0; }
 @media (max-width: 640px) { h1 { font-size: 2rem; } main { padding-inline: 1rem; } .tabs a { padding: .6rem .65rem; font-size: 12.5px; } .stops dd { margin-left: 0; } .glance th { width: 6.5em; } }
+/* The button that plays a tongue: the same as in the site's place tables, with a wider spot to press. */
+/* A name never parts from its button. */ .tongue { white-space: nowrap; }
+a.row-clip { position: relative; display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; margin: 0 .1rem 0 0; vertical-align: middle; border: 1px solid var(--accent); border-radius: 50%; background: var(--paper); text-decoration: none; cursor: pointer; }
+a.row-clip::before { content: ""; width: 0; height: 0; margin-left: 2px; border: solid transparent; border-width: 4px 0 4px 7px; border-left-color: var(--accent); }
+a.row-clip::after { content: ""; position: absolute; inset: -9px -10px; }
+a.row-clip:hover { background: var(--tint); } a.row-clip.playing, a.row-clip.playing:hover { background: var(--accent); }
+a.row-clip.playing::before { width: 7px; height: 7px; margin: 0; border: 0; background: var(--paper); }

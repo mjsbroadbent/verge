@@ -399,7 +399,9 @@
     function placeNear(x, y, r, all, not) {
       var best = -1, bs = 1e9; P.forEach(function (p, i) { if (!(all ? SPOTS : SETTLED)[p.k] || (not && not.indexOf(i) >= 0)) return; var d = Math.hypot(p.x - x, p.y - y); if (d <= r && d + RANK[p.k] * .5 < bs) { bs = d + RANK[p.k] * .5; best = i; } }); return best;
     }
+    var lastDay = Infinity;
     function describe(j, a, b) {
+      lastDay = j.days >= 9.75 ? Math.round(j.days) : Infinity;
       var steps = [], tr = j.track, g, i;
       j.runs.forEach(function (q) {
         var t = q.t, way = q.r >= 0 && D.routes[q.r] ? D.routes[q.r].i : -1, last = steps[steps.length - 1];
@@ -476,7 +478,8 @@
       if (d < 9.75) { var h = Math.round(d * 2) / 2; return (h % 1 ? Math.floor(h) + '\u00bd' : h) + ' days'; }
       return Math.round(d) + ' days';
     }
-    function dayOf(d) { return Math.floor(d + 1e-6) + 1; }
+    // The last day never runs past the whole time as it is given: 53.4 days is "53 days" and ends on day 53.
+    function dayOf(d) { return Math.min(lastDay, Math.floor(d + 1e-6) + 1); }
     function daysOf(a, b) { a = dayOf(a); b = Math.max(a, dayOf(b - .02)); return a === b ? 'Day ' + a : 'Days ' + a + ' to ' + b; }
     function length(km) { return (km < 100 ? Math.round(km) : Math.round(km / 5) * 5).toLocaleString('en-CA') + ' km'; }
     function miles(km) { return (+(km * .6214).toPrecision(3)).toLocaleString('en-CA') + ' miles'; }

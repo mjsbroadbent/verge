@@ -11,6 +11,18 @@
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function add(to) { for (var i = 1; i < arguments.length; i++) { var a = arguments[i]; if (a != null) to.appendChild(typeof a === 'string' ? document.createTextNode(a) : a); } return to; }
   function link(i, text) { var p = P[i], a; if (!p.l[0] || p.f) { a = el('a', '', text || S.named(i)); a.href = MAP + '#' + p.s; } else { a = el('a', '', text || S.named(i)); a.href = BASE + p.l[0][1]; } return a; }
+  // A tongue's name with the button that plays it, the same as in the site's place tables. Without a clip it is only the name.
+  var voice = new Audio(), playing = null;
+  function hush() { voice.pause(); if (playing) { playing.classList.remove('playing'); playing.setAttribute('aria-pressed', 'false'); } playing = null; }
+  voice.addEventListener('ended', hush); voice.addEventListener('error', hush);
+  function tongue(name, to) {
+    var at = (to || '').split('#')[1], id = (F.clips || {})[at], s = el('span', 'tongue'), b; if (!id) return out(name, to);
+    b = el('a', 'row-clip'); b.href = BASE + 'tongues-of-the-world.html?clip=' + id + '#' + at; b.setAttribute('role', 'button'); b.setAttribute('aria-pressed', 'false'); b.title = 'Hear ' + name + ' spoken'; b.setAttribute('aria-label', b.title);
+    function go() { var was = playing === b; hush(); if (was) return; playing = b; b.classList.add('playing'); b.setAttribute('aria-pressed', 'true'); voice.src = 'assets/tongues/' + id + '.mp3'; var p = voice.play(); if (p) p.catch(function () { if (playing === b && voice.error) hush(); }); }
+    b.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); go(); });
+    b.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); go(); } });
+    return add(s, out(name, to), ' ', b);
+  }
   function out(text, to) { if (!to) return document.createTextNode(text); var a = el('a', '', text); a.href = BASE + to; return a; }
   function up(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function dot(s) { return /[.!?]$/.test(s) ? s : s + '.'; }
@@ -24,7 +36,7 @@
   function start() {
     asked = decodeURIComponent(location.hash.slice(1)).split('/'); var a = decode(asked[0] || ''), b = decode(asked[1] || '');
     by = WAYS.some(function (w) { return w[0] === asked[2]; }) ? asked[2] : 'foot'; water = SEAS.some(function (w) { return w[0] === asked[3]; }) ? asked[3] : 'ship'; wary = asked[4] !== 'bold';
-    page.textContent = '';
+    hush(); page.textContent = '';
     if (a == null || b == null) { page.appendChild(el('h1', '', 'A Journey')); var p = el('p', 'lead', 'Choose where you start and where you are going on the map, then open the whole journey from there. '), l = el('a', '', 'Open the map'); l.href = MAP; p.appendChild(l); page.appendChild(p); return; }
     write(a, b);
   }
@@ -60,7 +72,10 @@
     row('Time', up(S.span(j.days)) + (j.days >= 14 ? ', about ' + Math.round(j.days / 7) + ' weeks' : '') + (j.rests.length ? ', with ' + (j.rests.length === 1 ? 'a day' : j.rests.length + ' days') + ' of rest' : ''));
     row('Distance', S.length(j.km) + ', or ' + S.miles(j.km));
     if (C1.total) row('Cost', 'About ' + money(C1.total) + ' for one traveller, going cheaply');
-    if (G1.need.length) row('Tongues', G1.need.length === 1 ? up(G1.need[0]) + ' is enough the whole way' : up(list(G1.need)) + ' between them serve the whole way');
+    if (G1.need.length) {
+      var tn = el('span'); G1.need.forEach(function (t, n) { var r = G1.rows.filter(function (q) { return q.n === t; })[0]; add(tn, n ? (n === G1.need.length - 1 ? ' and ' : ', ') : '', tongue(t, r.page)); });
+      row('Tongues', add(tn, G1.need.length === 1 ? ' is enough the whole way' : ' between them serve the whole way'));
+    }
     var c = el('span'); met.forEach(function (m, n) { add(c, n ? (n === met.length - 1 ? ' and ' : ', ') : '', link(m.i, n ? S.named(m.i) : up(S.named(m.i)))); }); if (met.length) row(met.length === 1 ? 'Country' : 'Countries', c);
     if (d.verges.length) { c = el('span'); d.verges.forEach(function (v, n) { add(c, n ? (n === d.verges.length - 1 ? ' and ' : ', ') : '', v.i != null ? link(v.i, n ? S.named(v.i) : P[v.i].t) : v.name); }); row(d.verges.length === 1 ? 'Verge' : 'Verges', c); }
     var wrap = el('div', 'wide'); wrap.appendChild(g); page.appendChild(wrap);
@@ -100,7 +115,7 @@
     if (G1.rows.length) {
       head('tongues', 'Tongues');
       page.appendChild(el('p', '', G1.need.length === 1 ? 'With ' + G1.need[0] + ' you can ask for bread and a bed in every country on this road.' : 'No one tongue serves the whole way. ' + G1.how));
-      table(['Tongue', 'Heard as', 'Where'], G1.rows.map(function (r) { return [out(r.n, r.page), list(r.use), list(r.at)]; }));
+      table(['Tongue', 'Heard as', 'Where'], G1.rows.map(function (r) { return [tongue(r.n, r.page), list(r.use), list(r.at)]; }));
     }
 
     // ---------- food ----------
