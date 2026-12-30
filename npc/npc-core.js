@@ -63,8 +63,8 @@ function named(r, id, p, f, used) {
     if (c.num) { n = c.num === 2 ? 'File ' + (2 + Math.floor(r() * 90)) + '-' + (1 + Math.floor(r() * 10)) : String(11 + Math.floor(r() * 980)) + ' ' + pick(r, ['Slow Tap', 'Two Knocks', 'Soft Palm', 'Long Scratch', 'Quick Tap', 'Flat Hand', 'Rolling Knuckle', 'Double Rap', 'Thumb Turn', 'Brush of Fingers']); }
     else { var g = f ? c.gf : c.gm, u = c.u || (f ? c.f : c.m); if (g && r() < .55) { var a = pick(r, g[0].split(' ')), b = pick(r, g[1].split(' ')); n = a + b; if (/(.)\1\1/.test(n)) continue; if (/a$/.test(a) && /^a/.test(b)) n = a + b.slice(1); } else n = pick(r, u.split(' ')).replace(/-/g, c.gm || c.gf || /-(nahun|Not)/i.test(u) && !/Little/.test(u) ? '-' : ' '); if (/^Not /.test(n)) n = n.replace(' ', '-'); }
     if (!used[n]) break; }
-  if (used[n]) n += f || r() < .5 ? ' the Younger' : ' the Elder'; used[n] = 1; t = pick(r, split(p.rank > 1 && c.rich || c.full));
-  return pro(t.replace('{n}', n).replace('{h}', pick(r, ['Yoon', 'Sei', 'Hra', 'Rok', 'Zang', 'Puk', 'Ngwa', 'Phong', 'Ngak', 'Hrat', 'Kwra', 'Tiu'])).replace('{bin}', f ? 'bittu' : 'bin').replace('{s}', function () { return pick(r, c.sur.indexOf('|') >= 0 ? split(c.sur) : / of the /.test(t) && /[A-Z]\w+ [A-Z]/.test(c.sur) && c.sur.indexOf('|') < 0 && /Kel /.test(c.sur) ? [c.sur] : c.sur.split(' ')); }), f);
+  if (used[n]) n += f || r() < .5 ? ' the Younger' : ' the Elder'; used[n] = 1; t = pick(r, split(p.rank > 1 && c.rich || c.full)); p.short = n; p.sn = '';
+  return pro(t.replace('{n}', n).replace('{h}', pick(r, ['Yoon', 'Sei', 'Hra', 'Rok', 'Zang', 'Puk', 'Ngwa', 'Phong', 'Ngak', 'Hrat', 'Kwra', 'Tiu'])).replace('{bin}', f ? 'bittu' : 'bin').replace('{s}', function () { return p.sn = pick(r, c.sur.indexOf('|') >= 0 ? split(c.sur) : / of the /.test(t) && /[A-Z]\w+ [A-Z]/.test(c.sur) && c.sur.indexOf('|') < 0 && /Kel /.test(c.sur) ? [c.sur] : c.sur.split(' ')); }), f);
 }
 function age(r, c, role) {
   if (role.c === 'child') return role.id === 'apprentice' ? 11 + Math.floor(r() * 6) : 6 + Math.floor(r() * 8); if (role.id === 'shipboy') return 11 + Math.floor(r() * 5);
@@ -101,7 +101,7 @@ function person(r, o) {
   var role = o.role, n = o.n, id = o.id, c = P[id], bound = o.bound, kid = role.c === 'child' || role.id === 'shipboy', wf = role.w;
   if (n.hallsex === 'f' && role.c === 'hall') wf = .9; if (bound) wf = Math.min(wf, .5); if (c.page.indexOf('northern-orcs') >= 0 && role.c === 'guard') wf = .25; if (kid && role.id === 'child') wf = .5;
   var f = r() < wf, a = age(r, c, role), rank = bound ? 0 : role.r, me = { rank: rank }, x = {}; if (id === 'legionorc') a = Math.min(a, 45);
-  x.f = f; x.people = sexed(c.n, f); x.id = id; x.page = c.page + '.html' + (c.hash ? '#' + c.hash : ''); x.age = a; x.cat = role.c; x.name = named(r, id, me, f, o.used);
+  x.f = f; x.people = sexed(c.n, f); x.id = id; x.page = c.page + '.html' + (c.hash ? '#' + c.hash : ''); x.age = a; x.cat = role.c; x.name = named(r, id, me, f, o.used); x.short = me.short; x.sn = me.sn; x.rid = role.id; x.rank = rank; x.tribe = n.st === 'tribe';
   // trade
   var title = sexed(role.n, f), lords = (n.lord || '').split(',').map(function (s) { return s.trim(); }), g = (n.gname || '').split(',').map(function (s) { return s.trim(); }), priests = split(c.priest || 'Priest');
   title = title.replace(/\{g\}(, an archer)?/, function (all, arch) { var w = sexed(o.hired || (r() < .68 ? g[0] : g[1]), f); if (!arch) return w; return /archer|slinger/i.test(w) ? w : /^Sika/.test(w) ? 'Hill archer' : / (spearman|axeman|lancer|shield|javelin-(man|woman)|blade|swordsman)$/.test(w) ? w.replace(/[^ ]+$/, 'archer') : w + all.replace('{g}', ''); }).replace('{v}', sexed(lords[0], f)).replace('{o}', sexed(lords[1], f)).replace('{p}', function () { var t = pick(r, priests); return f ? t.replace(/^Priest\b/, 'Priestess').replace(/\bpriest\b/, 'priestess') : t; });
@@ -149,8 +149,28 @@ function ofPlace(p, n, seed, turns) {
     var q = dice('p|' + p.n + '|' + n + '|' + seed + '|' + i + '|' + ((turns || {})[i] || 0)), role = choose(q, cat, p, c, e, used) || choose(q, 'land', p, c, e, used); used[role.id] = (used[role.id] || 0) + 1;
     var bound = c.b && BOUND.test(role.c) && !NOTB.test(role.id) && q() * 100 < Math.min(92, c.b * 100 / 62), id = bound ? from(q, c.bound || c.mix) : whose(q, c, role, p);
     out.push(person(q, { role: role, n: c, id: id, bound: bound, speak: D.speak[p.c] || D.landspeak[p.land], used: names, said: said, at: p.k }));
-  }); return out;
+  }); return tie(out, 'p', p.n + '|' + seed, turns);
 }
+
+// ---------- who knows whom ----------
+// Every pair is tried against every tie, each with its own luck, and the luckiest are kept. So drawing one person again leaves the ties of the others alone.
+function tie(g, way, seed, turns) {
+  var n = g.length, T = window.NPC_TIES, all = [], i, j, k; g.forEach(function (x) { x.ties = []; }); if (n < 2) return g; turns = turns || {};
+  var q = g.map(function (x) { return { age: x.age, f: x.f, id: x.id, sn: x.sn, cat: x.cat, role: x.rid, rank: x.rank, bound: x.bound, tribe: x.tribe, long: !!P[x.id].old, made: !!P[x.id].num }; });
+  for (i = 0; i < n; i++) for (j = 0; j < n; j++) if (i !== j) { var r = dice('t|' + way + '|' + seed + '|' + i + 'x' + (turns[i] || 0) + '|' + j + 'x' + (turns[j] || 0)); for (k = 0; k < T.length; k++) { var u = r(), t = T[k]; if (t[2].indexOf(way) >= 0 && t[3](q[i], q[j])) all.push([-Math.log(1 - u) / t[1], i, j, k]); } }
+  var fits = {}; all.forEach(function (c) { fits[c[3]] = (fits[c[3]] || 0) + 1; }); all.forEach(function (c) { c[0] *= Math.pow(fits[c[3]], .75); });  // a tie that fits any two people shouldn't crowd out one that fits only a few
+  all.sort(function (a, b) { return a[0] - b[0]; });
+  var want = Math.round(n * .8), max = { blood: Math.ceil(n / 4), wed: Math.ceil(n / 8), love: Math.ceil(n / 8), work: Math.ceil(n / 3), debt: Math.ceil(n / 5), bad: Math.ceil(n / 5), good: Math.ceil(n / 4), secret: Math.ceil(n / 8) }, had = {}, pairs = {}, deg = g.map(function () { return 0; }), one = {}, got = 0;
+  [1, 0].forEach(function (first) { all.forEach(function (c) {
+    var a = c[1], b = c[2], t = T[c[3]], kind = t[0], pr = Math.min(a, b) + '-' + Math.max(a, b); if (got >= want || had[c[3]] || pairs[pr] || !max[kind] || deg[a] > 1 || deg[b] > 1 || first && deg[a] && deg[b]) return;
+    if ((kind === 'blood' || kind === 'wed') && (one[kind + a] || one[kind + b])) return; if (kind === 'love' && (one['love' + a] || one['love' + b])) return;
+    had[c[3]] = pairs[pr] = one[kind + a] = one[kind + b] = 1; max[kind]--; got++; deg[a]++; if (t[5]) deg[b]++;
+    var m = dice('m|' + seed + '|' + pr), sum = (q[a].rank > 1 ? 40 : 3) + Math.floor(m() * (q[a].rank > 1 ? 160 : 22)); sum = (sum > 40 ? Math.round(sum / 10) * 10 : sum) + ' silver';
+    g[a].ties.push(line(t[4], g[a], g[b], b, sum)); if (t[5]) g[b].ties.push(line(t[5] === '=' ? t[4] : t[5], g[b], g[a], a, sum));
+  }); }); return g;
+}
+// A line in parts, so that the page can make the name a link: before, after, whose number and what name.
+function line(s, me, o, i, sum) { s = pro(s.replace(/\{o(he|him|his)\}/g, function (all, w) { return o.f ? { he: 'she', him: 'her', his: 'her' }[w] : w; }).replace('{m}', sum), me.f).split('{o}'); return { a: s[0], b: s[1], i: i, n: o.short }; }
 
 var STAY = /^(jamar|serpent|uruda|legionorc|monkey|halfgiant|sallutu|islander|byagri|starchild|reef|dreamer|quarry|tanrong)$/;
 function free(r, s) { var i, x; for (i = 0; i < 12; i++) { x = from(r, s); if (!STAY.test(x)) return x; } return ''; }
@@ -181,13 +201,13 @@ function ofLand(land, kind, n, seed, turns) {
       x.at = { say: p ? 'From ' : 'On the road to ', p: p ? p.n : to.n, mid: p ? ', going to ' : '', p2: p ? to.n : '', end: ' ' + pro(pick(q, W.road), x.f) + '.' };
     }
     out.push(x);
-  } return out;
+  } return tie(out, { traveller: 't', soldier: 's', sailor: 'm' }[kind], land + '|' + seed, turns);
 }
 
 // ---------- a plain copy to paste elsewhere ----------
 function list(a) { return a.join(', '); }
 function low(s) { return s ? s.replace(/^The /, 'the ') : ''; }
 function said(at) { return at ? at.say + (at.ship || '') + (at.mid && at.ship ? at.mid : '') + low(at.p) + (at.mid && !at.ship ? at.mid : '') + low(at.p2) + at.end : ''; }
-function text(x) { return [x.name + '. ' + x.role + '. ' + x.people + ', ' + (x.f ? 'female' : 'male') + ', ' + x.age + '.', said(x.at), 'Appearance: ' + x.look + ' ' + x.wear, 'Languages: ' + list(x.tongues.map(function (t) { return t[0] + (t[1] ? ' (' + t[1] + ')' : ''); })) + '.', 'Skills: ' + list(x.skills) + '.', 'Carries: ' + x.kit.join('; ') + '.', 'Character: ' + x.traits.join('. ') + '.', x.odd ? 'Odd: ' + x.odd + '.' : ''].filter(Boolean).join('\n'); }
+function text(x) { return [x.name + '. ' + x.role + '. ' + x.people + ', ' + (x.f ? 'female' : 'male') + ', ' + x.age + '.', said(x.at), 'Appearance: ' + x.look + ' ' + x.wear, 'Languages: ' + list(x.tongues.map(function (t) { return t[0] + (t[1] ? ' (' + t[1] + ')' : ''); })) + '.', 'Skills: ' + list(x.skills) + '.', 'Carries: ' + x.kit.join('; ') + '.', 'Character: ' + x.traits.join('. ') + '.', x.ties && x.ties.length ? 'Ties: ' + x.ties.map(function (t) { return t.a + t.n + t.b; }).join(' ') : '', x.odd ? 'Odd: ' + x.odd + '.' : ''].filter(Boolean).join('\n'); }
 return { places: D.places, find: function (n) { return byName[n]; }, ofPlace: ofPlace, ofLand: ofLand, shares: shares, lives: lives, kindName: kindName, country: country, text: text, cats: CATS, said: said };
 };

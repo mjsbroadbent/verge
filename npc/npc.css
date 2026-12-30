@@ -33,6 +33,7 @@ p { margin: .5rem 0; } .small { color: var(--muted); font-size: 13.5px; }
 .quiet { min-height: 40px; padding: 0 .8rem; border: 1px solid var(--rule); border-radius: 4px; background: none; font-size: 13px; color: var(--accent); } .quiet:hover { background: var(--tint); }
 .folk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.4rem; } .folk.solo { grid-template-columns: minmax(0, 42rem); justify-content: center; }
 .npc { display: flex; flex-direction: column; padding: 1.1rem 0 1rem; border-top: 1px solid var(--rule); break-inside: avoid; } .solo .npc { border: 0; }
+.npc h3:focus { outline: 0; } .npc.seen { box-shadow: inset 0 3px 0 var(--accent); }
 .npc .who { margin: .1rem 0 .35rem; font: italic 1.12rem/1.35 var(--head-it); } .npc .at { margin: 0 0 .4rem; font-size: 14px; }
 .npc dl { margin: 0; font-size: 14px; } .npc dl div { display: grid; grid-template-columns: 6.4em minmax(0, 1fr); gap: .5rem; padding: .18rem 0; } .npc dt { color: var(--muted); } .npc dd { margin: 0; }
 .npc .odd { margin: .5rem 0 0; padding: .5rem .8rem; background: var(--tint); border-left: 3px solid var(--accent); font-size: 14px; } .npc .do { display: flex; gap: .4rem; margin-top: auto; padding-top: .6rem; } .npc .do button { min-height: 36px; font-size: 12.5px; }
