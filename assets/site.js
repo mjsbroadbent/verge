@@ -65,6 +65,8 @@
     "beyond-the-map#pidj-ng-the-cliff-without-thaw": "pidjang-the-rift-without-thaw.html",
     "beyond-the-map#the-valkad-the-herd-without-herders": "the-valkad-the-herd-without-herders.html",
     "beyond-the-map#p-ivm-the-summer-camp": "paivma-the-summer-camp.html",
+    "tongues-of-the-world#lumkiel-the-speech-of-the-winter-lot": "tongues-of-the-world.html#lumkiel-the-speech-of-the-lumar",
+    "the-hungering-white#the-pebbles-the-winter-lot": "the-hungering-white.html#the-pebbles-the-isles-of-the-black-stone",
     "the-red-desert#the-qnol": "flora-and-fauna-of-the-red-desert.html#the-qnol",
     "the-red-desert#the-ghuls": "flora-and-fauna-of-the-red-desert.html#the-ghuls",
     "faiths-of-the-world#cold-ashes": "flora-and-fauna-of-the-hungering-white.html#cold-ashes",
