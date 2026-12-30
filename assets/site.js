@@ -13,13 +13,13 @@
   });
 })();
 
-// The zoomable map: "Map" and "Plan a journey" links under The World (sidebar and home page), and open-map.js, which opens any link to
+// The zoomable map: "Map", "Plan a journey" and "NPC generator" links under The World (sidebar and home page), and open-map.js, which opens any link to
 // map.html in full screen. Added here so that the sidebar in every page needn't change.
 (function () {
   ['.sidebar', 'ul.chapters'].forEach(function (box) {
     var a = document.querySelector(box + ' a[href="the-world.html"]');
     if (a && !document.querySelector(box + ' a[href="map.html"]'))
-      a.parentNode.insertAdjacentHTML("afterend", '<li><a href="map.html">Map</a></li><li><a href="journey.html">Plan a journey</a></li>');
+      a.parentNode.insertAdjacentHTML("afterend", '<li><a href="map.html">Map</a></li><li><a href="journey.html">Plan a journey</a></li><li><a href="npcs.html">NPC generator</a></li>');
   });
   var s = document.createElement("script");
   s.src = "map/open-map.js";

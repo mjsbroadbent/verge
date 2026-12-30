@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NPC Generator · Verge</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="assets/favicon.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="npc/npc.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("verge-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">Verge</a>
+  <a class="tomap" href="map.html">Open the map</a>
+  <button class="theme-btn" type="button" aria-label="Switch between light and dark" title="Light or dark">☾</button>
+</header>
+<main>
+<h1>NPC Generator</h1>
+<form id="ask" autocomplete="off">
+  <div class="seg" id="mode" role="group" aria-label="Where the people come from">
+    <button type="button" data-v="place">A town or village</button><button type="button" data-v="traveller">Travellers</button><button type="button" data-v="soldier">Soldiers</button><button type="button" data-v="sailor">Sailors</button>
+  </div>
+  <div class="row">
+    <label class="field" id="f-place"><span>Place</span><input id="place" type="text" spellcheck="false" placeholder="Type a place name" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="names"></label>
+    <label class="field" id="f-land" hidden><span>Land</span><select id="land"></select></label>
+    <div class="seg" id="count" role="group" aria-label="How many people"><button type="button" data-v="1">1</button><button type="button" data-v="6">6</button><button type="button" data-v="12">12</button></div>
+    <button type="submit" class="go">New people</button>
+  </div>
+  <ul class="drop" id="names" role="listbox" hidden></ul>
+</form>
+<section id="about"></section>
+<section id="people" aria-live="polite"></section>
+</main>
+<script src="npc/cultures.js"></script>
+<script src="npc/nations.js"></script>
+<script src="npc/roles.js"></script>
+<script src="npc/words.js"></script>
+<script src="npc/npc-data.js"></script>
+<script src="npc/npc-core.js"></script>
+<script src="npc/npc.js"></script>
+</body>
+</html>
