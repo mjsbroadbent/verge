@@ -1,9 +1,11 @@
-/* A page for one journey: journey.html#from/to/foot/ship. The way comes from travel-core.js, the prices, tongues, foods and tolls
+/* The journey page. journey.html alone opens with two empty fields, a start and a finish; journey.html#from/to/foot/ship is
+   one journey, with the same fields above it. The way comes from travel-core.js, the prices, tongues, foods and tolls
    from travel-facts.js, and what is said of each place from map-data.js. */
 (function () {
   'use strict';
   var D = window.VMAP, P = D.places, F = window.VMAP_FACTS || {}, BASE = window.VMAP_BASE || '', MAP = window.VMAP_MAP || 'map.html', page = document.getElementById('page');
-  var T = window.VMAP_TRAVEL.Travel(D, window.VMAP_GROUND, window.VMAP_SHAPES), S = T.say; T.shut(F);
+  var T = null, S;
+  function ready() { if (!T) { T = window.VMAP_TRAVEL.Travel(D, window.VMAP_GROUND, window.VMAP_SHAPES); S = T.say; T.shut(F); } }
   var WAYS = [['foot', 'On foot'], ['horse', 'On horseback'], ['wagon', 'By wagon']], SEAS = [['ship', 'Any ship'], ['galley', 'Galleys only'], ['none', 'No boats']];
   var CAPS = /( (Of|Under|The) )/g;
   P.forEach(function (p) { var n = p.n; if (n === n.toUpperCase() && n.length > 3) n = n.toLowerCase().replace(/(^|[\s-])\S/g, function (c) { return c.toUpperCase(); }).replace(CAPS, function (c) { return c.toLowerCase(); }); p.t = n.charAt(0).toUpperCase() + n.slice(1); });
@@ -32,16 +34,60 @@
   function kind(p) { return D.kinds[p.k].toLowerCase(); }
   function find(name) { var r = -1; P.forEach(function (p, i) { if (p.n === name && r < 0) r = i; }); return r; }
 
-  var asked, by, water, wary;
-  function start() {
-    asked = decodeURIComponent(location.hash.slice(1)).split('/'); var a = decode(asked[0] || ''), b = decode(asked[1] || '');
-    by = WAYS.some(function (w) { return w[0] === asked[2]; }) ? asked[2] : 'foot'; water = SEAS.some(function (w) { return w[0] === asked[3]; }) ? asked[3] : 'ship'; wary = asked[4] !== 'bold';
-    hush(); page.textContent = '';
-    if (a == null || b == null) { page.appendChild(el('h1', '', 'A Journey')); var p = el('p', 'lead', 'Choose where you start and where you are going on the map, then open the whole journey from there. '), l = el('a', '', 'Open the map'); l.href = MAP; p.appendChild(l); page.appendChild(p); return; }
-    write(a, b);
+  // ---------- the fields: a start and a finish, with names offered as you type ----------
+  var TAKES = /^(capital|city|town|fort|hub|recourse|camp|village|site|feature|vergeplace)$/, SK = window.VMAP_SEEK(P), title = document.getElementById('title'), plan = document.getElementById('plan');
+  var ends = [null, null], by = 'foot', water = 'ship', wary = true, box = [], drop, ways, care, found = [], cur = 0, turn = 0;
+  var GREAT = P.map(function (p, i) { return [0, i]; }).filter(function (r) { return P[r[1]].k === 'capital' || P[r[1]].k === 'city'; }).sort(function (a, b) { return (P[a[1]].k === 'city') - (P[b[1]].k === 'city') || (P[a[1]].t < P[b[1]].t ? -1 : 1); });
+  function code(e) { return e == null ? '' : typeof e === 'number' ? P[e].s : '@' + Math.round(e[0]) + ',' + Math.round(e[1]); }
+  function hash(b, w, bold) { return '#' + [code(ends[0]), code(ends[1]), b, w].concat((bold == null ? !wary : bold) ? ['bold'] : []).join('/'); }
+  function shown(e) { return e == null ? '' : name(e); }
+  function fields() { box.forEach(function (i, n) { i.value = shown(ends[n]); }); }
+  function build() {
+    var f = el('div', 'ends'); plan.onsubmit = function (e) { e.preventDefault(); };
+    ['Start', 'Finish'].forEach(function (t, n) {
+      var l = el('label'), i = el('input'); l.appendChild(el('span', '', t)); i.type = 'text'; i.id = n ? 'finish' : 'start'; i.autocomplete = 'off'; i.spellcheck = false; i.placeholder = 'Type a place name'; i.setAttribute('role', 'combobox'); i.setAttribute('aria-autocomplete', 'list'); i.setAttribute('aria-expanded', 'false'); i.setAttribute('aria-controls', 'names');
+      i.onfocus = function () { i.select(); if (!i.value) offer(n); }; i.oninput = function () { offer(n); }; i.onclick = function () { if (!i.value && drop.hidden) offer(n); };
+      i.onkeydown = function (e) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (drop.hidden) offer(n); else if (found.length) { cur = (cur + (e.key === 'ArrowDown' ? 1 : found.length - 1)) % found.length; light(n); } }
+        else if (e.key === 'Enter') { e.preventDefault(); if (i.value.trim() && drop.hidden && i.value !== shown(ends[n])) offer(n); if (!drop.hidden && found[cur]) set(n, found[cur][1], true); }
+        else if (e.key === 'Tab' && !drop.hidden && i.value.trim() && found[cur]) set(n, found[cur][1]);
+        else if (e.key === 'Escape') { if (!drop.hidden) hide(); else { i.value = shown(ends[n]); i.select(); } }
+      };
+      // Leaving a field with a name half typed takes the first place offered; leaving it empty clears that end.
+      i.onblur = function () { setTimeout(function () { if (document.activeElement === i) return; var s = i.value.trim(); if (document.activeElement !== box[1 - n]) hide(); if (s === shown(ends[n])) return; if (!s) return set(n, null); var r = SK.seek(s, takes); if (r && r[0]) set(n, r[0][1]); }, 120); };
+      l.appendChild(i); f.appendChild(l); box[n] = i;
+    });
+    var sw = el('button', 'swap'); sw.type = 'button'; sw.title = 'Swap start and finish'; sw.setAttribute('aria-label', sw.title); sw.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 20V4M4 8l4-4 4 4M16 4v16M12 16l4 4 4-4"/></svg>';
+    sw.onclick = function () { ends.reverse(); go(); }; f.appendChild(sw);
+    drop = el('ul', 'drop'); drop.id = 'names'; drop.setAttribute('role', 'listbox'); drop.setAttribute('aria-label', 'Places'); drop.hidden = true; f.appendChild(drop); plan.appendChild(f);
+    ways = el('div', 'tabs'); plan.appendChild(ways);
+    var c = el('label', 'wary'); care = el('input'); care.type = 'checkbox'; care.onchange = function () { wary = care.checked; go(); }; c.appendChild(care); c.appendChild(document.createTextNode('Avoid verges and closed country')); plan.appendChild(c);
   }
-  function name(e) { var n; if (typeof e === 'number') return P[e].t; n = T.placeNear(e[0], e[1], 90); return n >= 0 ? 'A Spot near ' + S.named(n) : 'A Spot on the Map'; }
-  function hash(b, w) { return '#' + [asked[0], asked[1], b, w].concat(wary ? [] : ['bold']).join('/'); }
+  function takes(p) { return TAKES.test(p.k); }
+  function offer(n) {
+    var i = box[n], any = i.value.trim(), r = i.parentNode; found = any ? (SK.seek(i.value, takes) || []).slice(0, 8) : GREAT; cur = 0; drop.textContent = '';
+    found.forEach(function (v, k) { var p = P[v[1]], li = el('li'); li.id = 'name' + k; li.setAttribute('role', 'option'); li.appendChild(el('b', '', p.t)); li.appendChild(el('span', '', D.kinds[p.k] + SK.where(p))); li.onmousedown = function (e) { e.preventDefault(); set(n, v[1], true); }; drop.appendChild(li); });
+    if (!found.length) drop.appendChild(el('li', 'none', 'No place on the map has that name.'));
+    drop.style.left = r.offsetLeft + 'px'; drop.style.width = r.offsetWidth + 'px'; drop.style.top = r.offsetTop + r.offsetHeight + 2 + 'px'; drop.hidden = false; box[1 - n].setAttribute('aria-expanded', 'false'); i.setAttribute('aria-expanded', 'true'); light(n);
+  }
+  function light(n) { [].forEach.call(drop.children, function (li, k) { var on = k === cur && !!found.length; li.setAttribute('aria-selected', String(on)); if (on) { li.scrollIntoView({ block: 'nearest' }); box[n].setAttribute('aria-activedescendant', li.id); } }); }
+  function hide() { drop.hidden = true; box.forEach(function (i) { i.setAttribute('aria-expanded', 'false'); i.removeAttribute('aria-activedescendant'); }); }
+  function set(n, e, on) { ends[n] = e; box[n].value = shown(e); hide(); if (on) { if (ends[1 - n] == null) box[1 - n].focus(); else box[n].blur(); } go(); }
+  // The address always says what is asked. A whole journey is a step the Back button can undo; half of one is not.
+  function go() {
+    var h = ends[0] == null && ends[1] == null && by === 'foot' && water === 'ship' && wary ? '' : hash(by, water); if (h === location.hash) return start();
+    if (ends[0] != null && ends[1] != null) location.hash = h; else { try { history.replaceState(null, '', h || location.pathname + location.search); } catch (e) {} start(); }
+  }
+  function start() {
+    var asked = decodeURIComponent(location.hash.slice(1)).split('/'), mine = ++turn; ends = [decode(asked[0] || ''), decode(asked[1] || '')];
+    by = WAYS.some(function (w) { return w[0] === asked[2]; }) ? asked[2] : 'foot'; water = SEAS.some(function (w) { return w[0] === asked[3]; }) ? asked[3] : 'ship'; wary = asked[4] !== 'bold';
+    hush(); page.textContent = ''; box.forEach(function (i, n) { if (document.activeElement !== i || ends[n] != null) i.value = shown(ends[n]); }); care.checked = wary; tabs();
+    var whole = ends[0] != null && ends[1] != null; document.querySelector('.tomap').href = MAP + (whole ? '#route=' + hash(by, water).slice(1) : '');
+    if (!whole) { title.textContent = 'Plan a Journey'; document.title = 'Plan a Journey · Verge'; page.appendChild(el('p', 'lead', ends[0] == null && ends[1] == null ? 'Choose a start and a finish to see the way there, how long it takes, and the tongues, food, tolls and dangers on the road.' : ends[0] == null ? 'Now choose where you start.' : 'Now choose where you finish.')); return; }
+    if (code(ends[0]) === code(ends[1])) { title.textContent = shown(ends[0]); page.appendChild(el('p', 'lead', 'You are already there.')); return; }
+    page.appendChild(el('p', 'lead', 'Working out the way…')); setTimeout(function () { if (mine !== turn) return; ready(); page.textContent = ''; write(ends[0], ends[1]); }, 30);
+  }
+  function name(e) { var n; if (typeof e === 'number') return P[e].t; ready(); n = T.placeNear(e[0], e[1], 90); return n >= 0 ? 'A Spot near ' + S.named(n) : 'A Spot on the Map'; }
 
   // ---------- what applies to this journey ----------
   function mode(s) { return s.t === 'sea' ? (water === 'galley' ? 'galley' : 'ship') : s.t === 'boat' ? 'barge' : /snow|glacier/.test(S.most(s.ground)) || (s.way >= 0 && /sled/.test(P[s.way].n)) ? 'sled' : by; }
@@ -50,9 +96,8 @@
   function nationFacts(i) { var a = landFacts(i), b = (F.nations || {})[P[i].n] || {}, r = {}, k; for (k in a) if (k !== 'tolls') r[k] = a[k]; for (k in b) r[k] = b[k]; return r; }
 
   function write(a, b) {
-    var j = T.journey(a, b, { by: by, water: water, wary: wary }), title = name(a) + ' to ' + (typeof b === 'number' ? S.named(b) : S.low(name(b))); document.title = title + ' · Verge';
-    page.appendChild(el('h1', '', title));
-    page.appendChild(tabs());
+    var j = T.journey(a, b, { by: by, water: water, wary: wary });
+    title.textContent = name(a) + ' to ' + (typeof b === 'number' ? S.named(b) : S.low(name(b))); document.title = title.textContent + ' · Verge';
     if (!j) { page.appendChild(el('p', 'lead', water === 'none' ? 'There is no way there by land. Try it with boats.' : 'There is no way there.')); return; }
     var ia = typeof a === 'number' ? a : -1, ib = typeof b === 'number' ? b : -1, d = T.describe(j, ia, ib), steps = d.steps, last = steps.length - 1;
     var end = ib < 0 ? S.low(name(b)) : '';
@@ -174,7 +219,7 @@
   function note(h, t) { var p = el('p', 'note'); add(p, el('b', '', h + '. '), dot(t)); return p; }
   function foods(a) { var s = el('span'); a.forEach(function (f, n) { add(s, n ? '; ' : '', out(n ? f.n : up(f.n), f.page), f.say ? ', ' + f.say : ''); }); return s; }
   function tabs() {
-    var w = el('div', 'tabs'); [[WAYS, 0], [SEAS, 1]].forEach(function (g) { var d = el('div'); g[0].forEach(function (v) { var l = el('a', (g[1] ? water : by) === v[0] ? 'on' : '', v[1]); l.href = g[1] ? hash(by, v[0]) : hash(v[0], water); d.appendChild(l); }); w.appendChild(d); }); return w;
+    ways.textContent = ''; [[WAYS, 0], [SEAS, 1]].forEach(function (g) { var d = el('div'); g[0].forEach(function (v) { var on = (g[1] ? water : by) === v[0], l = el('a', on ? 'on' : '', v[1]); if (on) l.setAttribute('aria-current', 'true'); l.href = g[1] ? hash(by, v[0]) : hash(v[0], water); d.appendChild(l); }); ways.appendChild(d); });
   }
 
   // ---------- tongues: what is heard, and the fewest that will do ----------
@@ -254,7 +299,7 @@
 
   // ---------- the picture of the way ----------
   function picture(j, d, a, b) {
-    var f = el('figure'), m = el('div', 'mini'); f.appendChild(m); var cap = el('figcaption'), l = el('a', '', 'Open this journey on the map'); l.href = MAP + '#route=' + asked.join('/'); cap.appendChild(l); f.appendChild(cap); m.setAttribute('role', 'img'); m.setAttribute('aria-label', 'Map of the way');
+    var f = el('figure'), m = el('div', 'mini'); f.appendChild(m); var cap = el('figcaption'), l = el('a', '', 'Open this journey on the map'); l.href = MAP + '#route=' + hash(by, water).slice(1); cap.appendChild(l); f.appendChild(cap); m.setAttribute('role', 'img'); m.setAttribute('aria-label', 'Map of the way');
     setTimeout(function () {
       var top = D.y || 0, left = D.x || 0, bounds = L.latLngBounds([-top - D.h, left], [-top, left + D.w]), hi = devicePixelRatio > 1.4, px = hi ? 512 : 1024;
       var map = L.map(m, { crs: L.extend({}, L.CRS.Simple, { transformation: new L.Transformation(1, -left, -1, -top) }), minZoom: -2.5, maxZoom: 1.5, zoomSnap: .25, zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false, zoomAnimation: false, fadeAnimation: false });
@@ -271,6 +316,6 @@
     return f;
   }
 
-  document.querySelector('.tomap').href = MAP; document.querySelector('.theme-btn').onclick = function () { var r = document.documentElement, t = r.dataset.theme === 'dark' ? 'light' : 'dark'; r.dataset.theme = t; try { localStorage.setItem('verge-theme', t); } catch (e) {} };
-  addEventListener('hashchange', function () { start(); scrollTo(0, 0); }); setTimeout(start, 20);
+  document.querySelector('.theme-btn').onclick = function () { var r = document.documentElement, t = r.dataset.theme === 'dark' ? 'light' : 'dark'; r.dataset.theme = t; try { localStorage.setItem('verge-theme', t); } catch (e) {} };
+  addEventListener('hashchange', function () { start(); scrollTo(0, 0); }); build(); start();
 })();

@@ -40,3 +40,14 @@ a.row-clip::before { content: ""; width: 0; height: 0; margin-left: 2px; border:
 a.row-clip::after { content: ""; position: absolute; inset: -9px -10px; }
 a.row-clip:hover { background: var(--tint); } a.row-clip.playing, a.row-clip.playing:hover { background: var(--accent); }
 a.row-clip.playing::before { width: 7px; height: 7px; margin: 0; border: 0; background: var(--paper); }
+/* The start and finish fields. */
+#plan { margin: 0 0 1.6rem; }
+.ends { position: relative; display: grid; grid-template-columns: 1fr 44px 1fr; gap: 6px; align-items: center; margin: 0 0 .9rem; }
+.ends label { display: flex; align-items: center; min-width: 0; border: 1px solid var(--rule); border-radius: 4px; background: var(--tint); } .ends label:focus-within { border-color: var(--way); box-shadow: 0 0 0 1px var(--way); }
+.ends label span { flex: none; width: 5.3em; padding-left: .8rem; font-size: 13px; color: var(--muted); }
+.ends input { flex: 1; min-width: 0; height: 48px; padding: 0 .6rem 0 0; border: 0; background: none; color: var(--ink); font: 16px var(--body); outline: 0; } .ends input::placeholder { color: var(--muted); font-size: 14px; }
+.ends label:nth-of-type(2) { grid-column: 3; } .swap { grid-column: 2; grid-row: 1; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 4px; background: none; color: inherit; cursor: pointer; } .swap:hover { background: var(--tint); } .swap svg { transform: rotate(90deg); }
+.drop { position: absolute; z-index: 1050; margin: 0; padding: 0; list-style: none; max-height: min(420px, 60vh); overflow: auto; background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; box-shadow: 0 8px 24px rgba(40, 25, 5, .3); } .drop[hidden] { display: none; }
+.drop li { margin: 0; padding: .45rem .8rem; border-bottom: 1px solid var(--rule); line-height: 1.4; cursor: pointer; } .drop li:last-child { border-bottom: 0; } .drop li[aria-selected="true"], .drop li:hover { background: var(--tint); } .drop b { display: block; } .drop span, .drop .none { font-size: 12.5px; color: var(--muted); } .drop .none { cursor: default; }
+#plan .tabs { margin: 0; } .wary { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 40px; margin-top: .3rem; font-size: 13px; cursor: pointer; } .wary input { flex: none; width: 17px; height: 17px; accent-color: #1c55b8; }
+@media (max-width: 640px) { .ends { grid-template-columns: 1fr 44px; } .ends label, .ends label:nth-of-type(2) { grid-column: 1; } .swap { grid-column: 2; grid-row: 1 / span 2; } .swap svg { transform: none; } }
