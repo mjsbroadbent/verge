@@ -1,6 +1,6 @@
 /* Small maps on the setting pages (landmaps kit). */
 figure.lm { margin: 0; }
-figure.lm a { display: block; }
+figure.lm > a { display: block; }
 figure.lm img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 3px; }
 figure.lm-land { margin: 1rem 0 1.4rem; }
 .lm-pair { display: flex; align-items: flex-start; gap: 1.1rem; margin: .6rem 0 1.2rem; }
@@ -19,3 +19,32 @@ figure.lm-land { margin: 1rem 0 1.4rem; }
 html[data-theme="dark"] figure.lm img { filter: brightness(.86); }
 /* a narrow window with the sidebar still open: a smaller map, so the infobox stays readable */
 @media (min-width: 861px) and (max-width: 1120px) { .lm-pair figure.lm { flex-basis: 12rem; } }
+/* the flat triangles round a land's map: each stands on the side its neighbour lies, and leads to that land's page */
+figure.lm-land { display: grid; grid-template: "nw n ne" auto "w map e" auto "sw s se" auto / auto minmax(0, 1fr) auto; gap: .35rem .3rem; }
+figure.lm-land > a { grid-area: 2 / 2; }
+.lm-ways { display: contents; }
+.lm-ways .lm-to { display: flex; gap: .3rem 1.1rem; font: .95rem/1.2 var(--head); }
+.lm-ways .lm-to a { display: flex; align-items: center; gap: .4rem; color: var(--ink); text-decoration: none; border: 0; background: none; padding: .15rem 0; white-space: nowrap; }
+.lm-ways .lm-to a:hover, .lm-ways .lm-to a:focus-visible { color: var(--accent); }
+.lm-ways .lm-to a:hover span, .lm-ways .lm-to a:focus-visible span { text-decoration: underline; text-underline-offset: .2em; }
+.lm-ways b { font-weight: inherit; }
+.lm-ways .lm-to i { flex: none; display: block; width: 26px; height: 11px; background: var(--accent); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.lm-ways .lm-nw, .lm-ways .lm-n, .lm-ways .lm-ne { grid-row: 1; align-items: flex-end; }
+.lm-ways .lm-sw, .lm-ways .lm-s, .lm-ways .lm-se { grid-row: 3; align-items: flex-start; }
+.lm-ways .lm-nw, .lm-ways .lm-sw { grid-column: 1 / 4; justify-self: start; }
+.lm-ways .lm-n, .lm-ways .lm-s { grid-column: 1 / 4; justify-self: center; }
+.lm-ways .lm-ne, .lm-ways .lm-se { grid-column: 1 / 4; justify-self: end; }
+.lm-ways .lm-ne a, .lm-ways .lm-se a { flex-direction: row-reverse; }
+.lm-ways .lm-n a { flex-direction: column; gap: .15rem; }
+.lm-ways .lm-s a { flex-direction: column-reverse; gap: .15rem; }
+.lm-ways .lm-s i { transform: scaleY(-1); }
+.lm-ways .lm-nw i, .lm-ways .lm-ne i, .lm-ways .lm-sw i, .lm-ways .lm-se i { width: 15px; height: 15px; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.lm-ways .lm-ne i { transform: scaleX(-1); } .lm-ways .lm-sw i { transform: scaleY(-1); } .lm-ways .lm-se i { transform: scale(-1); }
+.lm-ways .lm-w, .lm-ways .lm-e { grid-row: 2; align-self: center; writing-mode: vertical-rl; }
+.lm-ways .lm-w { grid-column: 1; } .lm-ways .lm-e { grid-column: 3; }
+.lm-ways .lm-w a, .lm-ways .lm-e a { flex-direction: column; gap: .3rem; padding: 0 .1rem; }
+.lm-ways .lm-w a { flex-direction: column-reverse; }
+.lm-ways .lm-w span { transform: rotate(180deg); }
+.lm-ways .lm-w i, .lm-ways .lm-e i { width: 11px; height: 26px; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.lm-ways .lm-w i { transform: scaleX(-1); }
+@media (max-width: 700px) { .lm-ways .lm-to { font-size: .84rem; gap: .3rem .7rem; } .lm-ways .lm-to a { gap: .25rem; padding: .3rem 0; } .lm-ways b { display: none; } }
