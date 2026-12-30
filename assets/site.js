@@ -77,6 +77,8 @@
     "kibabar-the-noon-city#powers-and-figures": "kibabar-people.html",
     "kibabar-the-noon-city#city-hooks": "kibabar-at-the-table.html",
     "kibabar-the-noon-city#at-the-table": "kibabar-at-the-table.html",
+    "beyond-the-map#mengmhe-the-sleeping-water": "mengmhe-the-sleeping-water.html",
+    "beyond-the-map#saladiba-the-walking-isle": "saladiba-the-walking-isle.html",
     "the-red-desert#the-qnol": "flora-and-fauna-of-the-red-desert.html#the-qnol",
     "the-red-desert#the-ghuls": "flora-and-fauna-of-the-red-desert.html#the-ghuls",
     "faiths-of-the-world#cold-ashes": "flora-and-fauna-of-the-hungering-white.html#cold-ashes",
