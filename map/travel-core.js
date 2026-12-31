@@ -23,7 +23,7 @@
   var SLED = 45;                                 // on a sled road or the ice sledges
   var IN_VERGE = { off: .6, road: .75, water: .7 };
   // Days spent getting into a boat and out of one.
-  var PORT = .5, FISHER = 1.5, WILD = 4, WILD_FELT = 12, ASHORE = .25, BEACH = .5, BEACH_FELT = 6, HAIL = 1.5, BARGE = .25;
+  var PORT = .5, MART = 1, FISHER = 1.5, WILD = 4, WILD_FELT = 12, ASHORE = .25, BEACH = .5, BEACH_FELT = 6, HAIL = 1.5, BARGE = .25;
   var WARY = 4, GUARDED = 2;                     // how much longer a way round may be before a verge is worth it, and before a road through one is
   var SHUT = 8, SHUT_QUICK = 2;                  // the same for a road or a country closed to travellers, going safely and going quickly
   var HASTE = .15, RESTED = 7 / 6;               // someone in a hurry: how much of PATHLESS is left, and every seventh day on the road counted as the rest it is
@@ -33,8 +33,8 @@
   var OFFSHORE = 1.6;                            // a galley far from a beach has nowhere to spend the night
 
   var ROADS = { road: 1, byroad: 1, track: 1, path: 1, villagepath: 1 }, LANES = { sea: 1, risk: 1, barge: 1 };
-  var SETTLED = { capital: 1, city: 1, town: 1, fort: 1, hub: 1, recourse: 1, camp: 1, village: 1 };
-  var SPOTS = { capital: 1, city: 1, town: 1, fort: 1, hub: 1, recourse: 1, camp: 1, village: 1, site: 1, feature: 1, vergeplace: 1 };
+  var SETTLED = { capital: 1, city: 1, town: 1, fort: 1, hub: 1, recourse: 1, camp: 1, market: 1, village: 1 };
+  var SPOTS = { capital: 1, city: 1, town: 1, market: 1, fort: 1, hub: 1, recourse: 1, camp: 1, village: 1, site: 1, feature: 1, vergeplace: 1 };
 
   function unpack(s, n) {
     var b = typeof atob === 'function' ? atob(s) : Buffer.from(s, 'base64').toString('binary'), out = new Uint8Array(n), i = 0, o = 0, v, len, sh, c;
@@ -177,7 +177,7 @@
     })();
     // Every marked place: its own ground, the roads that touch it, and its harbour or landing.
     var spot = {};
-    P.forEach(function (p, i) { if (SPOTS[p.k]) spot[i] = settle(p.x, p.y, 'place', i, SETTLED[p.k] ? (p.k === 'village' || p.k === 'camp' ? 'fisher' : 'port') : 'wild', p.k === 'capital' ? 17 : p.k === 'city' ? 8 : 5); });
+    P.forEach(function (p, i) { if (SPOTS[p.k]) spot[i] = settle(p.x, p.y, 'place', i, SETTLED[p.k] ? (p.k === 'village' || p.k === 'camp' ? 'fisher' : p.k === 'market' ? 'mart' : 'port') : 'wild', p.k === 'capital' ? 17 : p.k === 'city' ? 8 : 5); });
     function settle(x, y, t, i, port, reachOut) {
       var n = node(x, y, t, i), c = cellAt(x, y), seen = {}, dry = c >= 0 && !wet[ground[c]] ? c : shoreCell(x, y, 5, 0), got = 0;
       near(x, y, 4, function (m) { return nt[m] === 'road'; }).forEach(function (q) { if (!seen[line[q[1]]]) { seen[line[q[1]]] = 1; both(n, q[1], q[0], 'join'); } });
@@ -217,6 +217,7 @@
       if (c === 'step') return 0;
       if (c === 'lake') return A.S ? l * KM / BOAT.lake : Infinity;
       if (c === 'port') return A.S ? PORT : Infinity;
+      if (c === 'mart') return A.S ? MART : Infinity;
       if (c === 'fisher') return A.S ? FISHER : Infinity;
       if (c === 'quay') return A.S ? BARGE : Infinity;
       if (c === 'hail') return A.S ? HAIL : Infinity;
@@ -437,7 +438,7 @@
     }
 
     // ---------- the journey in words: steps, places passed, countries, dangers ----------
-    var RANK = { capital: 0, city: 1, hub: 2, town: 3, fort: 4, recourse: 5, camp: 6, village: 7, site: 8, feature: 9, vergeplace: 9 };
+    var RANK = { capital: 0, city: 1, hub: 2, town: 3, fort: 4, recourse: 5, camp: 6, market: 5.5, village: 7, site: 8, feature: 9, vergeplace: 9 };
     var byName = {}; P.forEach(function (p, i) { if (p.k === 'verge' || p.k === 'vergeplace') byName[p.n.toLowerCase()] = i; });
     function placeNear(x, y, r, all, not) {
       var best = -1, bs = 1e9; P.forEach(function (p, i) { if (!(all ? SPOTS : SETTLED)[p.k] || (not && not.indexOf(i) >= 0)) return; var d = Math.hypot(p.x - x, p.y - y); if (d <= r && d + RANK[p.k] * .5 < bs) { bs = d + RANK[p.k] * .5; best = i; } }); return best;
@@ -500,7 +501,8 @@
       if (deep && tr[tr.length - 1][3] - tr[deep][3] >= 1) deeps.push({ d0: tr[deep][3], d1: tr[tr.length - 1][3], km: tr[tr.length - 1][2] - tr[deep][2] });
       order = order.filter(function (o) { return o.i !== a && o.i !== b; }).sort(function (p, q) { return p.day - q.day; });
       steps.forEach(function (s, n) {
-        s.places = order.filter(function (o) { return o.step === s && SETTLED[P[o.i].k] && P[o.i].k !== 'village'; });
+        s.places = order.filter(function (o) { return o.step === s && SETTLED[P[o.i].k] && P[o.i].k !== 'village' && P[o.i].k !== 'market'; });
+        s.markets = order.filter(function (o) { return o.step === s && P[o.i].k === 'market'; });
         s.villages = order.filter(function (o) { return o.step === s && P[o.i].k === 'village'; });
         s.sights = order.filter(function (o) { return o.step === s && !SETTLED[P[o.i].k]; });
         var e = tr[Math.min(s.b, tr.length - 1)], f = tr[Math.max(0, s.a)]; if (!e || !f) return;
@@ -510,7 +512,7 @@
         if (n && s.port == null && steps[n - 1].to >= 0) s.from = steps[n - 1].to;
         if (s.t === 'boat') { var best = 14; P.forEach(function (p, i) { if (p.k !== 'water' && p.k !== 'lake') return; for (var k = Math.max(0, s.a); k <= s.b; k += 3) { var d = Math.hypot(tr[k][0] - p.x, tr[k][1] - p.y); if (d < best) { best = d; s.river = i; } } }); }
       });
-      return { steps: steps, places: order.filter(function (o) { return SETTLED[P[o.i].k] && P[o.i].k !== 'village'; }), villages: order.filter(function (o) { return P[o.i].k === 'village'; }), sights: order.filter(function (o) { return !SETTLED[P[o.i].k]; }),
+      return { steps: steps, places: order.filter(function (o) { return SETTLED[P[o.i].k] && P[o.i].k !== 'village' && P[o.i].k !== 'market'; }), markets: order.filter(function (o) { return P[o.i].k === 'market'; }), villages: order.filter(function (o) { return P[o.i].k === 'village'; }), sights: order.filter(function (o) { return !SETTLED[P[o.i].k]; }),
         lands: lands.filter(function (e) { return e.km >= 12; }), verges: verges.filter(function (e) { return e.km >= 6; }), risks: steps.reduce(function (r, s) { return r.concat(s.ways.filter(function (w) { return w.risk && w.km > 15; }).map(function (w) { return { i: w.i, km: w.km, d0: s.d0, d1: s.d1 }; })); }, []),
         heights: heights.filter(function (e) { return e.km >= (e.off ? 15 : 45); }), rough: rough.filter(function (e) { return e.km >= 25; }), seas: seas.filter(function (e) { return e.km >= 12; }), gaps: gaps, open: deeps, ground: ground0,
         shut: lands.filter(function (e) { return shutLand[nations.indexOf(e.i)] && e.foot >= 6; }), shutWays: steps.filter(function (s) { return s.t === 'road' && s.way >= 0 && D.routes.some(function (r, n) { return r.i === s.way && shutWay[n]; }); }) };

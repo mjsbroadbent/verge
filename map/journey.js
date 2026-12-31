@@ -36,7 +36,7 @@
   function find(name) { var r = -1; P.forEach(function (p, i) { if (p.n === name && r < 0) r = i; }); return r; }
 
   // ---------- the fields: a start and a finish, with names offered as you type ----------
-  var TAKES = /^(capital|city|town|fort|hub|recourse|camp|village|site|feature|vergeplace)$/, SK = window.VMAP_SEEK(P), title = document.getElementById('title'), plan = document.getElementById('plan');
+  var TAKES = /^(capital|city|town|fort|hub|recourse|camp|market|village|site|feature|vergeplace)$/, SK = window.VMAP_SEEK(P), title = document.getElementById('title'), plan = document.getElementById('plan');
   var ends = [null, null], by = 'foot', water = 'ship', pace = 'safe', food = 'tavern', box = [], drop, ways, told_, found = [], cur = 0, turn = 0;
   var GREAT = P.map(function (p, i) { return [0, i]; }).filter(function (r) { return P[r[1]].k === 'capital' || P[r[1]].k === 'city'; }).sort(function (a, b) { return (P[a[1]].k === 'city') - (P[b[1]].k === 'city') || (P[a[1]].t < P[b[1]].t ? -1 : 1); });
   function code(e) { return e == null ? '' : typeof e === 'number' ? P[e].s : '@' + Math.round(e[0]) + ',' + Math.round(e[1]); }
@@ -158,7 +158,7 @@
       s.places.forEach(function (o) { if (o.i !== s.to && o.i !== s.from) stop(o.i, o.day); });
       stop(s.to, Math.max(s.d0, s.d1 - .02));
       if (dl.children.length) sec.appendChild(dl);
-      if (s.villages.length) { p = el('p', 'small', s.villages.length === 1 ? 'Village on the way: ' : 'Villages on the way: '); s.villages.forEach(function (o, k) { add(p, k ? ', ' : '', link(o.i, P[o.i].t), ' (day ' + S.day(o.day) + ')'); }); sec.appendChild(add(p, '.')); }
+      [[s.markets, 'Market town'], [s.villages, 'Village']].forEach(function (r) { if (!r[0].length) return; p = el('p', 'small', r[1] + (r[0].length === 1 ? '' : 's') + ' on the way: '); r[0].forEach(function (o, k) { add(p, k ? ', ' : '', link(o.i, P[o.i].t), ' (day ' + S.day(o.day) + ')'); }); sec.appendChild(add(p, '.')); });
       if (s.sights.length) { p = el('p', 'small', 'Near the way: '); s.sights.forEach(function (o, k) { add(p, k ? ', ' : '', link(o.i, S.named(o.i)), ' (day ' + S.day(o.day) + ')'); }); sec.appendChild(add(p, '.')); }
       page.appendChild(sec);
     });
@@ -289,7 +289,7 @@
   function tolls(j, d, met, ia, ib) {
     var list = [], sum = 0, seen = {}, been = {}, passed = {}, when = {};
     [ia, ib].forEach(function (i) { if (i >= 0) passed[P[i].n] = 'land'; });
-    d.steps.forEach(function (s) { s.places.concat(s.villages).forEach(function (o) { var n = P[o.i].n; if (!passed[n]) passed[n] = s.t === 'sea' || s.t === 'boat' ? 'pass' : 'land'; if (when[n] == null) when[n] = o.day; }); [s.from, s.to].forEach(function (i) { if (i != null && i >= 0) { passed[P[i].n] = 'land'; if (when[P[i].n] == null) when[P[i].n] = i === s.from ? s.d0 : s.d1; } }); });
+    d.steps.forEach(function (s) { s.places.concat(s.markets, s.villages).forEach(function (o) { var n = P[o.i].n; if (!passed[n]) passed[n] = s.t === 'sea' || s.t === 'boat' ? 'pass' : 'land'; if (when[n] == null) when[n] = o.day; }); [s.from, s.to].forEach(function (i) { if (i != null && i >= 0) { passed[P[i].n] = 'land'; if (when[P[i].n] == null) when[P[i].n] = i === s.from ? s.d0 : s.d1; } }); });
     function put(t, at, m, days, landed, day, spot) {
       if (!m.some(function (x) { return applies(t, x); })) return; if (t.when === 'land' && !landed) return;
       var key = t.what + '|' + t.cost, own = key + '|' + (spot || ''); if (seen[own] || (spot && seen[key + '|'])) return; seen[own] = 1;
@@ -329,7 +329,7 @@
     if (ia >= 0) last = kitchen(ia, T.nationAt(P[ia].x, P[ia].y));
     for (var n = 0; n < Math.max(1, Math.ceil(j.days - .3)); n++) {
       var s = d.steps.filter(function (q) { return q.d0 <= n + .8 && q.d1 > n + .8; })[0] || d.steps[d.steps.length - 1], m = mode(s), at = met.filter(function (q) { return q.d0 <= n + .8 && q.d1 >= n + .8; })[0], NF = at ? nationFacts(at.i) : {}, N = NF.living || L, RF = s.way >= 0 && F.routes && F.routes[P[s.way].n] || {}, R = RF.living || N;
-      var house = s.places.filter(function (o) { return Math.abs(o.day - n - .8) < .7 && (F.places && F.places[P[o.i].n] ? F.places[P[o.i].n].inn : P[o.i].k !== 'camp'); })[0], deck = m === 'ship' || m === 'barge', open = m === 'galley' && d.open.some(function (o) { return o.d0 <= n + .8 && o.d1 >= n + .8; }), inn = !deck && !open && (m === 'galley' || !!house);
+      var house = s.places.concat(s.markets).filter(function (o) { return Math.abs(o.day - n - .8) < .7 && (F.places && F.places[P[o.i].n] ? F.places[P[o.i].n].inn : P[o.i].k !== 'camp'); })[0], deck = m === 'ship' || m === 'barge', open = m === 'galley' && d.open.some(function (o) { return o.d0 <= n + .8 && o.d1 >= n + .8; }), inn = !deck && !open && (m === 'galley' || !!house);
       last = kitchen(inn && house ? house.i : -1, at ? at.i : -1) || last || 'oremi'; if (!M[last]) last = Object.keys(M)[0]; cook(last, n);
       var K = M[last] || {}, times = (at && !deck ? NF.food_times || 1 : 1) * (RF.food_times || 1), f = food; if (!inn || NF.rations_only) f = 'rations'; if (f === 'fine' && !K.fine) f = 'tavern'; if (f === 'tavern' && !K.tavern) f = 'rations';
       eaten[f][0]++; eaten[f][1] += (f === 'rations' ? (K.rations ? K.rations.cost : 3) : 2 * K[f].cost) * times;

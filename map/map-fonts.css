@@ -4,17 +4,19 @@
 @font-face{font-family:'Alegreya Sans';font-weight:normal;font-style:normal;src:url(alegreya-sans.woff2);font-display:swap}
 .z0{fill:#b9b0a0;stroke:#2b1d0e;stroke-width:0.89;stroke-linejoin:round}
 .z1{paint-order:stroke;stroke-linejoin:round;font-size:5.6px;fill:#2b1d0e;stroke:#fbf2da;stroke-width:1.4px;font-style:italic;font-family:'Alegreya Sans',serif;font-weight:normal}
-.z2{fill:#fbf2da;stroke:#2b1d0e;stroke-width:1.25;stroke-linejoin:round}
+.z2{fill:#fbf2da;stroke:#2b1d0e;stroke-width:1.45;stroke-linejoin:round}
 .z3{paint-order:stroke;stroke-linejoin:round;font-size:7.6px;fill:#2b1d0e;stroke:#fbf2da;stroke-width:1.8px;font-style:italic;font-family:'Alegreya Sans',serif;font-weight:bold}
 .z4{fill:#f4d983;stroke:#2b1d0e;stroke-width:1.02;stroke-linejoin:round}
 .z5{paint-order:stroke;stroke-linejoin:round;font-size:7.6px;fill:#2b1d0e;stroke:#fae8a4;stroke-width:1.8px;font-style:italic;font-family:'Alegreya Sans',serif;font-weight:bold}
-.z6{fill:#e2c48c;stroke:#2b1d0e;stroke-width:0.89;stroke-linejoin:round}
-.z7{paint-order:stroke;stroke-linejoin:round;font-size:6.4px;fill:#2b1d0e;stroke:#fbf2da;stroke-width:1.4px;font-style:italic;font-family:'Alegreya Sans',serif;font-weight:normal}
-.z8{fill:#8a3420;stroke:#2b1d0e;stroke-width:0.81;stroke-linejoin:round}
-.z9{paint-order:stroke;stroke-linejoin:round;font-size:5.6px;fill:#5a2a17;stroke:#fbf2da;stroke-width:1.4px;font-style:italic;font-family:'Alegreya Sans',serif;font-weight:normal}
-.z10{paint-order:stroke;stroke-linejoin:round;font-size:5.6px;fill:#2b1d0e;stroke:#fae8a4;stroke-width:1.4px;font-style:italic;font-family:'Alegreya Sans',serif;font-weight:normal}
-.z11{fill:#fbf2da;stroke:none}
-.z12{fill:#2b1d0e;stroke:#2b1d0e;stroke-width:0.41;stroke-linejoin:round}
-.z13{paint-order:stroke;stroke-linejoin:round;font-size:5.6px;fill:#3b2c1a;stroke:#fbf2da;stroke-width:1.4px;font-style:italic;font-family:'Alegreya Sans',serif;font-weight:normal}
-.z14{fill:#f4d983;stroke:#2b1d0e;stroke-width:0.41;stroke-linejoin:round}
-.z15{paint-order:stroke;stroke-linejoin:round;font-size:5.6px;fill:#3b2c1a;stroke:#fae8a4;stroke-width:1.4px;font-style:italic;font-family:'Alegreya Sans',serif;font-weight:normal}
+.z6{fill:#fbf2da;stroke:#2b1d0e;stroke-width:0.82;stroke-linejoin:round}
+.z7{paint-order:stroke;stroke-linejoin:round;font-size:5.6px;fill:#3b2c1a;stroke:#fbf2da;stroke-width:1.4px;font-style:italic;font-family:'Alegreya Sans',serif;font-weight:bold}
+.z8{fill:#e2c48c;stroke:#2b1d0e;stroke-width:0.89;stroke-linejoin:round}
+.z9{paint-order:stroke;stroke-linejoin:round;font-size:6.4px;fill:#2b1d0e;stroke:#fbf2da;stroke-width:1.4px;font-style:italic;font-family:'Alegreya Sans',serif;font-weight:normal}
+.z10{fill:#8a3420;stroke:#2b1d0e;stroke-width:0.81;stroke-linejoin:round}
+.z11{paint-order:stroke;stroke-linejoin:round;font-size:5.6px;fill:#5a2a17;stroke:#fbf2da;stroke-width:1.4px;font-style:italic;font-family:'Alegreya Sans',serif;font-weight:normal}
+.z12{paint-order:stroke;stroke-linejoin:round;font-size:5.6px;fill:#2b1d0e;stroke:#fae8a4;stroke-width:1.4px;font-style:italic;font-family:'Alegreya Sans',serif;font-weight:normal}
+.z13{fill:#fbf2da;stroke:none}
+.z14{fill:#2b1d0e;stroke:#2b1d0e;stroke-width:0.41;stroke-linejoin:round}
+.z15{paint-order:stroke;stroke-linejoin:round;font-size:5.6px;fill:#3b2c1a;stroke:#fbf2da;stroke-width:1.4px;font-style:italic;font-family:'Alegreya Sans',serif;font-weight:normal}
+.z16{fill:#f4d983;stroke:#2b1d0e;stroke-width:0.41;stroke-linejoin:round}
+.z17{paint-order:stroke;stroke-linejoin:round;font-size:5.6px;fill:#3b2c1a;stroke:#fae8a4;stroke-width:1.4px;font-style:italic;font-family:'Alegreya Sans',serif;font-weight:normal}

@@ -4,7 +4,7 @@
   'use strict';
   var D = window.VMAP, P = D.places, UI, el, T = null, panel = document.getElementById('trip'), open = false, busy = 0;
   var ends = [null, null], text = ['', ''], active = -1, by = 'foot', water = 'ship', pace = 'safe', food = '', now = null, told = null, layer = null, box = [], drop, cur = 0, found = [], ground = 0;
-  var TAKES = /^(capital|city|town|fort|hub|recourse|camp|village|site|feature|vergeplace)$/;
+  var TAKES = /^(capital|city|town|fort|hub|recourse|camp|market|village|site|feature|vergeplace)$/;
   var WAYS = [['foot', 'On foot'], ['horse', 'On horseback'], ['wagon', 'By wagon']], SEAS = [['ship', 'Any ship'], ['galley', 'Galleys only'], ['none', 'No boats']], PACES = [['safe', 'Safe'], ['quick', 'Quick']];
   var ICON = { road: 'M7 21 10 3M17 21 14 3M12 6v2M12 11v2M12 16v2', wild: 'M3 18l5-8 4 6 3-4 6 6', sea: 'M4 15h16l-3 5H7zM12 15V3l6 9h-6', boat: 'M3 13h18l-3 5H6zM3 21c2-1.4 4-1.4 6 0s4 1.4 6 0 4-1.4 6 0', end: 'M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12zM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5', warn: 'M12 4 2.5 20h19zM12 10v5M12 17.5v.5' };
   function icon(k) { return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" d="' + ICON[k] + '"/></svg>'; }
@@ -134,9 +134,10 @@
       var h = el('button', 'step', S.step(s, now.options, n === last ? UIlow(name(ends[1])) : '')); h.type = 'button'; h.onclick = function () { frame(s.a, s.b); }; bx.appendChild(h);
       var ln = S.lanes(s); bx.appendChild(el('p', 'len', S.days(s.d0, s.d1) + '. ' + S.length(s.km) + ', ' + S.span(s.d1 - s.d0) + (ln ? ', by ' + ln : '') + (s.wait >= .4 && s.t === 'sea' ? ', counting the wait for a ship' : '') + '.' + (S.stream(s) ? ' ' + S.stream(s) : '')));
       var pl = s.places.filter(function (o) { return o.i !== s.to && o.i !== s.from; });
-      if (pl.length || s.villages.length) {
+      if (pl.length || s.markets.length || s.villages.length) {
         var q, ul = el('ul', 'pass'); pl.forEach(function (o) { q = el('li'); q.appendChild(el('span', '', 'Day ' + S.day(o.day))); q.appendChild(link(o.i)); q.appendChild(el('i', '', D.kinds[P[o.i].k].toLowerCase())); ul.appendChild(q); });
-        if (s.villages.length) { q = el('li', 'v'); q.appendChild(el('span')); q.appendChild(el('i', '', (pl.length ? 'and ' : '') + (s.villages.length === 1 ? 'the village of ' + P[s.villages[0].i].t : s.villages.length + ' villages'))); ul.appendChild(q); }
+        var few = [[s.markets, 'market town'], [s.villages, 'village']].filter(function (r) { return r[0].length; }).map(function (r) { return r[0].length === 1 ? 'the ' + r[1] + ' of ' + P[r[0][0].i].t : r[0].length + ' ' + r[1] + 's'; });
+        if (few.length) { q = el('li', 'v'); q.appendChild(el('span')); q.appendChild(el('i', '', (pl.length ? 'and ' : '') + few.join(' and '))); ul.appendChild(q); }
         bx.appendChild(ul);
       }
       dangers(s).forEach(function (r) { bx.appendChild(r); });
