@@ -81,6 +81,7 @@
     "beyond-the-map#saladiba-the-walking-isle": "saladiba-the-walking-isle.html",
     "the-wildering#the-childrens-river": "the-gilding.html#the-childrens-river",
     "organizations-of-the-towerlands#the-glass-ford": "organizations-of-the-towerlands.html#the-glass-ford-and-the-border",
+    "tongues-of-the-world#khyung-the-baju-of-tanrong": "tongues-of-the-world.html#khyung-the-tsenke-of-tanrong",
     "the-red-desert#the-qnol": "flora-and-fauna-of-the-red-desert.html#the-qnol",
     "the-red-desert#the-ghuls": "flora-and-fauna-of-the-red-desert.html#the-ghuls",
     "faiths-of-the-world#cold-ashes": "flora-and-fauna-of-the-hungering-white.html#cold-ashes",
