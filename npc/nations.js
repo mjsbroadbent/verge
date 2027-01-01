@@ -139,7 +139,7 @@ namgul | namgul:92 elatu:5 exile:3 | elatu:6 namgul:4 | namgul:1 | grain flax fi
 star children | starchild:1 | starchild:1 | starchild:1 | goat fish | House-uncle//House-mother, Speaker for the mothers | Cliff archer, Cliff archer | st=tribe; hallsex=f
 thuvan | nashwa:90 freeorc:4 yavanan:4 desert:2 | nashwa:1 | nashwa:7 freeorc:3 | date fish goat | Village elder, Suk's steward | Suk's spearman, Roost guard
 perches | nashwa:45 yavanan:15 freeorc:10 sayis:12 riatherni:10 oremi:8 | nashwa:1 | nashwa:5 freeorc:5 | dragon | Rope-boss, Rope-Mother's hand | Camp guard, Camp guard
-tanrong | tanrong:1 | tanrong:1 | tanrong:1 | goat yak | Elder's hand, Elder's hand | Stair guard, Stair guard
+tanrong | tanrong:88 baju:9 nashwa:2 oremi:1 | tanrong:1 | tanrong:9 baju:1 | timber clay rope | Elder's hand, Elder's hand | Stair guard, Stair guard | robe=tanrong; no=slaver lender whore noble judge winem fishm spice cloth gambler
 `);
 D('the-red-desert', `
 awwadiya | oremi:60 coast:26 freeorc:5 yavanan:7 odwarf:2 | coast:8 oremi:2 | coast:7 freeorc:3 | fish olive date | Village elder, Suk's steward | Suk's spearman, Siphon marine | b=6; bound=oremi:3 izen:3 svir:3
@@ -195,7 +195,7 @@ savari | savari:97 sartava:3 | savari:1 | savari:1 | horse sheep cattle | Wagon-
 sartava | sartava:90 yavanan:4 savari:3 tengrut:2 vamani:1 | sartava:1 | sartava:5 savari:4 tengrut:1 | orchard grain silk camel | Ditch-warden, Clerk of the caravan leaders | Wall guard, Hired rider | b=9; bound=savari:5 baju:1 nashwa:1 svir:1 sartava:1
 tengrut | tengrut:97 yavanan:3 | tengrut:1 | tengrut:1 | rice silk lacquer paper | Head of ten households, Examined clerk | Spearman of the ranks, Crossbowman | b=5; bound=tengrut:9 yavanan:1; bname=Convict
 garpa | garpa:96 tsenra:4 | garpa:1 | garpa:1 | yak goat grain horse | Eldest husband//Tower-mother, Husband at the queen’s table//Tower-mother | Tower guard, Ridge watchman//Ridge watchwoman | st=tribe; hallsex=f
-tsenra | tsenra:1 | tsenra:1 | tsenra:1 | grain yak hail sheep | Village elder, King's steward | Castle guard, Crag slinger
+tsenra | tsenra:1 | tsenra:1 | tsenra:1 | grain yak hail sheep | Village elder, King's steward | Castle guard, Crag archer | no=scribe clerk bookb judge
 `);
 })();
 /* Places whose own pages say who lives there: these replace what the country says. */

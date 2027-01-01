@@ -45,8 +45,8 @@ function kindName(p) { var e = p.e || [], n = country(p), first = e[0] || n.eco.
 var AT = { village: 'v', camp: 'k', town: 't', city: 'c', fort: 'f', hub: 'h', holy: 'o', site: 'v' };
 var TRIBE = /^(weaver|bone|basket|drum|net|boat|tanner|bow|smith|potter|barterer|healer|midwife|guard|scout|archer|headman|priest|seer|child|wife|hermit|veteran|widow|guide|hunterr|drunk)$/;
 function choose(r, cat, p, n, e, used) {
-  var at = AT[p.k]; function ok(x) { return x.c === cat && (x.at.indexOf(at) >= 0 || p.k === 'site' && /[ho]/.test(x.at) && cat === 'land') && (!x.eco || x.eco.some(function (t) { return e[t]; })) && (n.st !== 'tribe' || cat === 'land' || TRIBE.test(x.id)); }
-  var a = R.filter(ok); if (!a.length) a = R.filter(function (x) { return x.c === cat && (!x.eco || x.eco.some(function (t) { return e[t]; })) && (n.st !== 'tribe' || cat === 'land' || TRIBE.test(x.id)); });
+  var at = AT[p.k]; var no = (n.no || '').split(' '); function ok(x) { return x.c === cat && no.indexOf(x.id) < 0 && (x.at.indexOf(at) >= 0 || p.k === 'site' && /[ho]/.test(x.at) && cat === 'land') && (!x.eco || x.eco.some(function (t) { return e[t]; })) && (n.st !== 'tribe' || cat === 'land' || TRIBE.test(x.id)); }
+  var a = R.filter(ok); if (!a.length) a = R.filter(function (x) { return x.c === cat && no.indexOf(x.id) < 0 && (!x.eco || x.eco.some(function (t) { return e[t]; })) && (n.st !== 'tribe' || cat === 'land' || TRIBE.test(x.id)); });
   if (!a.length) return null;
   return weigh(r, a, function (x) { var m = !x.eco ? (cat === 'land' ? .25 : 1) : Math.max.apply(null, x.eco.map(function (t) { return e[t] || 0; })); return x.p * m / (1 + (used[x.id] || 0) * (cat === 'land' || x.id === 'guard' || x.id === 'child' ? .8 : 12)); });
 }
@@ -104,18 +104,24 @@ function person(r, o) {
   var f = r() < wf, a = age(r, c, role), rank = bound ? 0 : role.r, me = { rank: rank }, x = {}; if (id === 'legionorc') a = Math.min(a, 45);
   x.f = f; x.people = sexed(c.n, f); x.id = id; x.page = c.page + '.html' + (c.hash ? '#' + c.hash : ''); x.age = a; x.cat = role.c; x.name = named(r, id, me, f, o.used); x.short = me.short; x.sn = me.sn; x.rid = role.id; x.rank = rank; x.tribe = n.st === 'tribe';
   // trade
-  var title = sexed(role.n, f), lords = (n.lord || '').split(',').map(function (s) { return s.trim(); }), g = (n.gname || '').split(',').map(function (s) { return s.trim(); }), priests = split(c.priest || 'Priest');
+  var title = sexed(role.n, f), lords = (n.lord || '').split(',').map(function (s) { return s.trim(); }), g = (n.gname || '').split(',').map(function (s) { return s.trim(); }), priests = split(n.robe && role.c !== 'road' ? P[n.robe].priest : c.priest || 'Priest');
   title = title.replace(/\{g\}(, an archer)?/, function (all, arch) { var w = sexed(o.hired || (r() < .68 ? g[0] : g[1]), f); if (!arch) return w; return /archer|slinger|crossbow/i.test(w) ? w : /^Sika/.test(w) ? 'Hill archer' : / (spearman|axeman|lancer|shield|javelin-(man|woman)|blade|swordsman)$/.test(w) ? w.replace(/[^ ]+$/, 'archer') : w + all.replace('{g}', ''); }).replace('{v}', sexed(lords[0], f)).replace('{o}', sexed(lords[1], f)).replace('{p}', function () { var t = pick(r, priests); return f ? t.replace(/^Priest\b/, 'Priestess').replace(/\bpriest\b/, 'priestess') : t; });
   if (role.id === 'officer' && o.at === 'fort') title = r() < .5 ? 'Captain of the fort' : 'Captain of a company';
   if (bound) { var b = sexed(n.bname || 'Slave', f); title = b + ', ' + title.charAt(0).toLowerCase() + title.slice(1); }
   else if (!kid && role.c !== 'guard' && role.c !== 'faith' && a > (c.old ? c.old[1] * .85 : 66)) title = title + (r() < .5 ? ', mostly retired' : ', long past the best of it');
   x.role = title; x.bound = !!bound;
   // looks
+  if (n.robe && !/^(sea|road)$/.test(role.c)) { var R = P[n.robe]; c = Object.assign({}, c, { hair: R.hair, beard: '', w0: R.w0, w1: R.w1, w2: R.w2, wguard: R.wguard, wpass: R.wpass, kit: R.kit }); }
+  // Those who have passed an examination wear white in Tengrut; those who pray wear black in Tanrong. A Savari girl has no gold until she marries.
+  var passed = c.wpass && !bound && !kid && (id === 'tengrut' ? role.c === 'hall' && role.id !== 'herald' || role.id === 'scholar' : role.c === 'faith' || role.id === 'scholar' || role.id === 'scribe'), bare = c.barehair && f && (role.c === 'guard' || a < 21);
+  if (bare && !kid) c = Object.assign({}, c, { hair: c.barehair });
+  if (c.hair.indexOf('{knot}') >= 0) c = Object.assign({}, c, { hair: bound ? '{c} hair cropped short as a punishment' : c.hair.replace('{knot}', role.id === 'judge' ? 'on the crown of the head' : passed ? 'on the right side' : 'on the left side') });
   var build = pick(r, split(rank > 1 && c.tallrich ? c.tallrich : c.build)), skin = pick(r, split(c.skin)), eyes = pick(r, split(c.eyes)), hair = !bound && rank > 1 && c.richhair ? sexed(c.richhair, f).replace('{c}', pick(r, split(c.hc))) : hairOf(r, c, f, a, kid), beard = !f && !kid && a > 21 && !(rank > 1 && c.richhair) ? pick(r, split(c.beard)) : '';
   if (!f && a > 60 && c.oldbeard && r() < .7) beard = c.oldbeard; if (kid) build = /^A dwarf/.test(build) ? 'A dwarf child, square and solid' : /(feet tall|head shorter|Hip-high|Under four|waist-high)/.test(build) ? 'Very small, even for one of {his} people' : pick(r, ['Small and quick', 'Thin and long-legged', 'Sturdy', 'All elbows and knees', 'Tall for {his} age', 'Small for {his} age']);
   var mark = c.cmark && !kid && r() < .3 ? pick(r, split(c.cmark)) : pick(r, kid ? W.kidmarks : W.marks); if (/no hair|shaved|tagelmust/.test(hair) && /eyebrow/.test(mark)) mark = 'a crooked little finger'; if (c.skin.indexOf('fur') >= 0 && /freckles|sunburned|birthmark|tattoo/.test(mark)) mark = 'a torn ear'; if (/tagelmust/.test(hair) && /tooth|teeth|chin|jaw|nose|lips|mouth|dimple|cheek|face/.test(mark)) mark = 'big scarred knuckles'; if (/^(jamar|sallutu|hollowborn|jangota|jangwarm|nightbaju|meng)$/.test(id) && /sunburned|freckles|tattoo/.test(mark)) mark = 'a stiff neck that turns the whole body';
   var look = [build + '. ' + up([skin, eyes].concat(hair ? [hair] : [], beard ? [beard] : []).join(', ').replace(/, ([^,]*)$/, ' and $1'))];
-  if (role.c === 'guard' && c.wguard && sexed(c.wguard, f)) { c = Object.assign({}, c, { w0: c.wguard, w1: c.wguard, w2: c.wguard }); }
+  if ((role.c === 'guard' || bare) && c.wguard && sexed(c.wguard, f)) { c = Object.assign({}, c, { w0: c.wguard, w1: c.wguard, w2: c.wguard }); }
+  if (passed) c = Object.assign({}, c, { w0: c.wpass, w1: c.wpass, w2: c.wpass }); if (c.wturn && /Hail-turner/.test(title)) c = Object.assign({}, c, { w0: c.wturn, w1: c.wturn, w2: c.wturn });
   var wear = rank === 0 && (bound || role.c === 'poor' || r() < .5) ? c.w0 : rank > 1 ? c.w2 : c.w1; x.wear = up(pro(pick(r, split(sexed2(wear, f))), f)) + '.'; if (bound && !/baltan/.test(id)) x.wear = pick(r, ['A plain issued tunic, mended at the shoulder.', 'Undyed cloth and a rope belt.', 'A master\u2019s cast-offs, taken in.', x.wear]);
   if (role.id === 'recruit' || role.c === 'guard' && o.issue) x.wear = x.wear;
   x.look = pro(look[0], f) + '. ' + up(pro(mark, f)) + '.';

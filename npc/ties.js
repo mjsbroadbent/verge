@@ -11,8 +11,8 @@ function kin(a, b) { return a.id === b.id && !a.made && a.bound === b.bound && (
 function near(a, b, n) { return Math.abs(a.age - b.age) <= n * (a.long && b.long ? 3 : 1); }
 function elder(a, b, lo, hi) { var d = a.age - b.age; return d >= lo && d <= hi * (a.long ? 3 : 1); }
 function parent(a, b) { return kin(a, b) && elder(a, b, 18, a.f ? 40 : 48) && !/^(whore|acolyte)$/.test(a.role) && a.id !== 'qaryami'; }
-function bare(a) { return a.f && a.id === 'savari' && a.cat === 'guard'; }  // a married Savari woman doesn't fight in the line
-function couple(a, b) { return !bare(a) && !bare(b) && a.f !== b.f && a.age >= 20 && b.age >= 20 && near(a, b, 12) && !a.made && !b.made && a.bound === b.bound && a.cat !== 'faith' && b.cat !== 'faith' && !/^(widow|whore)$/.test(a.role) && !/^(widow|whore)$/.test(b.role); }
+function bare(a) { return a.f && a.id === 'savari' && (a.cat === 'guard' || a.age < 21); }  // a married Savari woman doesn't fight in the line
+function couple(a, b) { return a.id !== 'tanrong' && b.id !== 'tanrong' && !bare(a) && !bare(b) && a.f !== b.f && a.age >= 20 && b.age >= 20 && near(a, b, 12) && !a.made && !b.made && a.bound === b.bound && a.cat !== 'faith' && b.cat !== 'faith' && !/^(widow|whore)$/.test(a.role) && !/^(widow|whore)$/.test(b.role); }
 function hearts(a, b) { return a.f !== b.f && a.age >= 20 && b.age >= 20 && near(a, b, 14) && !a.made && !b.made && !a.bound && !b.bound; }
 function is(x, c) { return c.split(' ').indexOf(x.cat) >= 0; }
 function rol(x, c) { return c.split(' ').indexOf(x.role) >= 0; }
