@@ -35,6 +35,8 @@ body { font: 14px/1.6 var(--body); color: var(--ink); background: var(--wall); }
 .names .k-land { transform: scale(var(--kl, 1)); }
 /* Written small on the printed map, so they are drawn larger here; they only show close up, where there is room. */
 .names .sm { transform: scale(calc(var(--k, 1) * 1.7)); }
+.names .k-wall, .names .k-forts { transform: scale(calc(var(--k, 1) * 1.5)); }
+.names .works { pointer-events: none; }
 .names .sm.k-town, .names .sm.k-recourse, .names .sm.k-hub { transform: scale(calc(var(--k, 1) * 1.4)); }
 .names.near .k-land:not(.on) { opacity: .6; }
 .names .lb.off, .names.near .k-land.off { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }

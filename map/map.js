@@ -10,7 +10,7 @@
   // Each kind of name shows from one closeness (screen pixels per map unit) to another.
   var SHOW = { land: [0, 1.75], capital: [0, 99], nation: [.74, 99], feature: [.74, 99], city: [.74, 99], verge: [.88, 99],
     hub: [1.05, 99], vergeplace: [1.05, 99], town: [1.4, 99], fort: [1.4, 99], recourse: [1.4, 99], site: [1.4, 99], market: [1.4, 99], village: [1.4, 99], camp: [1.4, 99],
-    ocean: [0, 99], lake: [1.18, 99], range: [1.18, 99], water: [1.4, 99],
+    ocean: [0, 99], lake: [1.18, 99], range: [1.18, 99], wall: [1.18, 99], forts: [1.18, 99], water: [1.4, 99],
     // lines that come with closeness: the great roads and sea lanes are there from the start
     byroad: [.7, 99], barge: [.7, 99], path: [1.18, 99], villagepath: [2, 99] };
   // The smallest places (p.m) come later, are found after the others in a search, and are looked at from closer by.
@@ -72,7 +72,7 @@
   // A line with no name (r.i below zero) has no card, so it takes no click.
   function lines(k, cls) { return '<g class="' + cls + ' r-' + k + '">' + D.routes.filter(function (r) { return r.k === k && (cls === 'rh' ? r.i >= 0 : !r.h); }).map(function (r) { return '<path data-i="' + r.i + '" d="' + r.d + '"/>'; }).join('') + '</g>'; }
   var ways = KINDS.map(function (k) { return lines(k, 're'); }).join('') + KINDS.map(function (k) { return lines(k, 'rl'); }).join('') + KINDS.map(function (k) { return lines(k, 'rh'); }).join('');
-  root.innerHTML = window.VMAP_SHAPES + '<g class="ways">' + ways + '</g>' + window.VMAP_LABELS;
+  root.innerHTML = window.VMAP_SHAPES + '<g class="ways">' + ways + '</g>' + (window.VMAP_WORKS || '') + window.VMAP_LABELS;
   renderer._container.appendChild(root);
   var labels = [].slice.call(root.querySelectorAll('.lb')), areas = [].slice.call(root.querySelectorAll('.ar'));
   // data-from on a mark: it shows later than its kind does (the smaller cities and hubs).

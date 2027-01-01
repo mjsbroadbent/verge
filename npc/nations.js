@@ -194,6 +194,7 @@ D('the-gilding', `
 savari | savari:97 sartava:3 | savari:1 | savari:1 | horse sheep cattle | Wagon-elder, Wagon-elder | Gilt lancer//Bare lance, Horse-archer | st=tribe; b=9; bound=savari:7 sartava:2 tengrut:1; bname=Captive
 sartava | sartava:90 yavanan:4 savari:3 tengrut:2 vamani:1 | sartava:1 | sartava:5 savari:4 tengrut:1 | orchard grain silk camel | Ditch-warden, Clerk of the caravan leaders | Wall guard, Hired rider | b=9; bound=savari:5 baju:1 nashwa:1 svir:1 sartava:1
 tengrut | tengrut:97 yavanan:3 | tengrut:1 | tengrut:1 | rice silk lacquer paper | Head of ten households, Examined clerk | Spearman of the ranks, Crossbowman | b=5; bound=tengrut:9 yavanan:1; bname=Convict
+garpa | garpa:96 tsenra:4 | garpa:1 | garpa:1 | yak goat grain horse | Eldest husband//Tower-mother, Husband at the queen’s table//Tower-mother | Tower guard, Ridge watchman//Ridge watchwoman | st=tribe; hallsex=f
 tsenra | tsenra:1 | tsenra:1 | tsenra:1 | grain yak hail sheep | Village elder, King's steward | Castle guard, Crag slinger
 `);
 })();

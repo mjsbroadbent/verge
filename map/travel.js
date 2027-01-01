@@ -104,7 +104,7 @@
   function within(e, s) { return e.d0 < s.d1 - .01 && e.d1 > s.d0 + .01; }
   function dangers(s) {                          // what to beware of on one step
     var S = T.say, out = [], F = window.VMAP_FACTS || {};
-    told.verges.forEach(function (v) { if (!within(v, s)) return; var f = F.verges && v.i >= 0 && F.verges[P[v.i].n]; out.push(risk(S.days(Math.max(v.d0, s.d0), Math.min(v.d1, s.d1)), v.i, v.name, 'Verge, ' + (v.road ? 'crossed by road' : v.water ? 'crossed by water' : 'crossed on open ground') + ' for ' + S.length(v.km) + '.' + (f && f.danger ? ' ' + f.danger : ''), true)); });
+    told.verges.forEach(function (v) { if (!within(v, s)) return; var f = F.verges && (F.verges[v.name] || v.i >= 0 && F.verges[P[v.i].n]); out.push(risk(S.days(Math.max(v.d0, s.d0), Math.min(v.d1, s.d1)), v.i, v.name, (v.tame ? 'Dangerous ground, ' : 'Verge, ') + (v.road ? 'crossed by road' : v.water ? 'crossed by water' : 'crossed on open ground') + ' for ' + S.length(v.km) + '.' + (f && f.danger ? ' ' + f.danger : ''), !v.tame)); });
     told.seas.forEach(function (v) { if (within(v, s)) out.push(risk(S.days(v.d0, v.d1), v.i, v.n, 'Broken water for ' + S.length(v.km) + '. ' + (v.i >= 0 ? P[v.i].b || '' : ''))); });
     if (s.t === 'road' || s.t === 'wild') asks.guides.forEach(function (g) { g.hire.forEach(function (h) { if (h.d0 < s.d1 - .01 && h.d1 > s.d0 + .01) out.push(risk('', null, 'Guide required', h.who.what.charAt(0).toUpperCase() + h.who.what.slice(1) + ', for the ' + g.m.names + '.')); }); });
     told.risks.forEach(function (v) { if (s.ways.some(function (w) { return w.i === v.i; })) out.push(risk('', v.i, '', 'A dangerous passage. ' + (P[v.i].b || ''))); });

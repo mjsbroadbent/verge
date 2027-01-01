@@ -494,6 +494,7 @@ sallutu: 'three-tined eel-spear; sling; long knife|bog-oak bow|old bronze sword,
 savari: 'long lance; short iron sword; light axe; two javelins|short horn bow|short sword with a gold hilt|iron scale coat washed with gold|thick felt coat|gilded scale coat and a tall gilded helm',
 sartava: 'long straight sword; spear; round shield; whip|horn bow|straight sword in a silver-plated sheath|lamellar coat|padded cotton coat|lamellar coat under silk',
 tengrut: 'long spear, one of ten thousand alike; short straight sword; square shield|crossbow|straight sword with a plain black sheath|coat of lacquered leather plates|padded blue coat|black lacquered armour, laced in red',
+garpa: 'short lance; broad straight sword; light axe; sling|short horn bow|old riding sword with the gold picked off the hilt|iron scale coat, scraped bare of its gilding|thick goatskin coat|iron scale coat under white wool',
 tsenra: 'long spear; broad straight sword; round cane shield; sling|long bow|straight sword with coral in the hilt|lamellar coat, rust-proofed with butter|thick wool coat|lamellar coat and a plumed iron helm',
 pelgasian: 'fish-spear; diving knife; sling|sling|knife with a kerinth blade|none|none|scraps of shell-metal scale'
 };
@@ -516,6 +517,6 @@ window.NPC_LANDS = {
 'the-red-desert': { road: 'desert:3 nashwa:3 yavanan:2 oremi:1 riatherni:2 vamani:1', hired: 'freeorc:4 horse:2 riatherni:1', sea: 'coast:4 yavanan:4 riatherni:3 oremi:2 portelf:1' },
 'the-coils': { road: 'baju:5 yavanan:4 nashwa:1 oremi:1', hired: 'yavanan:3 freeorc:1', sea: 'yavanan:6 shellborn:4 baju:2 meng:1' },
 'the-wildering': { road: 'yavanan:6 baju:2 byagri:1 oremi:1 rgoblin:1', hired: 'yavanan:3 svir:2 freeorc:1', sea: 'yavanan:9 meng:3 baju:1' },
-'the-gilding': { road: 'sartava:6 savari:2 yavanan:2 vamani:2 tengrut:1', hired: 'savari:6 yavanan:1 freeorc:1', sea: 'yavanan:6 sartava:3 tengrut:2' }
+'the-gilding': { road: 'sartava:6 savari:2 yavanan:2 vamani:2 tengrut:1 garpa:1', hired: 'savari:6 yavanan:1 freeorc:1', sea: 'yavanan:6 sartava:3 tengrut:2' }
 };
 })();

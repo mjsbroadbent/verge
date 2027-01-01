@@ -68,6 +68,8 @@
   function Travel(D, G, shapes, flow) {
     var P = D.places, W = G.w, H = G.h, N = W * H, X0 = G.x, Y0 = G.y, C = G.cell;
     var ground = unpack(G.ground, N), verge = unpack(G.verge, N), river = unpack(G.river, N), kinds = G.kinds, id = {};
+    var tame = {}; (G.dangers || []).forEach(function (n) { tame[G.verges.indexOf(n) + 1] = true; });      // bad ground that is no verge: to be warned of and gone round, but nobody is slower in it
+    var slows = verge.map(function (v) { return v && !tame[v] ? v : 0; });
     kinds.forEach(function (k, i) { id[k] = i; });
     var wet = kinds.map(function (k) { return k === 'sea' || k === 'shore' || k === 'ice sea' ? 1 : k === 'lake' ? 2 : 0; });
     function cellAt(x, y) { var c = Math.floor((x - X0) / C), r = Math.floor((y - Y0) / C); return c < 0 || r < 0 || c >= W || r >= H ? -1 : r * W + c; }
@@ -232,7 +234,7 @@
         g = cellAt(nx[n], ny[n]); k = g < 0 ? 'plain' : kinds[ground[g]]; s = 'road';
         if (c === 'join') v = Math.max(A.L[k] || 0, A.L.path * (ROUGH[k] || .9)); else v = (sled(nr[n]) ? SLED : A.L[c]) * (ROUGH[k] || .9);
       }
-      g = cellAt(nx[n], ny[n]); if (g >= 0 && verge[g] && !calm[nr[n]] && !glass[nr[n]]) v *= IN_VERGE[s];
+      g = cellAt(nx[n], ny[n]); if (g >= 0 && slows[g] && !calm[nr[n]] && !glass[nr[n]]) v *= IN_VERGE[s];
       if (tide && v && m !== n) { k = Math.hypot(nx[m] - nx[n], ny[m] - ny[n]); if (k) v = madeGood(v, (nx[n] + nx[m]) / 2, (ny[n] + ny[m]) / 2, (nx[m] - nx[n]) / k, (ny[m] - ny[n]) / k); }
       return v ? l * KM / v : Infinity;
     }
@@ -320,15 +322,15 @@
           }
           continue;
         }
-        var g = ground[n], s0 = A.slow[g], x = n % W, y = (n - x) / W, w0 = wet[g], v0 = verge[n], f0 = s0 / (v0 ? (w0 ? IN_VERGE.water : IN_VERGE.off) : 1) / (roughSea[n] ? ROUGH_SEA : 1) * mood(A, n, g, w0);
+        var g = ground[n], s0 = A.slow[g], x = n % W, y = (n - x) / W, w0 = wet[g], v0 = slows[n], f0 = s0 / (v0 ? (w0 ? IN_VERGE.water : IN_VERGE.off) : 1) / (roughSea[n] ? ROUGH_SEA : 1) * mood(A, n, g, w0);
         var tides = w0 === 1 && cu && !A.still, m0 = tides ? mood(A, n, g, w0) : 0, k0 = tides ? KM / s0 * (v0 ? IN_VERGE.water : 1) * (roughSea[n] ? ROUGH_SEA : 1) : 0;
         for (i = 0; i < 8; i++) {
           var x2 = x + DX[i], y2 = y + DY[i]; if (x2 < 0 || y2 < 0 || x2 >= W || y2 >= H) continue;
           k = y2 * W + x2; if (done[k]) continue;
           var g2 = ground[k], s2 = A.slow[g2]; if (s2 === Infinity) continue;
           if (i > 3) { if (wet[ground[y * W + x2]] !== w0 || wet[ground[y2 * W + x]] !== w0) continue; }
-          var w2 = wet[g2], f2 = s2 / (verge[k] ? (w2 ? IN_VERGE.water : IN_VERGE.off) : 1) * mood(A, k, g2, w2), d;
-          if (tides && w2 === 1) d = DL[i] * C * KM * (m0 / madeGood(k0, cx(n), cy(n), DX[i] / DL[i], DY[i] / DL[i]) + mood(A, k, g2, w2) / madeGood(KM / s2 * (verge[k] ? IN_VERGE.water : 1) * (roughSea[k] ? ROUGH_SEA : 1), cx(k), cy(k), DX[i] / DL[i], DY[i] / DL[i])) / 2;
+          var w2 = wet[g2], f2 = s2 / (slows[k] ? (w2 ? IN_VERGE.water : IN_VERGE.off) : 1) * mood(A, k, g2, w2), d;
+          if (tides && w2 === 1) d = DL[i] * C * KM * (m0 / madeGood(k0, cx(n), cy(n), DX[i] / DL[i], DY[i] / DL[i]) + mood(A, k, g2, w2) / madeGood(KM / s2 * (slows[k] ? IN_VERGE.water : 1) * (roughSea[k] ? ROUGH_SEA : 1), cx(k), cy(k), DX[i] / DL[i], DY[i] / DL[i])) / 2;
           else d = DL[i] * C * (f0 + f2) / 2;
           if (waterU && w2 === 1 && (waterU[n] || waterV[n])) d *= against(waterU[n], waterV[n], DX[i] / DL[i], DY[i] / DL[i]);
           if (w0 !== w2) d += w2 ? (w0 ? PORT : A.wild) : A.beach;
@@ -367,7 +369,7 @@
     // Days per unit on open ground or open water at a spot, and what it feels like.
     function drag(A, x, y) {
       var c = cellAt(x, y); if (c < 0) return [Infinity, Infinity, 0];
-      var g = ground[c], w = wet[g], s = A.slow[g], v = verge[c]; if (v) s /= w ? IN_VERGE.water : IN_VERGE.off; if (roughSea[c]) s /= ROUGH_SEA;
+      var g = ground[c], w = wet[g], s = A.slow[g], v = slows[c]; if (v) s /= w ? IN_VERGE.water : IN_VERGE.off; if (roughSea[c]) s /= ROUGH_SEA;
       return [s, s * mood(A, c, g, w), w];
     }
     function straight(A, a, b, w) {              // days and felt days along a straight line, or null if it leaves this kind of ground
@@ -457,7 +459,7 @@
 
     // ---------- the journey in words: steps, places passed, countries, dangers ----------
     var RANK = { capital: 0, city: 1, hub: 2, town: 3, fort: 4, recourse: 5, camp: 6, market: 5.5, village: 7, site: 8, feature: 9, vergeplace: 9 };
-    var byName = {}; P.forEach(function (p, i) { if (p.k === 'verge' || p.k === 'vergeplace') byName[p.n.toLowerCase()] = i; });
+    var byName = {}; P.forEach(function (p, i) { if (p.k === 'verge' || p.k === 'vergeplace') byName[p.n.toLowerCase()] = i; }); (G.dangers || []).forEach(function (n) { P.forEach(function (p, i) { if (p.n.toLowerCase() === n.toLowerCase()) byName[n.toLowerCase()] = i; }); });
     function placeNear(x, y, r, all, not) {
       var best = -1, bs = 1e9; P.forEach(function (p, i) { if (!(all ? SPOTS : SETTLED)[p.k] || (not && not.indexOf(i) >= 0)) return; var d = Math.hypot(p.x - x, p.y - y); if (d <= r && d + RANK[p.k] * .5 < bs) { bs = d + RANK[p.k] * .5; best = i; } }); return best;
     }
@@ -501,7 +503,7 @@
       for (i = 1; i < tr.length; i++) {
         var x = tr[i][0], y = tr[i][1], st = stepOf(i), sea = st.t === 'sea', boat = st.t === 'boat', dkm = tr[i][2] - tr[i - 1][2]; cell = cellAt(x, y); if (cell < 0) continue;
         l = land && nations[land[cell]]; if (l >= 0 && !sea) { var L = span(lands, i, 'l' + l, { i: l, slack: 60 }); if (!boat) L.foot = (L.foot || 0) + dkm; }
-        v = j.runs[tr[i][4]].r >= 0 && calm[j.runs[tr[i][4]].r] && sea ? 0 : j.runs[tr[i][4]].r >= 0 && glass[j.runs[tr[i][4]].r] ? 0 : verge[cell]; if (v) { var V = span(verges, i, 'v' + v, { name: G.verges[v - 1], i: byName[G.verges[v - 1].toLowerCase()], slack: 90 }); V[sea ? 'water' : st.t === 'road' ? 'road' : 'off'] = (V[sea ? 'water' : st.t === 'road' ? 'road' : 'off'] || 0) + dkm; }
+        v = j.runs[tr[i][4]].r >= 0 && calm[j.runs[tr[i][4]].r] && sea ? 0 : j.runs[tr[i][4]].r >= 0 && glass[j.runs[tr[i][4]].r] ? 0 : verge[cell]; if (v) { var V = span(verges, i, 'v' + v, { name: G.verges[v - 1], i: byName[G.verges[v - 1].toLowerCase()], tame: !!tame[v], slack: 90 }); V[sea ? 'water' : st.t === 'road' ? 'road' : 'off'] = (V[sea ? 'water' : st.t === 'road' ? 'road' : 'off'] || 0) + dkm; }
         var k = kinds[ground[cell]]; if (!sea && !boat) { st.ground = st.ground || {}; st.ground[k] = (st.ground[k] || 0) + dkm; ground0[k] = (ground0[k] || 0) + dkm; }
         if (!sea && !boat && (k === 'mountain' || k === 'peaks')) span(heights, i, 'h', { slack: 25, off: st.t === 'wild' });
         if (st.t === 'wild' && /desert|dunes|marsh|jungle|glacier/.test(k)) span(rough, i, 'r' + k, { slack: 30, k: k });

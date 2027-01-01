@@ -127,7 +127,9 @@
     }
     var c = el('span'); met.forEach(function (m, n) { add(c, n ? (n === met.length - 1 ? ' and ' : ', ') : '', link(m.i, n ? S.named(m.i) : up(S.named(m.i)))); }); if (met.length) row(met.length === 1 ? 'Country' : 'Countries', c);
     var onceV = {}, inV = d.verges.filter(function (v) { var k = v.i != null ? v.i : v.name; return onceV[k] ? false : (onceV[k] = true); });      // a verge entered twice is named once
-    if (inV.length) { c = el('span'); inV.forEach(function (v, n) { add(c, n ? (n === inV.length - 1 ? ' and ' : ', ') : '', v.i != null ? link(v.i, n ? S.named(v.i) : P[v.i].t) : v.name); }); row(inV.length === 1 ? 'Verge' : 'Verges', c); }
+    [[inV.filter(function (v) { return !v.tame; }), 'Verge', 'Verges'], [inV.filter(function (v) { return v.tame; }), 'Bad ground', 'Bad ground']].forEach(function (g3) {
+      var L3 = g3[0]; if (!L3.length) return; var c3 = el('span'); L3.forEach(function (v, n) { add(c3, n ? (n === L3.length - 1 ? ' and ' : ', ') : '', v.i != null ? link(v.i, n ? S.named(v.i) : up(S.named(v.i))) : v.name); }); row(L3.length === 1 ? g3[1] : g3[2], c3);
+    });
     var wrap = el('div', 'wide'); wrap.appendChild(g); page.appendChild(wrap);
     var jump = el('p', 'jump'); [['stages', 'The way'], ['tongues', 'Tongues'], ['take', 'What to take'], ['food', 'Food'], ['costs', 'Costs and tolls'], ['countries', 'Countries'], ['dangers', 'Dangers']].forEach(function (v) { var l = el('button', '', v[1]); l.type = 'button'; l.onclick = function () { var e = document.getElementById(v[0]); if (e) e.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }; jump.appendChild(l); }); page.appendChild(jump);
 
@@ -212,8 +214,8 @@
     // ---------- dangers ----------
     head('dangers', 'Dangers'); var any = false;
     d.verges.forEach(function (v) {
-      any = true; var f = v.i != null && F.verges && F.verges[P[v.i].n] || {}, h = el('h3'); h.appendChild(v.i != null ? link(v.i, P[v.i].t) : document.createTextNode(v.name)); page.appendChild(h);
-      page.appendChild(el('p', 'when', S.days(v.d0, v.d1) + '. A verge, crossed ' + (v.road ? 'by road' : v.water ? 'by water' : 'on open ground') + ' for ' + S.length(v.km) + '.'));
+      any = true; var f = F.verges && (F.verges[v.name] || v.i != null && F.verges[P[v.i].n]) || {}, h = el('h3'); h.appendChild(v.i != null ? link(v.i, P[v.i].t) : document.createTextNode(v.name)); page.appendChild(h);
+      page.appendChild(el('p', 'when', S.days(v.d0, v.d1) + (v.tame ? '. Dangerous ground, crossed ' : '. A verge, crossed ') + (v.road ? 'by road' : v.water ? 'by water' : 'on open ground') + ' for ' + S.length(v.km) + '.'));
       page.appendChild(el('p', '', f.danger || (v.i != null ? P[v.i].b : ''))); if (f.do) page.appendChild(note('What to do', f.do));
       if (f.guides) page.appendChild(note('Guide', up(list(f.guides.map(function (q) { return q.what + (q.cost ? ' for ' + money(q.cost) + ' ' + (q.per === 'day' ? 'a day' : 'the ' + q.per) : ''); }))) + '.'));
     });
