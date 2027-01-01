@@ -96,7 +96,8 @@ klaitva | svir:94 lumar:3 kulmat:3 | svir:1 | svir:1 | fish timber fur | Headman
 zimaun | svir:91 lumar:7 muskman:2 | svir:1 | svir:1 | fur timber fish | Headman//Headwoman, King's reeve | King's axeman, River guard
 trapper coast | svir:80 lumar:18 muskman:2 | svir:1 | svir:1 | fur fish timber | Headman//Headwoman, Trader-reeve | Fort axeman, Fort axeman
 arunes | arune:97 odwarf:1 svir:2 | arune:1 | arune:1 | sheep peat fish | House-elder, Lord's steward | Island spearman, Ward-guard
-nehkat | nehkat:96 svir:4 | nehkat:1 | nehkat:1 | fish hunt cedar | House-head, House-head | Canoe warrior, Canoe warrior | st=tribe; b=5; bound=svir:6 kulmat:4
+mezhat | mezhat:94 svir:3 nehkat:3 | mezhat:1 | mezhat:1 | fish port ferry | Strip-elder, Venture captain | Boat guard, Landing watchman//Landing watchwoman | no=noble slaver judge reeve
+nehkat | nehkat:96 svir:3 mezhat:1 | nehkat:1 | nehkat:1 | fish hunt timber | House-head, House-head | Canoe warrior, Canoe warrior | st=tribe; b=5; bound=svir:6 kulmat:4
 `);
 D('the-hungering-white', `
 talvar | kulmat:96 svir:1 dreamer:3 | kulmat:1 | kulmat:1 | reindeer hunt fish | Herd-elder, Herd-elder | Herd guard, Ski hunter | st=tribe
@@ -219,7 +220,7 @@ Kibabar | elatu:82 tameri:10 ilmaqi:3 yavanan:2 nashwa:2 namgul:1 | elatu:9 tame
 Karidda | elatu:78 tameri:8 yavanan:6 sahri:4 ilmaqi:4 | elatu:9 tameri:1 | elatu:1
 Marigard | svir:32 oremi:28 yavanan:28 rgoblin:8 izen:4 | svir:6 oremi:4 | svir:7 yavanan:3 | 8 | svir:3 baju:3 izen:2
 Asl'a | horse:78 nashwa:10 qadan:2 vamani:3 riatherni:4 freeorc:3 | horse:1 | horse:9 freeorc:1
-Brendava | hillset:35 svir:28 arune:9 oremi:10 lumar:6 kulmat:4 ilmaqi:3 yavanan:3 aretite:2 | hillset:8 svir:2 | hillset:7 svir:3
+Brendava | hillset:35 svir:28 arune:9 oremi:10 mezhat:2 lumar:5 kulmat:3 ilmaqi:3 yavanan:3 aretite:2 | hillset:8 svir:2 | hillset:7 svir:3
 Marsat | marsati:66 freeorc:9 horse:8 yavanan:5 oremi:5 elatu:3 vamani:2 nashwa:2 | marsati:1 | marsati:6 freeorc:4 | 25 | izen:3 svir:3 oremi:2 baju:2
 Madaf | nashwa:82 freeorc:6 yavanan:10 desert:2 | nashwa:1 | nashwa:7 freeorc:3
 Kesrang | horse:20 baju:22 oremi:12 izen:8 svir:9 yavanan:17 nashwa:6 freeorc:3 serpent:3 | horse:6 serpent:2 baju:2 | horse:6 freeorc:2 baju:2
