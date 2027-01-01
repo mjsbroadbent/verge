@@ -54,6 +54,10 @@ hunter | Hunter | land | vkfho | 1 | hunt fur | .2 | tracking; shooting; skinnin
 trapper | Trapper | land | vtkfho | 1 | fur | .15 | setting traps; curing pelts; reading snow; living alone | iron trap; bundle of pelts; stretching frame; scent pot | 8
 amber | Amber-gatherer | land | vto | 1 | amber | .5 | wading; netting weed; polishing | long net; pouch of rough amber; cloth for polishing | 5
 pepper | Pepper-gatherer | land | vtch | 1 | pepper | .4 | climbing vines; drying spice; dealing with forest folk | climbing belt; bag of green pepper; bush knife | 9
+hail | Hail-turner | land | vtfh | 1 | hail | .4 | turning hail; reading the sky; blowing a horn; shouting | red coat; thigh-bone horn; bag of black mustard seed; wide straw hat with holes in it | .8
+lacquer | Lacquer-tapper | land | vtc | 1 | lacquer | .35 | tapping trees; working by lamplight; not scratching | tapping knife; bamboo cup of sap; jar of salve; pair of thick gloves | 5
+goldbeat | Gold-beater | craft | tc | 1 | gold | .3 | hammering leaf; drawing wire; sweeping up every grain | small hammer; square of soft leather; pinch of gold dust in a quill | 8
+paper | Papermaker | craft | vtc | 1 | paper | .5 | pulping bark; drying sheets; matching colour | fine reed screen; bundle of mulberry bark; quire of blank sheets | 5
 ropecut | Vine-cutter | land | vh | 1 | rope | .4 | climbing; choosing vines; twisting rope | hooked knife; coil of new rope; foot loop | 8
 kerinth | Shell-metal gatherer | land | vtc | 1 | kerinth | .4 | diving; prising shell-metal; swimming in currents | pry bar; net bag; sharkskin gloves | 4
 dye | Dye-gatherer | land | vtc | 1 | dye | .6 | finding dye plants; steeping; mixing colour | stained basket; packet of madder; wooden paddle | 6

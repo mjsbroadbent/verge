@@ -70,7 +70,7 @@
   // Roads and sea lanes lie between the two: a light edge, the line itself, and a wide unseen line that takes the click.
   var KINDS = Object.keys(D.looks || {}), ROUTE = /^(road|track|byroad|path|sea|barge|risk)$/;
   // A line with no name (r.i below zero) has no card, so it takes no click.
-  function lines(k, cls) { return '<g class="' + cls + ' r-' + k + '">' + D.routes.filter(function (r) { return r.k === k && (cls !== 'rh' || r.i >= 0); }).map(function (r) { return '<path data-i="' + r.i + '" d="' + r.d + '"/>'; }).join('') + '</g>'; }
+  function lines(k, cls) { return '<g class="' + cls + ' r-' + k + '">' + D.routes.filter(function (r) { return r.k === k && (cls === 'rh' ? r.i >= 0 : !r.h); }).map(function (r) { return '<path data-i="' + r.i + '" d="' + r.d + '"/>'; }).join('') + '</g>'; }
   var ways = KINDS.map(function (k) { return lines(k, 're'); }).join('') + KINDS.map(function (k) { return lines(k, 'rl'); }).join('') + KINDS.map(function (k) { return lines(k, 'rh'); }).join('');
   root.innerHTML = window.VMAP_SHAPES + '<g class="ways">' + ways + '</g>' + window.VMAP_LABELS;
   renderer._container.appendChild(root);

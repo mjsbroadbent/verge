@@ -13,7 +13,7 @@ halia | oremi:86 svir:8 odwarf:5 | svir:5 oremi:5 | svir:7 oremi:3 | salt fish o
 kresia | oremi:88 svir:9 odwarf:3 | svir:6 oremi:4 | svir:7 oremi:3 | grain vine herd | Village elder, Granary clerk | Hegemony spearman, Granary guard
 wegia | wegian:90 svir:7 odwarf:3 | svir:3 wegian:7 | svir:4 wegian:6 | herd horse grain | Drove-master, Seal's clerk | Wagon Hills horseman, Hegemony spearman
 telia | oremi:85 svir:10 odwarf:5 | svir:6 oremi:4 | svir:7 oremi:3 | grain vine orchard | Village elder, Seal's clerk | Hegemony spearman, Valley guard
-pergos | oremi:74 odwarf:12 nashwa:4 ilmaqi:3 yavanan:5 svir:2 | oremi:9 odwarf:1 | oremi:9 svir:1 | fish vine grain | Village elder, Guild factor | City spearman, Tower guard
+pergos | oremi:74 odwarf:12 nashwa:4 ilmaqi:3 yavanan:5 svir:2 sartava:1 | oremi:9 odwarf:1 | oremi:9 svir:1 | fish vine grain | Village elder, Guild factor | City spearman, Tower guard
 semna league | oremi:70 odwarf:14 halfelf:4 freeorc:4 ilmaqi:3 yavanan:3 oremi:2 | oremi:8 odwarf:2 | oremi:6 freeorc:3 halfelf:1 | timber fish grain | Hall-reeve, Hall master | Hall guard, League marine | b=5; bound=oremi:8 izen:2; bname=Debt-slave
 rivats | oremi:50 nashwa:46 muravit:4 | muravit:1 | muravit:6 nashwa:2 oremi:2 | fish vine goat | Village headman, Order's steward | Sworn brother of the star//Sworn sister of the star, Order's spearman
 beacon coast | oremi:80 nashwa:18 odwarf:2 | muravit:3 oremi:7 | muravit:5 oremi:5 | fish goat salt | Headman//Headwoman, Warden's clerk | Beacon watchman, Red War spearman
@@ -49,7 +49,7 @@ glass ford | vamani:50 imanen:40 nashwa:10 | vamani:5 imanen:5 | vamani:1 | goat
 tharga | imanen:88 yavanan:4 oremi:4 gnome:4 | imanen:1 | imanen:8 freeorc:2 | orchard grain olive | Water-share elder, Clerk of the shares | Orchard guard, King's spearman
 lake of lehdna | imanen:78 oremi:18 nashwa:4 | imanen:1 | imanen:7 oremi:3 | fish reed orchard | Lake-elder, Matriarch's clerk | Lake guard, Lake guard
 sushan | imanen:95 sushani:3 gnome:2 | sushani:1 | sushani:8 freeorc:2 | rice reed orchard | Dike-elder, Tower steward | Tower guard, Dike watchman
-sushan city | sushani:55 gnome:13 imanen:8 hollowborn:4 portelf:5 yavanan:4 oremi:3 nashwa:2 rgoblin:2 ilmaqi:2 odwarf:1 freeorc:1 | sushani:9 gnome:1 | sushani:7 freeorc:3 | rice fish | Ward elder, Tower steward | Tower guard, Lift warden
+sushan city | sushani:55 gnome:13 imanen:8 hollowborn:4 portelf:5 yavanan:4 oremi:3 nashwa:2 rgoblin:2 ilmaqi:2 odwarf:1 freeorc:1 sartava:2 | sushani:9 gnome:1 | sushani:7 freeorc:3 | rice fish | Ward elder, Tower steward | Tower guard, Lift warden
 gazur | ilmaqi:22 gnome:22 oremi:16 imanen:14 yavanan:12 nashwa:8 odwarf:6 | ilmaqi:7 gnome:3 | ilmaqi:5 freeorc:3 oremi:2 | fish | Harbour elder, Princess's clerk | Princess's guard, Causeway guard
 `);
 D('the-oaklands', `
@@ -190,6 +190,12 @@ phlang | baju:86 yavanan:10 monkey:4 | baju:1 | baju:1 | fish rice | Storykeeper
 gwan | baju:92 monkey:8 | baju:1 | baju:1 | hunt root | Village elder, Village elder | Collector, Collector
 grang | grang:97 yavanan:3 | grang:1 | grang:1 | rice goat | Village elder, Court clerk | Seat guard, Seat guard
 `);
+D('the-gilding', `
+savari | savari:97 sartava:3 | savari:1 | savari:1 | horse sheep cattle | Wagon-elder, Wagon-elder | Gilt lancer//Bare lance, Horse-archer | st=tribe; b=9; bound=savari:7 sartava:2 tengrut:1; bname=Captive
+sartava | sartava:90 yavanan:4 savari:3 tengrut:2 vamani:1 | sartava:1 | sartava:5 savari:4 tengrut:1 | orchard grain silk camel | Ditch-warden, Clerk of the caravan leaders | Wall guard, Hired rider | b=9; bound=savari:5 baju:1 nashwa:1 svir:1 sartava:1
+tengrut | tengrut:97 yavanan:3 | tengrut:1 | tengrut:1 | rice silk lacquer paper | Head of ten households, Examined clerk | Spearman of the ranks, Crossbowman | b=5; bound=tengrut:9 yavanan:1; bname=Convict
+tsenra | tsenra:1 | tsenra:1 | tsenra:1 | grain yak hail sheep | Village elder, King's steward | Castle guard, Crag slinger
+`);
 })();
 /* Places whose own pages say who lives there: these replace what the country says. */
 (function () {
@@ -206,7 +212,7 @@ Ausona | oremi:78 odwarf:12 yavanan:6 nashwa:2 portelf:2 | oremi:9 odwarf:1 | or
 Sontagor | oremi:72 pelgasian:6 yavanan:6 nashwa:5 izen:5 svir:3 odwarf:3 | oremi:1 | oremi:8 svir:2
 Awwadiya | oremi:68 coast:12 freeorc:6 yavanan:9 kelmelh:3 odwarf:2 | coast:6 oremi:4 | coast:7 freeorc:3
 Thigrem | imanen:86 oremi:4 riatherni:2 ilmaqi:4 gnome:4 | imanen:1 | imanen:8 freeorc:2 | 5 | imanen:1
-Kerdon | izen:66 oremi:14 nashwa:7 yavanan:7 ilmaqi:2 portelf:2 halfling:1 odwarf:1 | oremi:8 izen:2 | izen:5 oremi:5
+Kerdon | izen:66 oremi:14 nashwa:7 yavanan:7 sartava:1 ilmaqi:2 portelf:2 halfling:1 odwarf:1 | oremi:8 izen:2 | izen:5 oremi:5
 Khantaru | tameri:74 elatu:6 nashwa:6 oremi:5 yavanan:4 ilmaqi:3 imanen:2 | tameri:6 elatu:4 | tameri:7 elatu:3
 Kibabar | elatu:82 tameri:10 ilmaqi:3 yavanan:2 nashwa:2 namgul:1 | elatu:9 tameri:1 | elatu:9 legionorc:1
 Karidda | elatu:78 tameri:8 yavanan:6 sahri:4 ilmaqi:4 | elatu:9 tameri:1 | elatu:1
@@ -244,5 +250,12 @@ Kernavad | baltan:88 svir:8 oremi:4 | baltan:9 sallutu:1 | baltan:1
 Meldstas | izen:70 oremi:16 yavanan:8 halfelf:6 | oremi:6 izen:4 | izen:6 oremi:4
 Skerweik | oremi:74 nashwa:18 yavanan:6 odwarf:2 | oremi:6 muravit:4 | oremi:6 muravit:4
 Kar-Urudu | uruda:52 elatu:42 yavanan:4 ilmaqi:2 | elatu:1 | elatu:1
+Irlax | izen:55 vamani:10 oremi:7 yavanan:9 sartava:7 imanen:9 ilmaqi:1 portelf:2 | izen:1 | izen:1
+Drayakand | sartava:72 yavanan:11 savari:6 vamani:5 tengrut:4 sushani:2 | sartava:1 | sartava:4 savari:4 yavanan:2
+Varzakand | sartava:84 vamani:9 savari:3 yavanan:3 imanen:1 | sartava:1 | sartava:6 savari:4
+Kwengha | tengrut:85 yavanan:13 sartava:2 | tengrut:1 | tengrut:1
+Ngwatlin | tengrut:86 baju:8 yavanan:6 | tengrut:1 | tengrut:1
+Tengtsui | tengrut:76 sartava:24 | tengrut:1 | tengrut:1
+Huvarta | savari:94 sartava:6 | savari:1 | savari:1 | 40 | savari:6 sartava:2 tengrut:1 vamani:1
 Leavings | yavanan:42 oremi:12 izen:7 svir:8 nashwa:9 baju:8 freeorc:7 portelf:4 meng:3 | yavanan:6 oremi:4 | yavanan:5 freeorc:5`.split('\n').forEach(function (l) { var p = l.split('|').map(function (x) { return x.trim(); }); M[p[0]] = { mix: p[1], hall: p[2], guard: p[3] }; if (p[4]) M[p[0]].b = p[4]; if (p[5]) M[p[0]].bound = p[5]; });
 })();

@@ -3,7 +3,7 @@
 (function () {
 'use strict';
 var D = window.NPC_DATA, G = window.NPC(D), BASE = window.NPC_BASE || '', CLIPS = window.NPC_CLIPS !== false, $ = function (id) { return document.getElementById(id); };
-var LAND = { 'the-heartland': 'The Heartland', 'the-sea-cities': 'The Sea Cities', 'the-towerlands': 'The Towerlands', 'the-oaklands': 'The Oaklands', 'the-wolfmarch': 'The Wolfmarch', 'the-thunder-hills': 'The Thunder Hills', 'the-hungering-white': 'The Hungering White', 'the-pilgrim-coast': 'The Pilgrim Coast', 'the-lands-under-the-sun': 'The Lands Under the Sun', 'the-wyrm-sea': 'The Wyrm Sea', 'the-red-desert': 'The Red Desert', 'the-coils': 'The Coils', 'the-wildering': 'The Wildering' };
+var LAND = { 'the-heartland': 'The Heartland', 'the-sea-cities': 'The Sea Cities', 'the-towerlands': 'The Towerlands', 'the-oaklands': 'The Oaklands', 'the-wolfmarch': 'The Wolfmarch', 'the-thunder-hills': 'The Thunder Hills', 'the-hungering-white': 'The Hungering White', 'the-pilgrim-coast': 'The Pilgrim Coast', 'the-lands-under-the-sun': 'The Lands Under the Sun', 'the-wyrm-sea': 'The Wyrm Sea', 'the-red-desert': 'The Red Desert', 'the-coils': 'The Coils', 'the-wildering': 'The Wildering', 'the-gilding': 'The Gilding' };
 var MANY = { traveller: 'Travellers', soldier: 'Soldiers', sailor: 'Sailors' };
 var S = { mode: 'place', place: null, land: 'the-heartland', n: 6, seed: '', turns: {} }, now = [];
 function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }

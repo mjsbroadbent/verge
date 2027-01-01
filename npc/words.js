@@ -491,6 +491,10 @@ qaryami: 'spear; sling; curved sea-knife|short bow|bronze sword gone green, very
 raven: 'club; broad spear; copper dagger; tall hide shield|cedar bow|copper dagger with a carved pommel|collar of whale hide|hide shirt|whale-hide collar and a carved helm',
 whalebone: 'harpoon; long knife; hide shield|short horn bow|long knife hilted in kin-bone|sealskin coat|sealskin coat|walrus-hide coat',
 sallutu: 'three-tined eel-spear; sling; long knife|bog-oak bow|old bronze sword, long in the peat|eel-skin coat|nettle-cloth coat|dark bronze scales on eel-skin',
+savari: 'long lance; short iron sword; light axe; two javelins|short horn bow|short sword with a gold hilt|iron scale coat washed with gold|thick felt coat|gilded scale coat and a tall gilded helm',
+sartava: 'long straight sword; spear; round shield; whip|horn bow|straight sword in a silver-plated sheath|lamellar coat|padded cotton coat|lamellar coat under silk',
+tengrut: 'long spear, one of ten thousand alike; short straight sword; square shield|crossbow|straight sword with a plain black sheath|coat of lacquered leather plates|padded blue coat|black lacquered armour, laced in red',
+tsenra: 'long spear; broad straight sword; round cane shield; sling|long bow|straight sword with coral in the hilt|lamellar coat, rust-proofed with butter|thick wool coat|lamellar coat and a plumed iron helm',
 pelgasian: 'fish-spear; diving knife; sling|sling|knife with a kerinth blade|none|none|scraps of shell-metal scale'
 };
 var S = { baltan: 'svir', mugard: 'izen', muskman: 'gani', gaxarak: 'izen', losorr: 'izen', hillset: 'hill', coast: 'nashwa', desert: 'nashwa', marsati: 'horse', qadan: 'horse', riatherni: 'nashwa', muravit: 'oremi', ismaven: 'imanen', sushani: 'imanen', hollowborn: 'pelgasian', exile: 'elatu', esha: 'elatu', holdfolk: 'coastfolk', namgul: 'tameri', sehti: 'tameri', hetmi: 'tameri', sahri: 'coastfolk', meng: 'yavanan', byagri: 'goblin', monkey: 'goblin', rgoblin: 'goblin', dreamer: 'goblin', sayis: 'goblin', portelf: 'yavanan', odwarf: 'haltami', anzani: 'haltami', uruda: 'haltami', northorc: 'orc', freeorc: 'orc', legionorc: 'orc', tiyessari: 'aretite', ascetic: 'aretite', reef: 'pelgasian', glassg: 'pelgasian', lumar: 'svir', arvaq: 'kulmat', jangota: 'kulmat', jangwarm: 'kulmat', siren: 'raven', owl: 'raven', quarry: 'baju', shellborn: 'baju', nightbaju: 'baju', elephant: 'baju', tanrong: 'baju', grang: 'baju' };
@@ -499,10 +503,10 @@ window.NPC_ARMS.has = function (id) { return !!(A[id] || A[S[id]]); };
 /* The broad options for each land: whom you meet on the road, under arms, and at sea.
    road and sea: outsiders and their weights beside the land's own people. at: how often a soldier's post is a fort. */
 window.NPC_LANDS = {
-'the-heartland': { road: 'oremi:4 svir:3 yavanan:2 nashwa:1 izen:1 odwarf:2 muravit:1', hired: 'svir:4 freeorc:1 hill:1', sea: 'oremi:6 yavanan:4 portelf:1' },
-'the-sea-cities': { road: 'yavanan:4 oremi:4 nashwa:2 ilmaqi:1 izen:2 odwarf:1', hired: 'svir:3 freeorc:2 izen:1', sea: 'oremi:5 yavanan:5 portelf:1 meng:1' },
-'the-towerlands': { road: 'nashwa:3 oremi:3 yavanan:2 gnome:1 ilmaqi:1 freeorc:1', hired: 'freeorc:3 nashwa:3 svir:1', sea: 'coast:4 imanen:3 yavanan:3 portelf:2' },
-'the-oaklands': { road: 'oremi:3 izen:3 yavanan:1 halfling:1 hill:1 svir:1', hired: 'svir:2 oremi:1 hill:2', sea: 'izen:5 gaxarak:4 yavanan:3 oremi:1 mugard:1' },
+'the-heartland': { road: 'oremi:4 svir:3 yavanan:2 nashwa:1 izen:1 odwarf:2 muravit:1 sartava:.5', hired: 'svir:4 freeorc:1 hill:1', sea: 'oremi:6 yavanan:4 portelf:1' },
+'the-sea-cities': { road: 'yavanan:4 oremi:4 nashwa:2 ilmaqi:1 izen:2 odwarf:1 sartava:1', hired: 'svir:3 freeorc:2 izen:1', sea: 'oremi:5 yavanan:5 portelf:1 meng:1' },
+'the-towerlands': { road: 'nashwa:3 oremi:3 yavanan:2 gnome:1 ilmaqi:1 freeorc:1 sartava:1', hired: 'freeorc:3 nashwa:3 svir:1', sea: 'coast:4 imanen:3 yavanan:3 portelf:2' },
+'the-oaklands': { road: 'oremi:3 izen:3 yavanan:1 halfling:1 hill:1 svir:1 sartava:1', hired: 'svir:2 oremi:1 hill:2', sea: 'izen:5 gaxarak:4 yavanan:3 oremi:1 mugard:1' },
 'the-wolfmarch': { road: 'svir:4 oremi:3 yavanan:2 northorc:1 gani:1 rgoblin:1', hired: 'northorc:3 svir:4 hillset:1', sea: 'yavanan:5 svir:4 oremi:2' },
 'the-thunder-hills': { road: 'svir:4 oremi:2 anzani:1 arune:1 lumar:1', hired: 'svir:3 hill:3 aretite:1', sea: 'svir:6 arune:2 lumar:2 yavanan:1' },
 'the-hungering-white': { road: 'svir:4 lumar:3 kulmat:2', hired: 'svir:3', sea: 'kulmat:3 lumar:4 svir:3 arvaq:2 yavanan:1' },
@@ -511,6 +515,7 @@ window.NPC_LANDS = {
 'the-wyrm-sea': { road: 'nashwa:3 yavanan:2 namgul:2 elatu:1', hired: 'freeorc:3 nashwa:2 yavanan:1', sea: 'yavanan:4 nashwa:4 namgul:2' },
 'the-red-desert': { road: 'desert:3 nashwa:3 yavanan:2 oremi:1 riatherni:2 vamani:1', hired: 'freeorc:4 horse:2 riatherni:1', sea: 'coast:4 yavanan:4 riatherni:3 oremi:2 portelf:1' },
 'the-coils': { road: 'baju:5 yavanan:4 nashwa:1 oremi:1', hired: 'yavanan:3 freeorc:1', sea: 'yavanan:6 shellborn:4 baju:2 meng:1' },
-'the-wildering': { road: 'yavanan:6 baju:2 byagri:1 oremi:1 rgoblin:1', hired: 'yavanan:3 svir:2 freeorc:1', sea: 'yavanan:9 meng:3 baju:1' }
+'the-wildering': { road: 'yavanan:6 baju:2 byagri:1 oremi:1 rgoblin:1', hired: 'yavanan:3 svir:2 freeorc:1', sea: 'yavanan:9 meng:3 baju:1' },
+'the-gilding': { road: 'sartava:6 savari:2 yavanan:2 vamani:2 tengrut:1', hired: 'savari:6 yavanan:1 freeorc:1', sea: 'yavanan:6 sartava:3 tengrut:2' }
 };
 })();

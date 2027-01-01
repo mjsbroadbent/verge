@@ -11,7 +11,8 @@ function kin(a, b) { return a.id === b.id && !a.made && a.bound === b.bound && (
 function near(a, b, n) { return Math.abs(a.age - b.age) <= n * (a.long && b.long ? 3 : 1); }
 function elder(a, b, lo, hi) { var d = a.age - b.age; return d >= lo && d <= hi * (a.long ? 3 : 1); }
 function parent(a, b) { return kin(a, b) && elder(a, b, 18, a.f ? 40 : 48) && !/^(whore|acolyte)$/.test(a.role) && a.id !== 'qaryami'; }
-function couple(a, b) { return a.f !== b.f && a.age >= 20 && b.age >= 20 && near(a, b, 12) && !a.made && !b.made && a.bound === b.bound && a.cat !== 'faith' && b.cat !== 'faith' && !/^(widow|whore)$/.test(a.role) && !/^(widow|whore)$/.test(b.role); }
+function bare(a) { return a.f && a.id === 'savari' && a.cat === 'guard'; }  // a married Savari woman doesn't fight in the line
+function couple(a, b) { return !bare(a) && !bare(b) && a.f !== b.f && a.age >= 20 && b.age >= 20 && near(a, b, 12) && !a.made && !b.made && a.bound === b.bound && a.cat !== 'faith' && b.cat !== 'faith' && !/^(widow|whore)$/.test(a.role) && !/^(widow|whore)$/.test(b.role); }
 function hearts(a, b) { return a.f !== b.f && a.age >= 20 && b.age >= 20 && near(a, b, 14) && !a.made && !b.made && !a.bound && !b.bound; }
 function is(x, c) { return c.split(' ').indexOf(x.cat) >= 0; }
 function rol(x, c) { return c.split(' ').indexOf(x.role) >= 0; }
@@ -49,8 +50,8 @@ window.NPC_TIES = [
 ['love', .8, 'psm', function (a, b) { return grown(a, b) && a.f === b.f && near(a, b, 15) && !a.bound && !b.bound && !a.made && !b.made && a.age >= 20 && b.age >= 20; }, 'Shares a bed with {o}. Most people know, and nobody mentions it.', '='],
 
 // ---------- work ----------
-['work', 6, 'p', function (a, b) { return b.bound && !a.bound && a.rank >= 2 && a.age > 24; }, 'Owns {o}, and thinks {himself} a kind master.', 'Belongs to {o}, and is planning to change that.'],
-['work', 4, 'p', function (a, b) { return b.bound && !a.bound && a.rank === 1 && a.age > 24; }, 'Hires {o} from {ohis} owner by the season.', 'Hired out to {o}, who is easier than the owner.'],
+['work', 6, 'p', function (a, b) { return b.bound && !a.bound && b.id !== 'tengrut' && a.id !== 'tengrut' && a.rank >= 2 && a.age > 24; }, 'Owns {o}, and thinks {himself} a kind master.', 'Belongs to {o}, and is planning to change that.'],
+['work', 4, 'p', function (a, b) { return b.bound && !a.bound && b.id !== 'tengrut' && a.id !== 'tengrut' && a.rank === 1 && a.age > 24; }, 'Hires {o} from {ohis} owner by the season.', 'Hired out to {o}, who is easier than the owner.'],
 ['work', 4, 'p', function (a, b) { return a.bound && b.bound && grown(a, b); }, 'Plans to run with {o} before winter.', 'Has been asked by {o} to run, and has not answered.'],
 ['work', 5, 'p', function (a, b) { return kid(b) && !a.bound && !b.bound && is(a, 'craft trade inn') && a.role !== 'whore'; }, 'Pays {o} to run errands and sweep up.', 'Runs errands for {o}, for supper and a coin or two.'],
 ['work', 9, 'p', function (a, b) { return b.role === 'apprentice' && !b.bound && a.cat === 'craft' && !a.bound && a.age > 26; }, 'Took on {o} as an apprentice, and has hopes of {ohim}.', 'Bound to {o} as an apprentice for two more years.'],
