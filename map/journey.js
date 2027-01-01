@@ -100,7 +100,7 @@
   function write(a, b, mine) {
     var j = way(a, b, pace);
     title.textContent = name(a) + ' to ' + (typeof b === 'number' ? S.named(b) : S.low(name(b))); document.title = title.textContent + ' · Verge';
-    if (!j) { ways.querySelectorAll('[data-pace] span').forEach(function (e) { e.textContent = 'no way'; }); page.appendChild(el('p', 'lead', water === 'none' ? 'There is no way there by land. Try it with boats.' : 'There is no way there.')); return; }
+    if (!j) { ways.querySelectorAll('[data-pace] span').forEach(function (e) { e.textContent = 'no way'; }); page.appendChild(el('p', 'lead', T.hides(a, b) >= 0 ? F.nations[P[T.hides(a, b)].n].closed : water === 'none' ? 'There is no way there by land. Try it with boats.' : 'There is no way there.')); return; }
     var ia = typeof a === 'number' ? a : -1, ib = typeof b === 'number' ? b : -1, d = T.describe(j, ia, ib), steps = d.steps, last = steps.length - 1;
     var end = ib < 0 ? S.low(name(b)) : '';
 

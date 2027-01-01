@@ -1,5 +1,6 @@
 /* The living parts of the map: the verge swirls turn, a star twinkles beside each, and the colours of
-   shifting ground (the Quicklands) wander. Data comes from map-data.js (verges, swirls, shift). */
+   shifting ground (the Quicklands) wander, and the plateau of Grang fades in and out of sight. Data comes
+   from map-data.js (verges, swirls, shift, fade). */
 (function () {
   'use strict';
   var D = window.VMAP, U = window.VMAP_UI, V = D.verges || [], S = D.shift || [], map = U && U.map;
@@ -104,6 +105,31 @@
     return o;
   });
 
+  // ---------- ground that fades in and out of sight: the plateau of Grang, and the jungle the world sees in its place ----------
+  // It is there for a while, goes, and comes back. It stays for anyone who has chosen something on it, and when nothing on the map moves.
+  var veil = D.fade && (function (f) {
+    var SEEN = 11, GOING = 4, GONE = 10, all = SEEN + 2 * GOING + GONE, at = 0, v = 0, shown = -1, box = L.latLngBounds([-f.y - f.h, f.x], [-f.y, f.x + f.w]), d = document.createElement('div'), pane = map.createPane('veil');
+    pane.style.zIndex = 250; pane.style.pointerEvents = 'none'; d.className = 'veil'; d.style.opacity = 0;
+    ['tiles', 'terrain'].forEach(function (k) { var i = new Image(); i.className = 'of-' + k; i.alt = ''; i.src = 'map/fade/' + k + '.webp'; d.appendChild(i); });
+    new L.SVGOverlay(d, box, { pane: 'veil', interactive: false }).addTo(map);
+    var root = document.querySelector('.names'), pick = function (c, i) { return root.querySelector(c + '[data-i="' + i + '"]'); };
+    var names = f.i.map(function (i) { return pick('.lb', i); }).filter(Boolean), lands = f.i.map(function (i) { return pick('.ar', i); }).filter(Boolean), ring = pick('.ar', f.u), ways = ring && ring.getAttribute('d'), outer = ways && ways.match(/M[^M]*/g).sort(function (a, b) { return b.length - a.length; })[0];
+    function show() {
+      var q = Math.round(v * 60) / 60; if (q === shown) return;
+      var was = shown > .5, now = q > .5; shown = q; d.style.opacity = q;
+      names.forEach(function (e) { e.style.opacity = q ? Math.max(0, 1 - q * 1.25) : ''; });
+      if (was === now) return;
+      names.concat(lands).forEach(function (e) { e.style.pointerEvents = now ? 'none' : ''; });
+      if (ring) ring.setAttribute('d', now ? outer : ways);      // out of sight, the hills have no hole in them
+    }
+    return { box: box, step: function (dt) {
+      if (!moving || names.some(function (e) { return e.classList.contains('on'); })) { at = 0; v = moving ? Math.max(0, v - dt / 1.2) : 0; return show(); }
+      if (at || v < .01) at = (at + dt) % all; else { v = Math.max(0, v - dt / 1.2); return show(); }
+      var u = at < SEEN ? 0 : at < SEEN + GOING ? (at - SEEN) / GOING : at < SEEN + GOING + GONE ? 1 : (all - at) / GOING;
+      v = u * u * (3 - 2 * u); show();
+    } };
+  })(D.fade);
+
   var clock = 0, last = 0, turn = 0, busy = false;
   if (S.length) {
     var pn = map.createPane('shift'); pn.style.zIndex = 260; pn.style.pointerEvents = 'none'; pn.style.mixBlendMode = 'multiply';
@@ -117,13 +143,13 @@
     if (!moving) { busy = false; return; }
     requestAnimationFrame(tick);
     if (ms - last < 31) return;
-    clock += Math.min(.1, (ms - last) / 1000); last = ms; turn++;
-    swirls.paint();
+    var dt = Math.min(.1, (ms - last) / 1000); clock += dt; last = ms; turn++;
+    swirls.paint(); if (veil) veil.step(dt);
     if (turn % 2) return;
     var seen = map.getBounds();
     grounds.forEach(function (o) { if (seen.intersects(o.box)) o.paint(); });
   }
-  function go() { if (moving && !busy) { busy = true; last = performance.now(); requestAnimationFrame(tick); } else if (!moving) { swirls.paint(); } }
+  function go() { if (moving && !busy) { busy = true; last = performance.now(); requestAnimationFrame(tick); } else if (!moving) { swirls.paint(); if (veil) veil.step(0); } }
 
   var l = document.createElement('label'), c = document.createElement('input'); c.type = 'checkbox'; c.id = 'moving'; c.checked = moving;
   c.onchange = function () { moving = c.checked; try { localStorage.setItem(KEY, moving ? 'move' : 'still'); } catch (e) {} go(); };

@@ -70,6 +70,16 @@
     var ground = unpack(G.ground, N), verge = unpack(G.verge, N), river = unpack(G.river, N), kinds = G.kinds, id = {};
     var tame = {}; (G.dangers || []).forEach(function (n) { tame[G.verges.indexOf(n) + 1] = true; });      // bad ground that is no verge: to be warned of and gone round, but nobody is slower in it
     var slows = verge.map(function (v) { return v && !tame[v] ? v : 0; });
+    // A verge nobody gets across (the Waking Hills round the plateau of Grang). `walled` says which of them a cell lies inside of, so that a way in or out is refused before the whole world is searched for it.
+    var barred = {}, walled = new Uint8Array(N); (G.sealed || []).forEach(function (n) { barred[G.verges.indexOf(n) + 1] = true; });
+    (G.sealed || []).forEach(function (n) {
+      var v = G.verges.indexOf(n) + 1, x0 = W, x1 = 0, y0 = H, y1 = 0, c, x, y, out = {}, go = [];
+      for (c = 0; c < N; c++) if (verge[c] === v) { x = c % W; y = (c - x) / W; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+      function see(x, y) { var k = y * W + x; if (x >= x0 && x <= x1 && y >= y0 && y <= y1 && verge[k] !== v && !out[k]) { out[k] = 1; go.push(k); } }
+      for (x = x0; x <= x1; x++) { see(x, y0); see(x, y1); } for (y = y0; y <= y1; y++) { see(x0, y); see(x1, y); }
+      while (go.length) { c = go.pop(); x = c % W; y = (c - x) / W; for (var i = -1; i < 2; i++) for (var j = -1; j < 2; j++) see(x + i, y + j); }
+      for (y = y0; y <= y1; y++) for (x = x0; x <= x1; x++) { c = y * W + x; if (verge[c] === v || !out[c]) walled[c] = v; }
+    });
     kinds.forEach(function (k, i) { id[k] = i; });
     var wet = kinds.map(function (k) { return k === 'sea' || k === 'shore' || k === 'ice sea' ? 1 : k === 'lake' ? 2 : 0; });
     function cellAt(x, y) { var c = Math.floor((x - X0) / C), r = Math.floor((y - Y0) / C); return c < 0 || r < 0 || c >= W || r >= H ? -1 : r * W + c; }
@@ -299,7 +309,14 @@
       var n = heap[0], v, k, i = 0, c; size--; if (size) { v = heap[size]; k = key[size]; while ((c = 2 * i + 1) < size) { if (c + 1 < size && key[c + 1] < key[c]) c++; if (key[c] >= k) break; heap[i] = heap[c]; key[i] = key[c]; i = c; } heap[i] = v; key[i] = k; }
       return n;
     }
+    function within(n) { var c = cellAt(nx[n], ny[n]); return c < 0 ? 0 : walled[c]; }
+    // The country behind a sealed verge that keeps two places apart, as a place of the map, or -1.
+    function hides(a, b) {
+      var i, n, c; for (i = 0; i < 2; i++) { n = [a, b][i]; c = typeof n === 'number' ? cellAt(P[n].x, P[n].y) : cellAt(n[0], n[1]); if (c >= 0 && walled[c] && land && land[c] && shutLand[land[c]]) return nations[land[c]]; }
+      return -1;
+    }
     function find(from, dest, o) {
+      if (within(from) !== within(dest)) return null;
       var A = pace(o), T = N + nx.length, a = N + from, z = N + dest, zx = nx[dest], zy = ny[dest], hs = .8 * KM / A.top, i, k, count = 0;
       if (!cost || cost.length < T) { cost = new Float64Array(T + 64); prev = new Int32Array(T + 64); stamp = new Uint32Array(T + 64); turn = 0; }
       turn++; size = 0; stamp[a] = turn; cost[a] = 0; prev[a] = -1; push(a, 0);
@@ -317,7 +334,7 @@
           m = n - N;
           for (e = head[m]; e >= 0; e = next[e]) {
             var days = arcDays(A, m, to[e], len[e], cls[e]); if (days === Infinity) continue;
-            if (to[e] < 0) { k = -1 - to[e]; if (A.slow[ground[k]] < Infinity) reach(k, n, d0 + feels(A, m, cls[e], days), cx(k), cy(k)); }
+            if (to[e] < 0) { k = -1 - to[e]; if (!barred[verge[k]] && A.slow[ground[k]] < Infinity) reach(k, n, d0 + feels(A, m, cls[e], days), cx(k), cy(k)); }
             else { if (laneU[m] || laneV[m]) { k = Math.hypot(nx[to[e]] - nx[m], ny[to[e]] - ny[m]); if (k) days *= against(laneU[m], laneV[m], (nx[to[e]] - nx[m]) / k, (ny[to[e]] - ny[m]) / k); } reach(N + to[e], n, d0 + feels(A, m, cls[e], days), nx[to[e]], ny[to[e]]); }
           }
           continue;
@@ -326,7 +343,7 @@
         var tides = w0 === 1 && cu && !A.still, m0 = tides ? mood(A, n, g, w0) : 0, k0 = tides ? KM / s0 * (v0 ? IN_VERGE.water : 1) * (roughSea[n] ? ROUGH_SEA : 1) : 0;
         for (i = 0; i < 8; i++) {
           var x2 = x + DX[i], y2 = y + DY[i]; if (x2 < 0 || y2 < 0 || x2 >= W || y2 >= H) continue;
-          k = y2 * W + x2; if (done[k]) continue;
+          k = y2 * W + x2; if (done[k] || barred[verge[k]]) continue;
           var g2 = ground[k], s2 = A.slow[g2]; if (s2 === Infinity) continue;
           if (i > 3) { if (wet[ground[y * W + x2]] !== w0 || wet[ground[y2 * W + x]] !== w0) continue; }
           var w2 = wet[g2], f2 = s2 / (slows[k] ? (w2 ? IN_VERGE.water : IN_VERGE.off) : 1) * mood(A, k, g2, w2), d;
@@ -623,7 +640,7 @@
 
     function nationAt(x, y) { var c = cellAt(x, y), i = c >= 0 && land ? nations[land[c]] : -1, r, a, b; if (i >= 0) return i; for (r = 1; r < 7; r++) for (a = -r; a <= r; a++) for (b = -r; b <= r; b++) { c = cellAt(x + a * C, y + b * C); if (c >= 0 && land && nations[land[c]] >= 0) return nations[land[c]]; } return -1; }
 
-    return { needs: needs, say: say, nationAt: nationAt, describe: describe, shut: shut, placeNear: placeNear, find: find, journey: journey, trip: trip, spot: spot, ground: ground, verge: verge, river: river, kinds: kinds, wet: wet, cellAt: cellAt, nodes: function () { return nx.length; }, arcs: function () { return to.length; },
+    return { needs: needs, say: say, nationAt: nationAt, describe: describe, shut: shut, hides: hides, placeNear: placeNear, find: find, journey: journey, trip: trip, spot: spot, ground: ground, verge: verge, river: river, kinds: kinds, wet: wet, cellAt: cellAt, nodes: function () { return nx.length; }, arcs: function () { return to.length; },
       spots: SPOTS, settled: SETTLED };
   }
   var NAVIGABLE = 1.2;                          // how wide a river is drawn before a barge can use it

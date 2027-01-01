@@ -121,7 +121,8 @@
   }
   function show() {
     var S = T.say; out.textContent = '';
-    if (!now) { out.appendChild(el('p', 'hint', water === 'none' ? 'There is no way there by land. Try it with boats.' : 'There is no way there.')); return; }
+    var lost = now ? -1 : T.hides(ends[0], ends[1]);
+    if (!now) { out.appendChild(el('p', 'hint', lost >= 0 ? window.VMAP_FACTS.nations[P[lost].n].closed : water === 'none' ? 'There is no way there by land. Try it with boats.' : 'There is no way there.')); return; }
     var sum = el('div', 'sum'), d = Math.round(now.days);
     sum.appendChild(el('h2', '', S.span(now.days))); sum.appendChild(el('p', '', S.length(now.km) + ', ' + S.miles(now.km) + (d >= 14 ? '. About ' + Math.round(d / 7) + ' weeks' : '') + (now.rests.length ? ', with ' + (now.rests.length === 1 ? 'a day' : now.rests.length + ' days') + ' of rest.' : '.')));
     var go = el('a', 'go', 'Read the whole journey'); go.href = 'journey.html#' + address().replace('route=', ''); go.id = 'triplink'; if (window.name === 'verge-map' && parent !== window) go.target = '_top'; var bk = el('p', 'back'); bk.id = 'tripback'; sum.appendChild(bk);

@@ -37,6 +37,7 @@ body { font: 14px/1.6 var(--body); color: var(--ink); background: var(--wall); }
 .names .sm { transform: scale(calc(var(--k, 1) * 1.7)); }
 .names .k-wall, .names .k-forts { transform: scale(calc(var(--k, 1) * 1.5)); }
 .names .works { pointer-events: none; }
+.veil img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; } .veil .of-terrain, html.terrain .veil .of-tiles { display: none; } html.terrain .veil .of-terrain { display: block; }
 .names .sm.k-town, .names .sm.k-recourse, .names .sm.k-hub { transform: scale(calc(var(--k, 1) * 1.4)); }
 .names.near .k-land:not(.on) { opacity: .6; }
 .names .lb.off, .names.near .k-land.off { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
