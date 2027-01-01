@@ -36,7 +36,7 @@
   function find(name) { var r = -1; P.forEach(function (p, i) { if (p.n === name && r < 0) r = i; }); return r; }
 
   // ---------- the fields: a start and a finish, with names offered as you type ----------
-  var TAKES = /^(capital|city|town|fort|hub|recourse|camp|market|village|site|feature|vergeplace)$/, SK = window.VMAP_SEEK(P), title = document.getElementById('title'), plan = document.getElementById('plan');
+  var TAKES = /^(capital|city|town|fort|hub|recourse|camp|market|village|site|bridge|feature|vergeplace)$/, SK = window.VMAP_SEEK(P), title = document.getElementById('title'), plan = document.getElementById('plan');
   var ends = [null, null], by = 'foot', water = 'ship', pace = 'safe', food = 'tavern', box = [], drop, ways, told_, found = [], cur = 0, turn = 0;
   var GREAT = P.map(function (p, i) { return [0, i]; }).filter(function (r) { return P[r[1]].k === 'capital' || P[r[1]].k === 'city'; }).sort(function (a, b) { return (P[a[1]].k === 'city') - (P[b[1]].k === 'city') || (P[a[1]].t < P[b[1]].t ? -1 : 1); });
   function code(e) { return e == null ? '' : typeof e === 'number' ? P[e].s : '@' + Math.round(e[0]) + ',' + Math.round(e[1]); }

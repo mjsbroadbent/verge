@@ -4,7 +4,7 @@
   'use strict';
   var D = window.VMAP, P = D.places, UI, el, T = null, panel = document.getElementById('trip'), open = false, busy = 0;
   var ends = [null, null], text = ['', ''], active = -1, by = 'foot', water = 'ship', pace = 'safe', food = '', now = null, told = null, layer = null, box = [], drop, cur = 0, found = [], ground = 0;
-  var TAKES = /^(capital|city|town|fort|hub|recourse|camp|market|village|site|feature|vergeplace)$/;
+  var TAKES = /^(capital|city|town|fort|hub|recourse|camp|market|village|site|bridge|feature|vergeplace)$/;
   var WAYS = [['foot', 'On foot'], ['horse', 'On horseback'], ['wagon', 'By wagon']], SEAS = [['ship', 'Any ship'], ['galley', 'Galleys only'], ['none', 'No boats']], PACES = [['safe', 'Safe'], ['quick', 'Quick']];
   var ICON = { road: 'M7 21 10 3M17 21 14 3M12 6v2M12 11v2M12 16v2', wild: 'M3 18l5-8 4 6 3-4 6 6', sea: 'M4 15h16l-3 5H7zM12 15V3l6 9h-6', boat: 'M3 13h18l-3 5H6zM3 21c2-1.4 4-1.4 6 0s4 1.4 6 0 4-1.4 6 0', end: 'M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12zM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5', warn: 'M12 4 2.5 20h19zM12 10v5M12 17.5v.5' };
   function icon(k) { return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" d="' + ICON[k] + '"/></svg>'; }

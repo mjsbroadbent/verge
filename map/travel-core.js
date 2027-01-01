@@ -35,7 +35,7 @@
 
   var ROADS = { road: 1, byroad: 1, track: 1, path: 1, villagepath: 1 }, LANES = { sea: 1, risk: 1, barge: 1 };
   var SETTLED = { capital: 1, city: 1, town: 1, fort: 1, hub: 1, recourse: 1, camp: 1, market: 1, village: 1 };
-  var SPOTS = { capital: 1, city: 1, town: 1, market: 1, fort: 1, hub: 1, recourse: 1, camp: 1, village: 1, site: 1, feature: 1, vergeplace: 1 };
+  var SPOTS = { capital: 1, city: 1, town: 1, market: 1, fort: 1, hub: 1, recourse: 1, camp: 1, village: 1, site: 1, bridge: 1, feature: 1, vergeplace: 1 };
 
   function unpack(s, n) {
     var b = typeof atob === 'function' ? atob(s) : Buffer.from(s, 'base64').toString('binary'), out = new Uint8Array(n), i = 0, o = 0, v, len, sh, c;
@@ -458,7 +458,7 @@
     }
 
     // ---------- the journey in words: steps, places passed, countries, dangers ----------
-    var RANK = { capital: 0, city: 1, hub: 2, town: 3, fort: 4, recourse: 5, camp: 6, market: 5.5, village: 7, site: 8, feature: 9, vergeplace: 9 };
+    var RANK = { capital: 0, city: 1, hub: 2, town: 3, fort: 4, recourse: 5, camp: 6, market: 5.5, village: 7, site: 8, bridge: 8, feature: 9, vergeplace: 9 };
     var byName = {}; P.forEach(function (p, i) { if (p.k === 'verge' || p.k === 'vergeplace') byName[p.n.toLowerCase()] = i; }); (G.dangers || []).forEach(function (n) { P.forEach(function (p, i) { if (p.n.toLowerCase() === n.toLowerCase()) byName[n.toLowerCase()] = i; }); });
     function placeNear(x, y, r, all, not) {
       var best = -1, bs = 1e9; P.forEach(function (p, i) { if (!(all ? SPOTS : SETTLED)[p.k] || (not && not.indexOf(i) >= 0)) return; var d = Math.hypot(p.x - x, p.y - y); if (d <= r && d + RANK[p.k] * .5 < bs) { bs = d + RANK[p.k] * .5; best = i; } }); return best;

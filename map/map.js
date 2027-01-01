@@ -9,14 +9,14 @@
 
   // Each kind of name shows from one closeness (screen pixels per map unit) to another.
   var SHOW = { land: [0, 1.75], capital: [0, 99], nation: [.74, 99], feature: [.74, 99], city: [.74, 99], verge: [.88, 99],
-    hub: [1.05, 99], vergeplace: [1.05, 99], town: [1.4, 99], fort: [1.4, 99], recourse: [1.4, 99], site: [1.4, 99], market: [1.4, 99], village: [1.4, 99], camp: [1.4, 99],
+    hub: [1.05, 99], vergeplace: [1.05, 99], town: [1.4, 99], fort: [1.4, 99], recourse: [1.4, 99], site: [1.4, 99], bridge: [1.4, 99], market: [1.4, 99], village: [1.4, 99], camp: [1.4, 99],
     ocean: [0, 99], lake: [1.18, 99], range: [1.18, 99], wall: [1.18, 99], forts: [1.18, 99], water: [1.4, 99],
     // lines that come with closeness: the great roads and sea lanes are there from the start
     byroad: [.7, 99], barge: [.7, 99], path: [1.18, 99], villagepath: [2, 99] };
   // The smallest places (p.m) come later, are found after the others in a search, and are looked at from closer by.
-  var LATER = { town: [1.6, 99], recourse: [1.6, 99], hub: [1.6, 99], fort: [2, 99], site: [2, 99], camp: [2, 99], market: [2, 99], village: [2.35, 99] };
+  var LATER = { town: [1.6, 99], recourse: [1.6, 99], hub: [1.6, 99], fort: [2, 99], site: [2, 99], bridge: [2, 99], camp: [2, 99], market: [2, 99], village: [2.35, 99] };
   var GROUPS = [['Nations and peoples', ['nation']], ['Great and major cities', ['capital', 'city']], ['Small cities and forts', ['town', 'fort']],
-    ['Hubs and recourses', ['hub', 'recourse']], ['Ruins and sites', ['site']], ['Verges', ['verge', 'vergeplace']]];
+    ['Hubs and recourses', ['hub', 'recourse']], ['Ruins, sites and bridges', ['site', 'bridge']], ['Verges', ['verge', 'vergeplace']]];
   if ((D.routes || []).length) GROUPS.push(['Roads', ['road', 'track', 'byroad', 'path', 'villagepath']], ['Sea lanes', ['sea', 'barge', 'risk']]);
   if (P.some(function (p) { return p.k === 'village' || p.k === 'market'; })) GROUPS.push(['Market towns, villages and camps, close up', ['market', 'village', 'camp', 'villagepath']]);
   if (P.some(function (p) { return p.k === 'water'; })) GROUPS.push(['Rivers and ranges', ['water', 'range', 'lake']]);
