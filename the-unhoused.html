@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Unhoused · Verge</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="assets/favicon.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/landmaps.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("verge-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+</head>
+<body class="section-setting">
+<header class="topbar">
+  <button class="menu-btn" aria-label="Open contents" aria-expanded="false">☰</button>
+  <a class="brand" href="index.html">Verge</a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search Verge" autocomplete="off" aria-label="Search Verge">
+    <div id="results" hidden></div>
+  </div>
+  <button class="theme-btn" type="button" aria-label="Switch to dark mode" title="Light or dark">☾</button>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Contents">
+<div class="nav-section"><div class="nav-label">Setting</div>
+<input class="nav-filter" type="search" placeholder="Type to filter" autocomplete="off" aria-label="Filter the contents">
+<ul>
+<li class="nav-group">The World</li>
+<li><a href="the-world.html">The World</a></li>
+<li><a href="timeline.html">Timeline</a></li>
+<li><a href="metaphysics.html">Metaphysics</a></li>
+<li class="nav-group">Cultures</li>
+<li><a href="peoples-of-the-world.html">Peoples of the World</a></li>
+<li class="nav-group">Bloods</li>
+<li><a href="men-the-holders-of-the-ground.html">Men</a></li>
+<li><a href="dwarves-the-oath-carvers-and-the-scattered.html">Dwarves</a></li>
+<li><a href="halfmen-the-small-folk.html">Halfmen</a></li>
+<li><a href="fay-and-changelings-the-folk-of-the-between.html">Fay and Changelings</a></li>
+<li><a href="the-elder-races-the-peoples-before.html">The Elder Races</a></li>
+<li class="nav-group">Tongues and Faiths</li>
+<li><a href="tongues-of-the-world.html">Tongues of the World</a></li>
+<li><a href="scripts-of-the-world.html">Scripts of the World</a></li>
+<li><a href="faiths-of-the-world.html">Faiths of the World</a></li>
+<li class="nav-group">Powers and Trade</li>
+<li><a href="movers-of-the-world.html">Movers of the World</a></li>
+<li><a href="organizations.html">Organizations</a></li>
+<li><a href="trade-goods.html">Trade Goods</a></li>
+<li class="nav-group">Inner Sea</li>
+<li class="parent"><a href="the-heartland.html">The Heartland</a></li>
+<li class="parent"><a href="the-sea-cities.html">The Sea Cities</a></li>
+<li class="parent open"><a href="the-towerlands.html">The Towerlands</a><ul class="landtree"><li class="child lt-nation lt-d1"><a href="the-second-heaven-the-humming-isles.html">The Second Heaven</a></li><li class="child lt-nation lt-d1"><a href="neiber-vama.html">Neiber Vama</a><ul class="landtree"><li class="child lt-verge lt-d2"><a href="the-burned-march.html">The Burned March</a></li><li class="child lt-hub lt-d2"><a href="jadhwa-where-the-wagons-stop.html">Jadh&#x27;wa</a></li><li class="child lt-threshold lt-d2"><a href="the-cold-house-the-gaol-in-the-dead-ground.html">The Cold House</a></li></ul></li><li class="child lt-nation lt-d1"><a href="the-glass-ford-the-country.html">The Glass Ford</a><ul class="landtree"><li class="child lt-verge lt-d2"><a href="the-glass-ford.html">The Verge</a></li></ul></li><li class="child lt-nation lt-d1"><a href="tepnas-house.html">Tepna&#x27;s House</a></li><li class="child lt-nation lt-d1"><a href="the-lake-of-lehdna.html">The Lake of Lehdna</a><ul class="landtree"><li class="child lt-threshold lt-d2"><a href="the-temple-on-the-lake-the-house-of-lehdna.html">The Temple on the Lake</a></li></ul></li><li class="child lt-nation lt-d1"><a href="sushan-the-city-of-eight-towers.html">Sushan of Gleaming Towers</a><ul class="landtree"><li class="child lt-page lt-d2"><a href="sushan-districts.html">Districts</a></li><li class="child lt-page lt-d2"><a href="sushan-at-the-table.html">At the Table</a></li><li class="child lt-page lt-d2"><a href="sushan-people.html">People</a></li></ul></li><li class="child lt-nation lt-d1"><a href="the-seam.html">The Seam</a></li><li class="child lt-nation lt-d1 current"><a href="the-unhoused.html">The Unhoused</a></li><li class="child lt-nation lt-d1"><a href="the-towerlands.html#the-imanen-the-untaught">The Imanen</a></li><li class="child lt-nation lt-d1"><a href="thamana-the-six-season-land.html">Thamana</a><ul class="landtree"><li class="child lt-city lt-d2"><a href="thigrem-the-unbaked-city.html">Thigrem</a></li><li class="child lt-hub lt-d2"><a href="thizeva-the-town-without-a-step.html">Thizeva</a></li></ul></li><li class="child lt-nation lt-d1"><a href="husun-the-fortress-coast.html">Hus&#x27;un</a></li><li class="child lt-nation lt-d1"><a href="thagelda-the-buried-kingdom.html">Thagelda</a><ul class="landtree"><li class="child lt-city lt-d2"><a href="thamdina-the-reed-harbour.html">Thamdina</a></li></ul></li><li class="child lt-nation lt-d1"><a href="isara-the-sealed-towers.html">Isara</a><ul class="landtree"><li class="child lt-verge lt-d2"><a href="the-fallen-towers-of-isara.html">The fallen towers of Isara</a></li><li class="child lt-hub lt-d2"><a href="twerlim-the-doorstep.html">Twerlim</a></li></ul></li><li class="child lt-nation lt-d1"><a href="ismaven-the-lion-caves.html">Ismaven</a></li><li class="child lt-nation lt-d1"><a href="thamenta-the-honey-land.html">Thamenta</a></li><li class="child lt-nation lt-d1"><a href="thilella-the-shepherds-kingdom.html">Thilella</a><ul class="landtree"><li class="child lt-city lt-d2"><a href="afraga-the-shepherds-fold.html">Afraga</a></li></ul></li><li class="child lt-nation lt-d1"><a href="tharga-the-orchard-throne.html">Tharga</a></li><li class="child lt-verge lt-d1"><a href="the-standing-rain.html">The Standing Rain</a></li><li class="child lt-verge lt-d1"><a href="the-lullaby.html">The Lullaby</a></li><li class="child lt-creatures lt-d1"><a href="flora-and-fauna-of-the-towerlands.html">Flora and Fauna</a></li><li class="child lt-trade lt-d1"><a href="trade-of-the-towerlands.html">Trade</a></li><li class="child lt-organizations lt-d1"><a href="organizations-of-the-towerlands.html">Organizations</a></li></ul></li>
+<li class="parent"><a href="the-oaklands.html">The Oaklands</a></li>
+<li class="nav-group">North</li>
+<li class="parent"><a href="the-wolfmarch.html">The Wolfmarch</a></li>
+<li class="parent"><a href="the-thunder-hills.html">The Thunder Hills</a></li>
+<li class="parent"><a href="the-hungering-white.html">The Hungering White</a></li>
+<li class="nav-group">East</li>
+<li class="parent"><a href="the-pilgrim-coast.html">The Pilgrim Coast</a></li>
+<li class="parent"><a href="the-lands-under-the-sun.html">The Lands Under the Sun</a></li>
+<li class="parent"><a href="the-wyrm-sea.html">The Wyrm Sea</a></li>
+<li class="nav-group">South</li>
+<li class="parent"><a href="the-red-desert.html">The Red Desert</a></li>
+<li class="parent"><a href="the-coils.html">The Coils</a></li>
+<li class="nav-group">West</li>
+<li class="parent"><a href="the-gilding.html">The Gilding</a></li>
+<li class="parent"><a href="the-wildering.html">The Wildering</a></li>
+<li class="nav-group">Indexes</li>
+<li><a href="cities-and-hubs.html">Cities and Hubs</a></li>
+<li><a href="verges.html">Verges</a></li>
+<li><a href="nations-and-regions.html">Nations and Regions</a></li>
+<li><a href="a-to-z.html">A to Z</a></li>
+<li class="nav-group">Past the Edge</li>
+<li><a href="beyond-the-map.html">Beyond the Map</a></li>
+<li><a href="realms-of-the-sheer.html">Realms of the Sheer</a></li>
+</ul></div>
+</nav>
+<main>
+<article class="page">
+
+<h1 id="the-unhoused">The Unhoused</h1><figure class="keeper lead"><a href="images/keepers/368-the-unhoused-a-play-on-the-rock.webp"><img src="images/keepers/368-the-unhoused-a-play-on-the-rock.webp" alt="The Unhoused perform a play on the rock" width="1100" height="619"></a></figure><nav class="page-toc"><div class="page-toc-label">Contents</div><ol><li><a href="#overview">Overview</a></li><li><a href="#customs">Customs</a></li><li><a href="#who-rules">Who rules</a></li><li><a href="#hooks">Hooks</a></li></ol></nav>
+<p class="note"><em>In <a href="the-towerlands.html">The Towerlands</a>.</em></p>
+<p class="note"><em>Five great houses on five bare rocks, each holding court still for a tower it can see on a clear day, gleaming and far, which put it out and will not take it back.</em></p>
+<div class="lm-pair"><figure class="lm"><a href="map.html#unhoused" title="Open on the zoomable map"><img src="images/maps/towerlands-unhoused.webp" alt="Map of the Unhoused" width="608" height="779" loading="lazy"></a></figure><div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Land</strong></td><td>The Towerlands; a string of low islets in the southern ocean, south of <a href="sushan-the-city-of-eight-towers.html">Sushan</a></td></tr><tr><td><strong>People</strong></td><td>The heirs of the five houses their towers put out, their retainers and hired blades; fishers; the crews of ships waiting for the tide</td></tr><tr><td><strong>Languages</strong></td><td><a href="tongues-of-the-world.html#lishan-the-city-speech-of-sushan">Lishan</a> <a href="tongues-of-the-world.html?clip=lishan#lishan-the-city-speech-of-sushan">▶</a> (the city speech of Sushan), kept in an old-fashioned form; <a href="tongues-of-the-world.html#common-yavana">Common Yavana</a> <a href="tongues-of-the-world.html?clip=common-yavana#common-yavana">▶</a> with the ships</td></tr><tr><td><strong>Faith</strong></td><td>Whatever each house carried out of its tower. <a href="faiths-of-the-world.html#kasp-the-buried">Kasp</a>, the Buried, gets more attention than the rest</td></tr><tr><td><strong>Rule</strong></td><td>Five houses, one to an islet, each ruling as if it had never left: Thamura, Nudh'ar, Kwermid, Nuru and Dannu</td></tr><tr><td><strong>Known for</strong></td><td>Exiles with long memories, the anchor tax, feasts a captain cannot refuse, masked plays under the open sky</td></tr></tbody></table></div></div>
+<h2 id="overview">Overview</h2>
+<p>Five houses of <a href="sushan-the-city-of-eight-towers.html">Sushan</a> were put out of their towers, and their heirs dwell in exile out here in the salt wastes of the sea. No house took their towers from them. Each tower did it itself, in a single night: floors the family had slept on for centuries turned deadly, and by morning the house was on the street with what it could carry. Each house still claims its tower, taxes the ships that anchor to wait for the tide, and waits to be taken back.</p>
+<p>The islets are bare rock and salt grass and cisterns, scoured by wind and sea. The current off <a href="the-tether-isles.html">Sagra's Wheel</a> parts on them. One arm runs between the rocks and on to Sushan. The other turns east, and a ship that drifts across into it is carried off and broken on the <a href="the-ship-breaking-coast.html">Ship-Breaking Coast</a>. Nothing on the water shows where the one ends and the other begins. Each house hires out pilots who claim to know, and swears that the other houses' pilots are in the wreckers' pay. Each has a hall raised of ship's timber and cut stone ferried from the mainland, and each hall is furnished with whatever came out of the tower: a carved door too large for its wall, a bronze lamp taller than a man, splendours shrunk to lumber. The towers put them out at different times across two centuries: the Thamura from the Beryl, the Nudh'ar from the Tourmaline and the Nuru from the Moonstone long ago, the Dannu from the Onyx forty years since, and the Kwermid from the Spinel twenty years since. Four of those towers have stood dark ever since. Into the Onyx a sorcerer walked the same night. The houses agree on nothing, save that each is owed its tower.</p>
+<h2 id="customs">Customs</h2>
+<ul><li id="the-plays-in-the-open" data-term><strong>The plays in the open.</strong> On the nights when its tower's plays were always given, each house still gives them, word for word, in the open air on its rock, masked, with a stone of its tower set in every brow. Each sends invitations to the city. A few people go, out of pity or out of something else.</li><li id="the-tide-guest" data-term><strong>The tide-guest.</strong> A ship pays anchor tax to the house in whose lee it lies, and the tax buys a seat at that house's table. The captain is fed well, and must sit through the long recital of the claim: the tower, the wrong, the long roll of forebears. Captains who know the islets choose their anchorage by the cook.</li><li id="the-right-of-entry" data-term><strong>The right of entry.</strong> Each heir claims the right to walk in at their tower's great door. Two who tried it in living memory were found on the stair. To ask an heir when they mean to go home is the surest way to start a duel on the islets.</li></ul>
+<h2 id="who-rules">Who rules</h2>
+<ul><li id="aderva-thamura" data-term><strong>Aderva Thamura</strong> (the Beryl), an <a href="the-towerlands.html#the-imanen-the-untaught">Imanen</a> canal-lord without a canal, patient and exact as a moneylender's scale, and the only exile with real money behind them.</li><li id="nazar-nudhar" data-term><strong>Naz'ar Nudh'ar</strong> (the Tourmaline), who has promised the faithful of Ah'wat a temple at the pillar on the day he is restored, though no god has a temple in Sushan, and he has never asked why. His house still pays a gnome to sweep the Tourmaline's steps.</li><li id="pera-kwermid" data-term><strong>Pera Kwermid</strong> (the Spinel), mistress of the best ships on the islets, who taxes the anchorage the others deem their own, and who has married into the keepers of the <a href="the-tether-isles.html">Tether Isles</a>. Her mother did not come down on the night the Spinel put them out.</li><li id="ishme-nuru" data-term><strong>Ishme Nuru</strong> (the Moonstone), last scion of a house thinned by scalers' deaths, who sells the old plans of the Moonstone to every company that comes hunting the wishing floor, and is selling the furniture.</li><li id="shulma-dannu" data-term><strong>Shulma Dannu</strong> (the Onyx), courteous, well supplied, and never once seen at any council of the five.</li></ul>
+<h2 id="hooks">Hooks</h2>
+<ul><li id="the-night-the-door-opens" data-term><strong>The night the door opens.</strong> Aderva Thamura believes she has found what the Thamura did wrong: a scene of the Beryl's plays her grandmother cut. She means to play the whole of it on the Beryl's ground floor, masked, on the right night, and needs blades to hold the door. The other four houses will pay for it to fail, because one house restored makes four that are merely exiles.</li><li id="gold-for-a-temple" data-term><strong>Gold for a temple.</strong> A chest has come down the <a href="the-seam.html">Seam</a> for Naz'ar Nudh'ar, from backers who want an altar at Sushan's pillar: Muravit of the <a href="organizations-of-the-heartland.html#the-firstfire">Firstfire</a>, by the seals. It has to cross the last water to his islet. The towers want it seized, Pera Kwermid wants her tax on it, and the men who brought it want a signed promise before they hand it over.</li><li id="the-quiet-islet" data-term><strong>The quiet islet.</strong> The Dannu pay their retainers on the day, hire no blades and sit in on no plots. Ishme Nuru, who has nothing left to sell but information, wants to know where their money comes from, and will trade the Moonstone's oldest plans for the answer.</li></ul>
+<details class="underneath"><summary>Underneath</summary><ul><li>The three great families of Sushan pay each exiled house a small yearly sum through Sarpu factors, and let the anchor tax stand. Five rivals on five rocks are cheaper than one pretender in a foreign court.</li><li>Lashum is a Dannu, the heir's own grandfather. On the night the Onyx put his house out he walked back in alone, masked, and the tower let him stay. The money comes from him, and the house keeps its islet so that nobody asks.</li><li>It is not the plays. A tower keeps a house that lives its pattern, in everything, and the plays are only a part of that. Aderva's lost scene will change nothing, and five houses that have played word for word for generations without being taken back are the proof nobody on the islets will look at.</li><li>The Firstfire did not send the gold. The seals are forged, and the chest comes from the <a href="the-second-heaven-the-humming-isles.html">Second Heaven</a>, which would like a grateful tower at the other end of the Seam.</li></ul></details>
+</article>
+<footer class="pager"><a class="prev" href="the-seam.html">← The Seam</a><a class="next" href="thamana-the-six-season-land.html">Thamana, the Six-Season Land →</a></footer>
+</main>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/nav-parts.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

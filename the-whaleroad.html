@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Whaleroad · Verge</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="assets/favicon.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/landmaps.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("verge-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+</head>
+<body class="section-setting">
+<header class="topbar">
+  <button class="menu-btn" aria-label="Open contents" aria-expanded="false">☰</button>
+  <a class="brand" href="index.html">Verge</a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search Verge" autocomplete="off" aria-label="Search Verge">
+    <div id="results" hidden></div>
+  </div>
+  <button class="theme-btn" type="button" aria-label="Switch to dark mode" title="Light or dark">☾</button>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Contents">
+<div class="nav-section"><div class="nav-label">Setting</div>
+<input class="nav-filter" type="search" placeholder="Type to filter" autocomplete="off" aria-label="Filter the contents">
+<ul>
+<li class="nav-group">The World</li>
+<li><a href="the-world.html">The World</a></li>
+<li><a href="timeline.html">Timeline</a></li>
+<li><a href="metaphysics.html">Metaphysics</a></li>
+<li class="nav-group">Cultures</li>
+<li><a href="peoples-of-the-world.html">Peoples of the World</a></li>
+<li class="nav-group">Bloods</li>
+<li><a href="men-the-holders-of-the-ground.html">Men</a></li>
+<li><a href="dwarves-the-oath-carvers-and-the-scattered.html">Dwarves</a></li>
+<li><a href="halfmen-the-small-folk.html">Halfmen</a></li>
+<li><a href="fay-and-changelings-the-folk-of-the-between.html">Fay and Changelings</a></li>
+<li><a href="the-elder-races-the-peoples-before.html">The Elder Races</a></li>
+<li class="nav-group">Tongues and Faiths</li>
+<li><a href="tongues-of-the-world.html">Tongues of the World</a></li>
+<li><a href="scripts-of-the-world.html">Scripts of the World</a></li>
+<li><a href="faiths-of-the-world.html">Faiths of the World</a></li>
+<li class="nav-group">Powers and Trade</li>
+<li><a href="movers-of-the-world.html">Movers of the World</a></li>
+<li><a href="organizations.html">Organizations</a></li>
+<li><a href="trade-goods.html">Trade Goods</a></li>
+<li class="nav-group">Inner Sea</li>
+<li class="parent"><a href="the-heartland.html">The Heartland</a></li>
+<li class="parent"><a href="the-sea-cities.html">The Sea Cities</a></li>
+<li class="parent"><a href="the-towerlands.html">The Towerlands</a></li>
+<li class="parent"><a href="the-oaklands.html">The Oaklands</a></li>
+<li class="nav-group">North</li>
+<li class="parent"><a href="the-wolfmarch.html">The Wolfmarch</a></li>
+<li class="parent"><a href="the-thunder-hills.html">The Thunder Hills</a></li>
+<li class="parent open"><a href="the-hungering-white.html">The Hungering White</a><ul class="landtree"><li class="child lt-nation lt-d1"><a href="the-talvar-the-herd-ahead-of-the-wind.html">The Tälvar</a><ul class="landtree"><li class="child lt-hub lt-d2"><a href="nahksat-the-spring-landing.html">Nahksat</a></li></ul></li><li class="child lt-nation lt-d1"><a href="the-pebbles-the-isles-of-the-black-stone.html">The Pebbles</a></li><li class="child lt-nation lt-d1"><a href="girna-the-starved-city.html">Girna</a></li><li class="child lt-nation lt-d1"><a href="jangota-the-ice-port.html">Jängota</a></li><li class="child lt-nation lt-d1 current"><a href="the-whaleroad.html">The Whaleroad</a></li><li class="child lt-nation lt-d1"><a href="qikirta-the-carvers-isle.html">Qikirta</a></li><li class="child lt-verge lt-d1"><a href="pidjang-the-rift-without-thaw.html">Pidjäng</a></li><li class="child lt-verge lt-d1"><a href="the-wild-verges-of-the-hungering-white.html">The Wild Verges of the Hungering White</a></li><li class="child lt-verge lt-d1"><a href="the-valkad-the-herd-without-herders.html">The Valkad</a></li><li class="child lt-verge lt-d1"><a href="paivma-the-summer-camp.html">Päivmä</a></li><li class="child lt-creatures lt-d1"><a href="flora-and-fauna-of-the-hungering-white.html">Flora and Fauna</a></li><li class="child lt-trade lt-d1"><a href="trade-of-the-hungering-white.html">Trade</a></li><li class="child lt-organizations lt-d1"><a href="organizations-of-the-hungering-white.html">Organizations</a></li></ul></li>
+<li class="nav-group">East</li>
+<li class="parent"><a href="the-pilgrim-coast.html">The Pilgrim Coast</a></li>
+<li class="parent"><a href="the-lands-under-the-sun.html">The Lands Under the Sun</a></li>
+<li class="parent"><a href="the-wyrm-sea.html">The Wyrm Sea</a></li>
+<li class="nav-group">South</li>
+<li class="parent"><a href="the-red-desert.html">The Red Desert</a></li>
+<li class="parent"><a href="the-coils.html">The Coils</a></li>
+<li class="nav-group">West</li>
+<li class="parent"><a href="the-gilding.html">The Gilding</a></li>
+<li class="parent"><a href="the-wildering.html">The Wildering</a></li>
+<li class="nav-group">Indexes</li>
+<li><a href="cities-and-hubs.html">Cities and Hubs</a></li>
+<li><a href="verges.html">Verges</a></li>
+<li><a href="nations-and-regions.html">Nations and Regions</a></li>
+<li><a href="a-to-z.html">A to Z</a></li>
+<li class="nav-group">Past the Edge</li>
+<li><a href="beyond-the-map.html">Beyond the Map</a></li>
+<li><a href="realms-of-the-sheer.html">Realms of the Sheer</a></li>
+</ul></div>
+</nav>
+<main>
+<article class="page">
+
+<h1 id="the-whaleroad">The Whaleroad</h1><figure class="keeper lead"><a href="images/keepers/332-the-whaleroad.webp"><img src="images/keepers/332-the-whaleroad.webp" alt="The Whaleroad" width="1100" height="619"></a></figure>
+<p class="note"><em>In <a href="the-hungering-white.html">The Hungering White</a>.</em></p>
+<p class="note"><em>A sea road running north into the ice, closed from shore to shore by the great glacier all winter, choked with broken floes and strange discs of ice all summer, and thick with whales that grow cleverer the farther north you sail.</em></p>
+<div class="lm-pair"><figure class="lm"><a href="map.html#whaleroad" title="Open on the zoomable map"><img src="images/maps/hungering-white-whaleroad.webp" alt="Map of the Whaleroad" width="608" height="608" loading="lazy"></a></figure><div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Land</strong></td><td>The Hungering White; the sea passage running north from the waters off <a href="zimaun-the-winter-queens-port.html">Zimaun</a></td></tr><tr><td><strong>People</strong></td><td>Whalers out of <a href="qikirta-the-carvers-isle.html">Qikirta</a>; sealers and raiders from the Oath Bay in summer</td></tr><tr><td><strong>Rule</strong></td><td>None. The ice closes it and the ice opens it</td></tr><tr><td><strong>Known for</strong></td><td>Whales beyond counting, the glacier that closes it in winter and breaks apart in summer, ice-discs, whales that think</td></tr></tbody></table></div></div>
+<h2 id="overview">Overview</h2>
+<p>North from the waters off <a href="zimaun-the-winter-queens-port.html">Zimaun</a> a long passage of sea runs straight into the great glacier. In winter the ice closes the passage completely. No ship passes, and those who know the ice may cross it by sled. In summer the glacier breaks apart here, and the passage fills with drifting floes. Among them go strange discs of ice, flat and round, that turn slowly in the current and knock together like the lids of pots. At the southern mouth the floes are few and far between, and a careful helmsman can laugh at them. Farther north they lie closer, then grind edge to edge, and at the last they are great plates with black cracks between them, and the only way on is to haul the boat out and walk. Raft bands of the little dreamers cross between its islands on blown sealskins, and are met far out from land, a pale knot on the swell, paddling and singing.</p>
+<p>The Whaleroad teems with whales, and the whales grow cleverer the farther north you go. In the far north the whalers tell of <a href="flora-and-fauna-of-the-hungering-white.html#the-whales">whales that look back</a>.</p>
+<h2 id="hooks">Hooks</h2>
+<ul><li id="the-clever-one" data-term><strong>The clever one.</strong> A <a href="qikirta-the-carvers-isle.html">Qikirta</a> crew wants help taking a whale from the far north, because the old carvers say bone from a clever whale carves differently. The singing crews have sworn to sink any boat that tries.</li><li id="the-winter-crossing" data-term><strong>The winter crossing.</strong> A Zimaun trader must get a sled across the Whaleroad before the glacier breaks. The ice has started to move early.</li></ul>
+</article>
+<footer class="pager"><a class="prev" href="jangota-the-ice-port.html">← Jängota, the Ice Port</a><a class="next" href="qikirta-the-carvers-isle.html">Qikirta, the Carvers&#x27; Isle →</a></footer>
+</main>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/nav-parts.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
