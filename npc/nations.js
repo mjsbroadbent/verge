@@ -44,7 +44,7 @@ ismaven | ismaven:1 | ismaven:1 | ismaven:1 | hunt goat | Lion-mother//Lion-moth
 wastkort | oremi:55 ismaven:40 odwarf:5 | oremi:1 | oremi:8 ismaven:2 | grain goat horse | Headman//Headwoman, Horn-Bearer's clerk | Horn-Bearer's horseman, Town spearman
 thamenta | imanen:97 oremi:3 | imanen:1 | imanen:1 | bees orchard goat | Ring-speaker, Ring-speaker | Village slinger, Night watchman
 thilella | imanen:66 nashwa:4 freeorc:4 oremi:4 | imanen:1 | imanen:7 freeorc:3 | sheep grain olive | Fold-elder, Shepherd's clerk | Shepherd's spearman, Arena-trained spearman | b=26; bound=nashwa:8 desert:2
-neiber vama | vamani:95 freeorc:3 yavanan:2 | vamani:1 | vamani:8 freeorc:2 | goat grain date | Village kindler, Kindler's clerk | Soldier of the Line, Fire-tower keeper
+neiber vama | vamani:95 freeorc:3 yavanan:2 | vamani:1 | vamani:8 freeorc:2 | goat grain date | Village cleric, High Cleric's clerk | Soldier of the Line, Fire-tower keeper
 glass ford | vamani:50 imanen:40 nashwa:10 | vamani:5 imanen:5 | vamani:1 | goat reed | Hearth-mother's hand, Hearth-mother's hand | Ferry guard, Ferry guard
 tharga | imanen:88 yavanan:4 oremi:4 gnome:4 | imanen:1 | imanen:8 freeorc:2 | orchard grain olive | Water-share elder, Clerk of the shares | Orchard guard, King's spearman
 lake of lehdna | imanen:78 oremi:18 nashwa:4 | imanen:1 | imanen:7 oremi:3 | fish reed orchard | Lake-elder, Matriarch's clerk | Lake guard, Lake guard
