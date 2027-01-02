@@ -209,7 +209,7 @@
     "the-wildering#mandupyra-the-frog-village": "mandupyra-the-frog-village.html",
     "the-storm-coast#overview-8": "the-wildering.html#overview-8",
     "the-storm-coast#customs-6": "the-wildering.html#customs-6",
-    "the-storm-coast#the-wet-mother": "the-wildering.html#the-wet-mother",
+    "the-storm-coast#the-wet-mother": "mandupyra-the-frog-village.html#the-wet-mother",
     "the-storm-coast#hooks-7": "the-wildering.html#hooks-7",
     "the-storm-coast#nukheks-garden": "the-wildering.html#nukheks-garden",
     "the-storm-coast#overview-9": "the-wildering.html#overview-9",
